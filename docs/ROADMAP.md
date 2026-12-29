@@ -6,8 +6,8 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | --- | --- | --- | --- |
 | 01 | Diagnóstico técnico | Identificar arquitetura, recursos, riscos e limitações | Concluída |
 | 02 | Preservação da versão atual | Testes isolados, tag, branch, cópia SQLite verificada e documentação | Concluída com a branch `pwa-local` e a tag `v0.1-pre-pwa` verificadas no GitHub |
-| 03 | Definição de novas funcionalidades | Exclusivamente levantar, planejar e definir as novas funcionalidades do Lume antes de projetar o banco de dados | Aguardando aprovação |
-| 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Planejada |
+| 03 | Definição de novas funcionalidades | Exclusivamente levantar, planejar e definir as novas funcionalidades do Lume antes de projetar o banco de dados | 37 funcionalidades e [D01–D10](DECISOES-V1.md) aprovadas. Encerramento pendente de verificação e envio |
+| 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Aguardando autorização do proprietário |
 | 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Planejada |
 | 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Planejada |
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Planejada |
@@ -18,3 +18,22 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 12 | Lançamento oficial | Conferir a migração final, preservar a recuperação e publicar com autorização | Planejada |
 
 Antes de depender da nova versão, confira uma restauração em ambiente separado e compare registros e saldos. A transferência manual de JSON exige cuidado com dados diferentes em dois aparelhos. Não pressupõe sincronização automática.
+
+## Distribuição proposta dos 37 requisitos da versão 1.0
+
+Os números remetem à [matriz](MATRIZ-FUNCIONALIDADES.md). Cada RF tem uma fase principal, complementada por entregas transversais.
+
+| Fase | Cobertura | Trabalho previsto |
+| --- | --- | --- |
+| 03 | 01 a 37 | Preservar [requisitos aprovados](REQUISITOS-V1.md), [regras](REGRAS-DE-NEGOCIO-V1.md) e [planejamento da interface](PLANEJAMENTO-INTERFACE.md) |
+| 04 | 01 a 37 | Após autorização, especificar vínculos, datas, privacidade e versões |
+| 05 | 02, 03, 04, 05, 06, 07, 17, 21, 23, 24 | Calcular com exemplos isolados antes da persistência |
+| 06 | 14, 20, 32, 33, 37 | Persistir também os eventos da fase 05 e preferências dos demais módulos |
+| 07 | 28, 29, 30, 35 | Validar recuperação e leitura isolada. Integrar filtros e relatórios do RF35 na fase 08 |
+| 08 | 01, 08, 09, 10, 11, 12, 13, 15, 16, 18, 19, 22, 25, 31, 34, 36 | Integrar as seis áreas e os fluxos das fases 05 a 07 |
+| 09 | 26, 27 | Preparar recursos locais e atualização segura |
+| 10 | Apoio a 26 e 27 | HTTPS, origem estável e apenas arquivos públicos |
+| 11 | CA01 a CA37 e requisitos não funcionais | Conferir paridade, privacidade e falhas |
+| 12 | 01 a 37 | Recuperação ensaiada e lançamento autorizado |
+
+Sugestão para a fase 08, sujeita à aprovação. Primeiro integrar caixa e cadastros, depois relatórios e consulta de cópias, por fim avisos e acessibilidade. Permanecem as 12 fases.
