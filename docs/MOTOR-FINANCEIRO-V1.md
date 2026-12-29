@@ -1,6 +1,6 @@
 # Lume 1.0 · Motor financeiro em memória
 
-Fase 05, aguardando validação. Módulos ES .mjs em public/js/core, ponto de entrada index.mjs com 71 exportações. A extensão torna explícito o formato sem package.json ou exceção no .gitignore. Navegadores modernos devem suportar BigInt, Intl com America/Sao_Paulo, Object.groupBy e módulos servidos com tipo JavaScript. Validar aparelhos na etapa correspondente. Node só executa testes. Nenhuma consulta ao relógio, rede, DOM ou armazenamento.
+Fase 05, revisão técnica registrada em [validação](VALIDACAO-FASE-05.md). Módulos ES .mjs em public/js/core, ponto de entrada index.mjs com 71 exportações. A extensão torna explícito o formato sem package.json ou exceção no .gitignore. Navegadores modernos devem suportar BigInt, Intl com America/Sao_Paulo, Map, flatMap, Object.fromEntries e módulos servidos com tipo JavaScript. Validar aparelhos na etapa correspondente. Node só executa testes. Nenhuma consulta ao relógio, rede, DOM ou armazenamento.
 
 ## Limites e contratos
 
@@ -50,3 +50,9 @@ Na integração seguir [O01–O21](INTEGRIDADE-DADOS-V1.md). X01 e X02 controlam
 Interface futura deve apresentar prévia, obter confirmação, mapear Error.code para mensagens e conservar formulário em falha. Exemplos FORMATO pede valor válido, DATA pede revisão do dia, SEM_SESSAO indica saldo insuficiente, RATEIO_MANUAL solicita distribuição, TOTAL exige conciliação, REPETICAO exige consultar resultado anterior, CONFLITO e REVISAO pedem recarga. Objetos de entrada devem ter a forma documentada. Erros de programação fora desse contrato também podem gerar exceções nativas.
 
 Dependências seguem validações → datas e dinheiro → cartões e rateios → caixa → indicadores, pacotes, devoluções, materiais e recorrências → integridade. Sem dependências circulares. Catálogos persistentes, proteção, recuperação, interface, relatórios e PWA seguem fases futuras.
+
+## Revalidação dos contratos
+
+Mantidas as 71 funções. Entregar ao caixa todos os eventos relacionados antes de filtrar. A projeção temporária de uma conta usa como id o próprio UUID da ocorrência. Havendo quitação ativa para aquela chave, ignorar a previsão antiga inclusive se o débito estiver em outro período. Duplicidade de vínculo ativo por atendimento, contrato ou ocorrência gera DUPLICADO. Para reverter, enviar originalId, manter o mesmo operacaoId em todas as tentativas de propor o mesmo ato e consultar histórico e revisão antes de repetir. Dois reembolsos legítimos podem ter valores idênticos. Sem um identificador estável do comando, igualdade de valor não permite distinguir as intenções.
+
+Não passar listas com posições ausentes. Cancelamento de ocorrência exige instante ISO com zona explícita. Recuperação exige os pais válidos, inclusive serviços das cotas e hierarquia de categorias quando fornecidos os catálogos. A ocupação das sessões é conferida antes do cálculo devolvível. As propostas nunca substituem validações transacionais. A integração deverá carregar o grafo e os catálogos necessários por inteiro.
