@@ -6,7 +6,7 @@
 
 **Fase 06 — Oficialmente concluída.**
 
-**Fase 07 — Aguardando autorização.**
+**Fase 07 — Implementada localmente, aguardando aprovação final.**
 
 Objetivo de custo adicional zero, com código no GitHub e dados financeiros exclusivamente nos dispositivos na versão PWA. Cada etapa depende da validação da anterior. A referência funcional está em [Regras da versão original](REFERENCIA-PRE-PWA.md).
 
@@ -18,7 +18,7 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Concluída em 29/12/2026 após aprovação, verificações documentais e confirmação dos 11 documentos no commit `23764ea` da branch `pwa-local` no GitHub |
 | 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Oficialmente concluída |
 | 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Oficialmente concluída |
-| 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Aguardando autorização |
+| 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Implementada localmente, aguardando aprovação final |
 | 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Planejada |
 | 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Planejada |
 | 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Planejada |
@@ -58,8 +58,12 @@ Os cinco blocos internos são 05.1 valores, datas e validações, 05.2 caixa, in
 
 ## Fase 06 — Oficialmente concluída
 
-Implementação confirmada no GitHub em `c981acc`. Ver [acesso local e testes](ARQUITETURA-DADOS-V1.md#persistência-local-na-fase-06). A Fase 07 aguarda autorização.
+Implementação confirmada no GitHub em `c981acc`. Ver [acesso local e testes](ARQUITETURA-DADOS-V1.md#persistência-local-na-fase-06).
 
 ### Metodologia simplificada
 
 Uma proprietária, um salão, 37 funcionalidades e 12 fases. Priorizar registros no iPhone 13 com Chrome e consultas e manutenção no notebook Windows com Opera GX. Avaliar Safari para instalação futura. Preservar confiabilidade financeira e proteção contra perda, com custo adicional zero. Preferir soluções simples, rápidas de manter, uso econômico de tokens, documentação curta e testes essenciais com dados fictícios. Sem meta percentual de cobertura, auditorias repetidas ou preparação para grandes volumes e múltiplos usuários. Executar a suíte existente uma vez no final e repetir os testes afetados por correções.
+
+## Fase 07 — Implementada localmente, aguardando aprovação final
+
+[Backup, consulta e restauração](ESTRUTURA-BACKUP-V1.md) e [conversor](ESTRATEGIA-MIGRACAO-V1.md) ensaiados com dados fictícios. Progresso oficial mantido em 50% até validação e envio autorizado. Fase 08 não iniciada.

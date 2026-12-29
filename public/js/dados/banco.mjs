@@ -71,7 +71,7 @@ export async function solicitarPersistencia(){
 }
 
 // Só complete confirma a gravação. Nenhum await entre leitura e escrita.
-function transacao(db,escopo,modo,iniciar){
+export function transacao(db,escopo,modo,iniciar){
   return new Promise((resolve,reject)=>{
     let tx,resultado,causa
     function cancelar(e){

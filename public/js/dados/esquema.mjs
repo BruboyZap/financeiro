@@ -43,6 +43,8 @@ const campos = {
   itens: 'ordem:I movimentoId:U? recebimentoId:U compra:D gratuito:B descontoCent:Z=0 acrescimoCent:Z=0 materialId:U nomeMaterial:S unidadeId:U sigla:S quantidade:Q brutoCent:Z ajusteCent:A=0 tipo:E inicioUso:D? fimUso:D? nota:S?',
   avisos: 'tipo:E alvoId:U ciclo:S vistoEm:T? resolvidoEm:T?',
   historico: 'acao:E alvos:[Alvo] mudancas:[Mudanca]=[] marca:U',
+  Origem: 'fonteId:U tabela:S chave:S papel:S',
+  CicloLegado: 'nome:S regra:E diaCorte:I? diaVencimento:I? fechamento:D? vencimento:D? corrigido:B=false',
   Tarifa: 'meioId:U precoCent:M',
   Componente: 'servicoId:U quantidade:I',
   Classe: 'categoriaId:U nome:S subcategoriaId:U? subnome:S?',
@@ -78,14 +80,14 @@ function validar(tipo,v,campo){
 
 export function formatar(loja,dados){
   const comum=Object.hasOwn(indices,loja)?
-    'id:U versao:I=1 rev:I=1 criadoEm:T alteradoEm:T excluidoEm:T? loteId:U? origem:U? ':''
+    'id:U versao:I=1 rev:I=1 criadoEm:T alteradoEm:T excluidoEm:T? loteId:U? origem:Origem? ':''
   const registro={}
   for(const campo of (comum+campos[loja]).split(' ')){
     const [nome,tipo,padrao]=campo.split(/[:=]/)
     let v=dados[nome]
     if(v===undefined&&padrao!==undefined)
       v=['auto','ativa','28-02','dispositivo'].includes(padrao)?padrao:JSON.parse(padrao)
-    registro[nome]=validar(tipo,v,nome)
+    registro[nome]=validar(nome==='ciclo'&&dados.estado==='legado'?'CicloLegado?':tipo,v,nome)
   }
   exigir(Object.keys(dados).every(k=>Object.hasOwn(registro,k)),'CAMPO')
   return registro

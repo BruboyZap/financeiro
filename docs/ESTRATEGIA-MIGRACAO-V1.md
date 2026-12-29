@@ -1,4 +1,4 @@
-# Lume · Conversão futura e evolução
+# Lume · Conversão e evolução
 
 ## Diagnóstico somente leitura
 
@@ -31,7 +31,7 @@ Catálogos de referência do código incluem Pix, Dinheiro, Crédito, Débito, T
 
 Estado legado conserva a seleção original por efeito dentro do período e compra ausente ou efeito até hoje em São Paulo. Pendências globais com compra presente e efeito posterior a hoje. Em gasto no crédito usar referência técnica inativa “Cartão legado” para agrupar, sem afirmar qual cartão físico foi usado. Se faltar configuração, criar marcador técnico sem origem de linha e dias nulos. Datas do ciclo desconhecidas ficam nulas, inclusive corte configurado na época. Compra programada conserva fechamento conhecido. Pagamento real separado fica nulo quando desconhecido. Não criar clientes, contratos, itens, sessões, recorrências ou cadastros pessoais por suposição. Preservar ordenação antiga por dia e chave numérica decrescentes nos empates entre legados.
 
-## Ensaio previsto para a Fase 07
+## Procedimento de migração
 
 1. Preservar original e cópia consistente SQLite verificada fora do Git. Trabalhar localmente só sobre cópia privada, com versão do esquema e integridade verificadas. Congelar novas edições na transferência final.
 2. Identificar o instantâneo por resumo de conteúdo e UUID de fonte persistido no manifesto privado de conversão. Associar a cada tabela, chave e papel um UUID de destino estável. Guardar também mapas de catálogos e decisões de revisão. Não registrar texto pessoal em logs. Mesma fonte e mapa repetem a conversão em destino isolado vazio. Se já aplicada, conferir correspondência e não reinserir. Sem mapa recuperável, fonte alterada ou colisão, interromper e reconciliar antes de qualquer substituição.
@@ -57,3 +57,9 @@ Em evolução futura, conferir espaço e cópia recuperável antes de atualizar.
 Na conversão, manter X12.situacao legado, dataPrevista e X13.recebimentoPrevisto nulos quando desconhecidos. Sinalizar datas futuras legadas para revisão manual antes de ativar o destino. Preservar a comparação histórica em separado. Não converter previsão em recebimento ou visita realizada por passagem do tempo. Permitir associação manual posterior por ID confirmado, com histórico, sem alterar a descrição, o identificador ou o valor de origem. D11–D18 não autorizam recalcular ciclos, preços, devoluções ou estimativas antigas por suposição.
 
 Se faltar espaço ou houver versão de arquivo incompatível, não iniciar alteração estrutural. Em interrupção conferir versão e totais antes de retomar. Conservar cópia preventiva e aplicativo compatível para recuperação em ambiente separado. Cache novo não autoriza apagar IndexedDB.
+
+## Conversor preparado na Fase 07
+
+Ensaio apenas fictício com `python3 tests/transferencia/executar.py`. O utilitário `python3 ferramentas/converter.py COPIA_SQLITE PASTA_PRIVADA` requer Python 3.12 e Node 24, pasta privada existente fora do Git e cópia consistente isolada. Recusa o original do projeto. Lê com mode=ro, verifica esquema e integridade, solicita senha no terminal e cria JSON protegido e manifesto privado sem sobrescrever arquivos. Guardar o manifesto com segurança e reutilizar a mesma pasta para repetir com a mesma fonte. Sem manifesto anterior uma nova execução cria outra identidade. Não usar esse caminho para atualizar uma base já convertida.
+
+A conversão não grava no IndexedDB. Examinar primeiro em consulta isolada. A conferência detalhada por período, a resolução manual de ambiguidades e a autorização para migrar dados reais continuam pendentes.

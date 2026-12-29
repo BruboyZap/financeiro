@@ -5,7 +5,7 @@ const {exigir,inteiro,opcao,referencia,unicos,ativo}=motor
 const financeiras=['contratos','atendimentos','movimentos','ocorrencias','itens']
 const avisos=['aniversario','pacote','validade','termino','material','conta','atraso','credito','backup','armazenamento','atualizacao']
 const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
-const normalizar=s=>motor.texto(s,Infinity).normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,' ').toLocaleLowerCase('pt-BR')
+export const normalizar=s=>motor.texto(s,Infinity).normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,' ').toLocaleLowerCase('pt-BR')
 
 function numerar(base,loja,r,antes){
   if(loja==='clientes')r.nomeBusca=normalizar(r.nome)
@@ -72,7 +72,7 @@ function completar(b,loja,r,antes){
   if(loja==='servicos')for(const t of r.tarifas??[])obter('meios',t.meioId,!antes?.tarifas.some(x=>x.meioId===t.meioId))
 }
 
-function validar(b,loja,r,a){
+export function validar(b,loja,r,a,leitura=false){
   const fixos={series:['frequencia'],meios:['tipo'],unidades:['sigla'],preferencias:['baseId'],
     contratos:['clienteId','modeloId','anteriorId','totalCent','contratacao'],
     movimentos:['tipo','originalId','contratoId','atendimentoId','ocorrenciaId'],
@@ -102,12 +102,13 @@ function validar(b,loja,r,a){
     case 'categorias':
       if(r.paiId){
         const pai=referencia(b.categorias,r.paiId)
-        exigir(!pai.paiId&&(!r.ativa||pai.ativa),'CLASSE')
+        exigir(!pai.paiId&&(leitura||!r.ativa||pai.ativa),'CLASSE')
       }
       break
     case 'modelos': motor.validarModelo({...r,ativo:true});break
     case 'series': motor.validarSerie(r);break
     case 'ocorrencias':
+      if(leitura)break
       if(a)exigir(motor.aberta(a,b.movimentos),'QUITACAO')
       else{
         const serie=referencia(b.series,r.serieId)
@@ -147,7 +148,9 @@ function validar(b,loja,r,a){
       break
     case 'avisos': {
       const tabelas=['clientes','contratos','contratos','contratos','materiais','ocorrencias','ocorrencias','movimentos','base','base','base']
-      referencia(b[tabelas[avisos.indexOf(opcao(r.tipo,avisos))]],r.alvoId)
+      const lista=b[tabelas[avisos.indexOf(opcao(r.tipo,avisos))]]
+      if(leitura)exigir(lista.some(x=>x.id===r.alvoId),'REFERENCIA')
+      else referencia(lista,r.alvoId)
     }
   }
 }
@@ -189,7 +192,7 @@ export function preparar(b,{operacaoId,revisao,alteracoes,lixeira},novoId){
     const a=b[loja].find(x=>x.id===r.id)
     exigir(a?rev===a.rev:rev===null&&loja!=='preferencias','REVISAO')
     exigir(lixeira||(!r.excluidoEm&&!r.loteId&&(!a||ativo(a))),'LIXEIRA')
-    exigir(r.origem==null,'ORIGEM')
+    exigir(igual(r.origem??null,a?.origem??null),'ORIGEM')
     Object.assign(r,{criadoEm:a?.criadoEm??agora,alteradoEm:agora,versao:1,rev:inteiro((rev??0)+1)})
     numerar(base,loja,r,a)
     if(!lixeira)completar(estado,loja,r,a)
