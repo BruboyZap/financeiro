@@ -1,1 +1,20 @@
-<svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 320 90" width="100%" xmlns="http://www.w3.org/2000/svg"><text x="68" y="53" font-family="Georgia,serif" font-size="40" text-anchor="middle" fill="#34251E">Lume</text><path d="M116 10 Q117 17 124 18 Q117 19 116 26 Q115 19 108 18 Q115 17 116 10" fill="#B59A72"/><text x="68" y="70" font-size="8" letter-spacing="1" text-anchor="middle" fill="#34251E">CONTROLE FINANCEIRO</text><line x1="148" y1="10" x2="148" y2="80" stroke="#CDBDAB"/><text x="234" y="43" font-family="Georgia,serif" font-size="36" text-anchor="middle" fill="#34251E">HG</text><text x="234" y="65" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#34251E">Studio Heloisa Gama</text></svg>
+<svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 320 90" width="100%" xmlns="http://www.w3.org/2000/svg"><text x="68" y="53" font-family="Georgia,serif" font-size="40" text-anchor="middle" fill="#34251E">Lume</text><path d="M116 10 Q117 17 124 18 Q117 19 116 26 Q115 19 108 18 Q115 17 116 10" fill="#B59A72"/><text x="68" y="70" font-size="8" letter-spacing="1" text-anchor="middle" fill="#34251E">CONTROLE FINANCEIRO</text><line x1="148" y1="10" x2="148" y2="80" stroke="#CDBDAB"/>  <title>Lume — Controle Financeiro | Studio Heloisa Gama</title>
+  <defs>
+    <path id="g" d="M498 297 C493 315 463 298 425 304 C378 311 348 358 348 406 C348 466 389 515 445 515 C470 515 499 488 511 515 L511 424 Q511 408 524 404 H476 Q489 408 489 424 V473 C489 497 465 510 445 510 C398 510 373 464 373 406 C373 343 399 307 446 307 Q490 307 506 342 Z"/>
+    <mask id="entrelace" maskUnits="userSpaceOnUse" x="240" y="165" width="550" height="360">
+      <rect x="240" y="165" width="550" height="360" fill="white"/>
+      <use href="#g" fill="black" stroke="black" stroke-width="9"/>
+    </mask>
+  </defs>
+  <g fill="#34251E" transform="translate(149 -24) scale(.164)">
+    <g mask="url(#entrelace)">
+      <path id="haste" d="M293 171.5H349Q333.5 175 333.5 199V349Q333.5 373 349 377H293Q308.5 373 308.5 349V199Q308.5 175 293 171.5"/>
+      <use href="#haste" x="122"/>
+      <path d="M433 284 C369 218 247 255 247 354 C247 424 310 452 375 452 C472 452 559 404 672 445 V435 C592 376 473 450 373 449 C307 448 260 417 260 354 C260 255 370 228 433 289Z"/>
+    </g>
+    <use href="#g"/>
+    <path d="M687 443L693 446L691 440Q690 437 695 435L708 429L714 437L704 449Q701 453 696 449L687 444ZM710 430L743 404L747 410L715 435ZM741 394Q737 391 742 388L771 373Q774 371 777 375L785 386Q787 389 783 392L762 415Q760 418 757 413L754 415L739 397Z"/>
+    <path d="M740 395L783 384M759 383L768 408" fill="none" stroke="#231913" stroke-width="1.5"/>
+  </g>
+  <text x="234" y="81" font-family="Georgia,serif" font-size="17" text-anchor="middle" fill="#34251E">Studio Heloisa Gama</text>
+</svg>
