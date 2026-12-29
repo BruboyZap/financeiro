@@ -1,5 +1,6 @@
+from calendar import monthrange
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from flask import abort
 import re
@@ -45,15 +46,29 @@ def create_app(database=None):
     @app.get("/")
     def painel():
         hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
-        mes = request.args.get("mes", hoje.isoformat()[:7])
+        periodo = request.args.get("periodo", "mes")
+        if periodo not in ("dia", "semana", "mes"):
+            abort(400)
         try:
-            inicio = date.fromisoformat(mes + "-01")
-        except ValueError:
+            if "mes" in request.args:
+                referencia = date.fromisoformat(request.args["mes"] + "-01")
+                if referencia == hoje.replace(day=1):
+                    referencia = hoje
+            else:
+                referencia = date.fromisoformat(request.args.get("data", hoje.isoformat()))
+            inicio = fim = referencia
+            if periodo == "semana":
+                inicio = referencia - timedelta(days=referencia.weekday())
+                fim = inicio + timedelta(days=6)
+            elif periodo == "mes":
+                inicio = referencia.replace(day=1)
+                fim = referencia.replace(day=monthrange(inicio.year, inicio.month)[1])
+        except (ValueError, OverflowError):
             abort(400)
         with closing(conectar()) as db:
             itens = db.execute(
-                "SELECT * FROM caixa WHERE dia LIKE ? ORDER BY dia DESC, id DESC",
-                (mes + "-%",)
+                "SELECT * FROM caixa WHERE dia BETWEEN ? AND ? ORDER BY dia DESC, id DESC",
+                (inicio.isoformat(), fim.isoformat())
             ).fetchall()
         gastos = Counter()
         receitas = []
@@ -65,8 +80,8 @@ def create_app(database=None):
         total = sum(receitas)
         n = len(receitas)
         return render_template(
-            "index.html", mes=mes, itens=itens, grupos=grupos, pagamentos=pagamentos,
-            dia=hoje if hoje.replace(day=1) == inicio else inicio,
+            "index.html", periodo=periodo, itens=itens, grupos=grupos, pagamentos=pagamentos,
+            dia=referencia, inicio=inicio, fim=fim,
             gastos=gastos.most_common(), saidas=sum(gastos.values()), entradas=total,
             quantidade=n, media=(total + n // 2) // n if n else 0,
         )
@@ -100,7 +115,7 @@ def create_app(database=None):
             db.execute("""INSERT INTO caixa (dia,categoria,descricao,pagamento,valor)
                           VALUES (?,?,?,?,?)""",
                        (dia, categoria, descricao, pagamento, centavos))
-        return redirect(url_for("painel", mes=dia[:7]), code=303)
+        return redirect(url_for("painel", periodo=request.form.get("periodo", "mes"), data=dia), code=303)
 
     @app.post("/excluir/<int:codigo>")
     def excluir(codigo):
@@ -109,6 +124,7 @@ def create_app(database=None):
             if not item:
                 abort(404)
             db.execute("DELETE FROM caixa WHERE id=?", (codigo,))
-        return redirect(url_for("painel", mes=item["dia"][:7]), code=303)
+        return redirect(url_for("painel", periodo=request.form.get("periodo", "mes"),
+                                data=request.form.get("data", item["dia"])), code=303)
 
     return app

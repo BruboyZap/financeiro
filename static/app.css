@@ -52,3 +52,8 @@ body{font-size:13px}
 .row i{display:none}
 section i{width:24px;height:24px;font-size:16px;line-height:24px}
 }
+nav{display:flex;background:#f1dfe6;border-radius:12px;padding:4px}
+nav a{padding:10px 16px;color:#792746;font-weight:600;text-decoration:none;border-radius:9px}
+nav a[aria-current]{background:#852e53;color:white}
+.periodo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;color:#704459}
+.title{flex-wrap:wrap;gap:14px}

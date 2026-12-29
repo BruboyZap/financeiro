@@ -7,9 +7,24 @@
 <header><div class="wrap flex"><div class="logo">✽ Lume</div><span>Estúdio de unhas</span></div></header>
 <main class="wrap">
 <div class="flex title"><h1>Caixa do salão</h1>
-<form><input aria-label="Mês de referência" type="month" name="mes" value="{{ mes }}" required onchange="if(this.value)this.form.requestSubmit()"></form></div>
+<nav aria-label="Período do balanço">
+{% for chave,nome in [('dia','Dia'),('semana','Semana'),('mes','Mês')] %}
+<a href="{{ url_for('painel', periodo=chave, data=dia) }}" {% if chave==periodo %}aria-current="page"{% endif %}>{{ nome }}</a>
+{% endfor %}
+</nav></div>
+<form class="periodo">
+<input type="hidden" name="periodo" value="{{ periodo }}">
+{% if periodo=='mes' %}
+<input aria-label="Mês de referência" type="month" name="mes" value="{{ dia.isoformat()[:7] }}" required onchange="if(this.value)this.form.requestSubmit()">
+{% else %}
+<input aria-label="Data de referência" type="date" name="data" value="{{ dia }}" required onchange="if(this.value)this.form.requestSubmit()">
+{% endif %}
+{% if periodo=='semana' %}
+<span>Segunda a domingo · {{ inicio.strftime('%d/%m/%Y') }} a {{ fim.strftime('%d/%m/%Y') }}</span>
+{% endif %}
+</form>
 <section>
-{% for nome,valor,icone in [('Saldo do mês',entradas-saidas,'✧'),('Atendimentos',entradas,'↗'),('Gastos',saidas,'↘'),('Ticket médio',media,'≈')] %}
+{% for nome,valor,icone in [({'dia':'Saldo do dia','semana':'Saldo da semana','mes':'Saldo do mês'}[periodo],entradas-saidas,'✧'),('Atendimentos',entradas,'↗'),('Gastos',saidas,'↘'),('Ticket médio',media,'≈')] %}
 <article><div class="flex">{{ nome }} <i>{{ icone }}</i></div><strong>{{ valor|moeda }}</strong>
 <small>{{ ['Entradas menos gastos', quantidade|string + (' atendimento' if quantidade==1 else ' atendimentos'), gastos|length|string + (' categoria' if gastos|length==1 else ' categorias'), 'Por atendimento'][loop.index0] }}</small></article>
 {% endfor %}
@@ -27,7 +42,7 @@
 <small>{{ item.dia[8:] }}/{{ item.dia[5:7] }} · {{ item.pagamento }}
 {% if not entrada or item.descricao %} · {{ item.descricao if entrada else item.categoria }}{% endif %}</small></div>
 <b class="{{ 'green' if entrada else 'pink' }}">{{ item.valor|moeda }}</b>
-<form method="post" action="/excluir/{{ item.id }}" onsubmit="return confirm('Excluir este lançamento definitivamente?')"><button class="delete" aria-label="Excluir lançamento" title="Excluir lançamento">×</button></form></div>
+<form method="post" action="/excluir/{{ item.id }}" onsubmit="return confirm('Excluir este lançamento definitivamente?')"><input type="hidden" name="periodo" value="{{ periodo }}"><input type="hidden" name="data" value="{{ dia }}"><button class="delete" aria-label="Excluir lançamento" title="Excluir lançamento">×</button></form></div>
 {% endfor %}
 <div id="empty" {% if itens %}hidden{% endif %}><div>✧</div>Nenhuma movimentação neste período.<small>Registre um atendimento ou gasto para começar.</small></div>
 </article>
@@ -36,7 +51,7 @@
 <div class="category"><div class="flex"><span>{{ categoria }}</span><b>{{ total|moeda }}</b></div>
 <meter max="{{ saidas }}" value="{{ total }}">{{ total }}/{{ saidas }}</meter></div>
 {% else %}
-<p>Os gastos do mês aparecerão aqui, agrupados por categoria.</p>
+<p>Os gastos do período aparecerão aqui, agrupados por categoria.</p>
 {% endfor %}
 <div class="flex total">Total <b>{{ saidas|moeda }}</b></div>
 </article>
@@ -46,6 +61,7 @@
 <dialog id="{{ tipo }}">
 <div class="flex"><h2>Novo {{ tipo }}</h2><button aria-label="Fechar" class="delete" onclick="this.closest('dialog').close()">×</button></div>
 <form action="/{{ tipo }}" method="post">
+<input type="hidden" name="periodo" value="{{ periodo }}">
 <label>{{ 'Serviço' if entrada else 'Categoria' }}<select name="categoria">{% for opcao in opcoes %}<option>{{ opcao }}</option>{% endfor %}</select></label>
 <label>{{ 'Cliente ou observação (opcional)' if entrada else 'Descrição do gasto' }}<input name="descricao" maxlength="120" placeholder="{{ 'Ex. Ana, francesinha' if entrada else 'Ex. Esmaltes e lixas' }}" {% if not entrada %}required pattern=".*\S.*"{% endif %}></label>
 <label>Valor (R$)<input name="valor" inputmode="decimal" required pattern="(?=.*[1-9])[0-9]{1,10}([.,][0-9]{1,2})?" title="Valor positivo sem separador de milhar, como 120,50" placeholder="0,00"></label>

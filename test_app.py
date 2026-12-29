@@ -39,3 +39,19 @@ class Caixa(unittest.TestCase):
         resposta = self.client.post("/excluir/1", follow_redirects=True)
         self.assertNotIn("R$ 10,00", resposta.text)
         self.assertEqual(self.client.post("/excluir/1").status_code, 404)
+
+    def test_dia_e_semana_na_virada_do_ano(self):
+        self.inserir("atendimento", "500", dia="2025-12-28")
+        self.inserir("atendimento", "100", dia="2025-12-29")
+        self.inserir("atendimento", "60")
+        self.inserir("gasto", "10", "Materiais")
+        self.inserir("gasto", "15", "Limpeza", "2026-01-04")
+        self.inserir("atendimento", "700", dia="2026-01-05")
+        dia = self.client.get("/?periodo=dia&data=2026-01-01").text
+        self.assertIn("<strong>R$ 50,00</strong>", dia)
+        self.assertEqual(dia.count('data-tipo='), 2)
+        semana = self.client.get("/?periodo=semana&data=2026-01-01").text
+        self.assertIn("29/12/2025 a 04/01/2026", semana)
+        self.assertEqual(semana.count('data-tipo='), 4)
+        for valor in ["135", "160", "25", "80"]:
+            self.assertIn(f"<strong>R$ {valor},00</strong>", semana)
