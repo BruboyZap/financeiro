@@ -35,7 +35,7 @@ Sem falha crítica ou alta conhecida remanescente nos casos revisados. A falha d
 
 ## Execução reproduzível
 
-Node v24.22.3 e Python 3.12.14. Os 100 testes iniciais passaram antes das mudanças. Na revisão final passaram 101 unitários, 10 fluxos A–J e 4 regressões. Total de 116 testes JS distintos, 0 falhos, ignorados, cancelados ou pendentes. Resultado idêntico nos três fusos. Os 6 testes Flask passaram com bases temporárias. Fora da contagem, 40 pares de conversão e apresentação e 432 fechamentos conferidos diretamente com o Python, sem divergências. A suíte inclui 500 combinações de rateio com soma exata, peso zero e repetibilidade.
+Node v24.22.3 e Python 3.12.14. Os 100 testes iniciais passaram antes das mudanças. Na revisão final passaram 102 unitários, 10 fluxos A–J e 4 regressões. Total de 116 testes JS distintos, 0 falhos, ignorados, cancelados ou pendentes. Resultado idêntico nos três fusos. Os 6 testes Flask passaram com bases temporárias. Fora da contagem, 40 pares de conversão e apresentação e 432 fechamentos conferidos diretamente com o Python, sem divergências. A suíte inclui 500 combinações de rateio com soma exata, peso zero e repetibilidade.
 
 ```sh
 node --test
@@ -111,4 +111,4 @@ Revisão por commit dos caminhos, diffs e versões completas alteradas, inclusiv
 
 Correções 084b1fd e e1aedc1, testes 196ed42. Critérios técnicos atingidos para o motor em memória. Primeiro envio normal confirmado no GitHub na branch `pwa-local` em `33866c0ad703fb9340f1e9969b3235b2249adaa8`. Os oito commits originais e quatro complementares estavam presentes, com 13 arquivos do motor, 18 arquivos em tests e 15 documentos. Histórico local e remoto idênticos. Nenhum arquivo privado identificado no conjunto enviado. A main e a referência de recuperação permaneceram em `d35b71e`.
 
-O registro de conclusão no roadmap passa a valer após confirmação deste segundo envio documental na mesma branch. Fase 06 não iniciada.
+Segundo envio documental confirmado na mesma branch em `15f34a7528a292701c77a208809b99f074554902`, com histórico local e remoto idênticos. Fase 05 oficialmente concluída. Fase 06 não iniciada.
