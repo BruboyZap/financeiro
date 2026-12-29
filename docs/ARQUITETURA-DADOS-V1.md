@@ -1,6 +1,6 @@
 # Lume 1.0 · Arquitetura aprovada na Fase 04
 
-A unidade de trabalho é uma base de um salão por origem e perfil de navegador. GitHub guarda código e documentação. Cloudflare Pages serviria HTML, CSS e JavaScript nativo estáticos por HTTPS. No primeiro acesso preparar recursos locais da PWA. Depois disso as operações dependem apenas do navegador. Sem conta remota, transmissão de registros, sincronização ou custo obrigatório. Validar separadamente Android, iOS e computador, inclusive instalação e isolamento entre navegador e app instalado.
+A unidade de trabalho é uma base de um salão por origem e perfil de navegador. GitHub guarda código e documentação. Cloudflare Pages serviria HTML, CSS e JavaScript nativo estáticos por HTTPS. No primeiro acesso preparar recursos locais da PWA. Depois disso as operações dependem apenas do navegador. Sem conta remota, transmissão de registros, sincronização ou custo obrigatório. Priorizar iPhone 13 e Windows, inclusive instalação e isolamento entre navegador e app instalado.
 
 ```mermaid
 flowchart LR
@@ -117,3 +117,26 @@ Se houver indícios de cópia antiga, comparar primeiro marcas e os dois contado
 | Antes do lançamento | P01 definir com orientação adequada bases legais, prazos por classe, descarte e cópias antigas. P03 rever segurança, licenças e termos gratuitos. Revalidar P04 em dispositivos reais |
 
 Nenhuma instalação autorizada por D09. Avaliar PDF, XLSX e CSV quanto a licença comercial, versão, segurança, tamanho, desempenho e uso offline empacotado sem CDN. Validar todos os critérios da [matriz](MATRIZ-FUNCIONALIDADES.md) antes de publicar.
+
+## Persistência local na Fase 06
+
+Em `public/js/dados/banco.mjs`, `abrir()` abre lume versão 1. O primeiro acesso cria X01–X19 e os índices da tabela, raiz, perfil e preferências. Catálogos começam vazios. Atualização aditiva transacional preserva registros. Outras conexões fecham ao mudar a versão. Em FECHAR_OUTRAS_ABAS fechar abas antigas e tentar novamente. Versão superior impede abertura antiga, sem apagar dados.
+
+`consultar(db, loja, {indice, chave, incluirExcluidos})` retorna uma lista, por padrão ativa. Sem índice busca pela chave primária. Índices compostos usam nomes separados por vírgula e chave em lista ou IDBKeyRange. Exemplo de gravação com a revisão lida antes da edição:
+
+```js
+const [base] = await consultar(db, 'base')
+const comando = {
+  operacaoId: novoId(), revisao: base.revisao,
+  alteracoes: [{loja:'clientes', registro:{nome:'Exemplo fictício'}}]
+}
+const resultado = await gravar(db, comando)
+```
+
+Para editar, enviar registro completo atualizado e `rev` anterior ao lado de `registro`. Criar IDs relacionados com `novoId()` antes do cálculo. Enviar juntos os resultados do motor, por exemplo atendimento e movimento de avulso, contrato com nome e pagamento ou itens e despesa de adquirir. Informar cadastros antes dos dependentes. Para excluir substituir alteracoes por `lixeira: {id, loteId: novoId()}`. Para recuperar usar o mesmo lote com `recuperar: true` em novo comando. Janela de 30 dias, sem descarte automático enquanto P01 estiver aberta. Desativar cadastros e arquivar clientes sem direitos pendentes.
+
+`operacoes.mjs` valida o conjunto dentro da escrita, em conjunto com o motor e o formato de `esquema.mjs`. Uma transação abrange as 19 coleções, relê os registros e apenas as chaves do histórico. Escolha para o volume pequeno do salão. Cada comando avança revisão, marca e contadores aplicáveis e inclui X19 sem textos pessoais. Aguardar complete. Em dúvida consultar historico por operacaoId antes de repetir. Reusar o ID na tentativa. Em CONFLITO reler e revisar. Em SEM_ESPACO liberar espaço sem limpar dados do site. Se indisponível, interromper a gravação.
+
+`solicitarPersistencia()` tenta obter proteção contra descarte quando suportada. Mesmo concedida, limpeza do navegador ou perda do aparelho pode apagar dados. Validar Chrome e Safari no iPhone e Opera GX no Windows antes de dados reais. Navegadores, perfis e PWA instalada podem ter bases distintas. Sem sincronização.
+
+Testes na raiz com `node --test` e, no ambiente com Chromium e Playwright Python disponíveis, `python3 tests/indexeddb/executar.py`. O segundo usa perfil temporário, IndexedDB real e dados fictícios. Nenhuma biblioteca é necessária em produção.

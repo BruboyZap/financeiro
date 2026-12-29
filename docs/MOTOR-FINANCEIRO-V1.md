@@ -4,7 +4,7 @@ Fase 05, revisão técnica registrada em [validação](VALIDACAO-FASE-05.md). M�
 
 ## Limites e contratos
 
-Funções síncronas recebem projeções de registros do [dicionário](DICIONARIO-DADOS-V1.md), devolvem valores ou propostas e não gravam nada. Os objetos retornados podem compartilhar referências internas com a entrada. Tratá-los como imutáveis. Não serializar diretamente como registros completos. A futura camada de aplicação deverá acrescentar IDs onde ausentes, nomes históricos, códigos, metadados comuns, revisão e eventos mínimos. Confirmar valores e data real com a pessoa antes de efetivar. Sem autenticação, sincronização, alertas visuais ou exclusão definitiva.
+Funções síncronas recebem projeções de registros do [dicionário](DICIONARIO-DADOS-V1.md), devolvem valores ou propostas e não gravam nada. Os objetos retornados podem compartilhar referências internas com a entrada. Tratá-los como imutáveis. Não serializar diretamente como registros completos. A [camada IndexedDB](ARQUITETURA-DADOS-V1.md#persistência-local-na-fase-06) completa códigos, rótulos de referência, metadados, revisão e histórico. Fornecer IDs relacionados e nome do contrato ao montar o comando. Confirmar valores e data real com a pessoa antes de efetivar. Sem autenticação, sincronização, alertas visuais ou exclusão definitiva.
 
 ### 05.1 · Fundação
 

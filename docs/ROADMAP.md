@@ -4,7 +4,7 @@
 
 **Fase 05 — Oficialmente concluída.**
 
-**Fase 06 — Planejada, aguardando autorização do proprietário.**
+**Fase 06 — Implementada localmente, aguardando aprovação final.**
 
 Objetivo de custo adicional zero, com código no GitHub e dados financeiros exclusivamente nos dispositivos na versão PWA. Cada etapa depende da validação da anterior. A referência funcional está em [Regras da versão original](REFERENCIA-PRE-PWA.md).
 
@@ -15,7 +15,7 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 03 | Definição de novas funcionalidades | Exclusivamente levantar, planejar e definir as novas funcionalidades do Lume antes de projetar o banco de dados | 37 funcionalidades e [D01–D10](DECISOES-V1.md) aprovadas. Concluída após verificações documentais e confirmação do envio de `b6c40b2` à branch `pwa-local` no GitHub |
 | 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Concluída em 29/12/2026 após aprovação, verificações documentais e confirmação dos 11 documentos no commit `23764ea` da branch `pwa-local` no GitHub |
 | 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Oficialmente concluída |
-| 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Planejada, aguardando autorização do proprietário |
+| 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Implementada localmente, aguardando aprovação final |
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Planejada |
 | 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Planejada |
 | 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Planejada |
@@ -52,4 +52,12 @@ Verificações documentais da Fase 04 conferiram 37 RF e 37 CA, 13 grupos RN, 18
 
 ## Fase 05 — Oficialmente concluída.
 
-Os cinco blocos internos são 05.1 valores, datas e validações, 05.2 caixa, indicadores e cartões, 05.3 recorrências e rateios, 05.4 pacotes, devoluções e materiais e 05.5 integridade e qualidade. Ver [motor](MOTOR-FINANCEIRO-V1.md), [testes](TESTES-FASE-05.md) e [matriz](MATRIZ-FUNCIONALIDADES.md). D19 a D24 registradas, total de 24 decisões. O primeiro envio foi confirmado no GitHub em `33866c0`. Consulte a [validação final](VALIDACAO-FASE-05.md). A Fase 06 não foi iniciada.
+Os cinco blocos internos são 05.1 valores, datas e validações, 05.2 caixa, indicadores e cartões, 05.3 recorrências e rateios, 05.4 pacotes, devoluções e materiais e 05.5 integridade e qualidade. Ver [motor](MOTOR-FINANCEIRO-V1.md), [testes](TESTES-FASE-05.md) e [matriz](MATRIZ-FUNCIONALIDADES.md). D19 a D24 registradas, total de 24 decisões. O primeiro envio foi confirmado no GitHub em `33866c0`. Consulte a [validação final](VALIDACAO-FASE-05.md).
+
+## Fase 06 — Implementada localmente, aguardando aprovação final
+
+O progresso oficial continua em 41,7% até validação e envio autorizado. Ver [acesso local e testes](ARQUITETURA-DADOS-V1.md#persistência-local-na-fase-06). A Fase 07 aguarda autorização.
+
+### Metodologia simplificada
+
+Uma proprietária, um salão, 37 funcionalidades e 12 fases. Priorizar registros no iPhone 13 com Chrome e consultas e manutenção no notebook Windows com Opera GX. Avaliar Safari para instalação futura. Preservar confiabilidade financeira e proteção contra perda, com custo adicional zero. Preferir soluções simples, rápidas de manter, uso econômico de tokens, documentação curta e testes essenciais com dados fictícios. Sem meta percentual de cobertura, auditorias repetidas ou preparação para grandes volumes e múltiplos usuários. Executar a suíte existente uma vez no final e repetir os testes afetados por correções.
