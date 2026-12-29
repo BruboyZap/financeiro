@@ -1,6 +1,6 @@
 # Lume 1.0 — planejamento de interface
 
-Planejamento das funções aprovadas segundo [D01 a D10](DECISOES-V1.md). A disposição visual é uma proposta. A [matriz](MATRIZ-FUNCIONALIDADES.md) define o escopo e as [regras](REGRAS-DE-NEGOCIO-V1.md) orientam os cálculos. Este documento não altera telas.
+Planejamento das funções aprovadas segundo [D01 a D18](DECISOES-V1.md). A disposição visual é uma proposta. A [matriz](MATRIZ-FUNCIONALIDADES.md) define o escopo e as [regras](REGRAS-DE-NEGOCIO-V1.md) orientam os cálculos. Este documento não altera telas.
 
 ## Navegação e contexto
 
@@ -83,3 +83,11 @@ Ficha com linha do tempo de compras e ciclos, última reposição, dias transcor
 - Propor alvos de toque de 44 × 44 pixels CSS, foco visível, rótulos persistentes, ordem lógica de teclado, retorno de foco e cancelamento de diálogos. Usar teclado decimal para dinheiro e respeitar áreas seguras e teclado virtual.
 - Propor contraste mínimo de 4,5 para 1 no texto comum e 3 para 1 no texto grande. Usar texto e ícones além de cor. Verificar ambos os temas, ampliação de 200%, telas estreitas e leitor de tela.
 - Anunciar erros junto ao campo e sucesso após gravação. Enquanto salva, bloquear novo envio. Mostrar estados vazio, carregando, indisponível e recuperação. Validar em celular e computador com exemplos fictícios, inclusive offline.
+
+## Complementos da Fase 04 nas áreas existentes
+
+- D11 distinguir previsto, recebido e realizado, com datas próprias, confirmação manual, correção e cancelamento. Desabilitar reenvio enquanto salva e verificar o resultado antes de repetir. Sem agenda.
+- D12–D13 mostrar corte, vencimento estimado, correção pela fatura e referência original da recorrência anual ao lado da data ajustada.
+- D14–D17 pedir referência ausente, mostrar preço, total contratado, rateio por sessão, bruto e desconto por item, líquido e devolução vinculada com confirmação separada.
+- D18 distinguir duração manual de média histórica, informar insuficiência de dados e identificar previsão em dias inteiros.
+- Mostrar hora da última cópia, mudanças posteriores, origem, versão e resumo comparativo. Alertar para substituição de dados recentes, exigir cópia preventiva e confirmação do aparelho editor. Identificar consulta somente leitura. Explicar limites do PIN e impedir recuperação silenciosa.

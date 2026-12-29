@@ -1,6 +1,6 @@
 # Lume 1.0 — requisitos oficiais aprovados
 
-Fase 03 · Escopo de 37 funcionalidades aprovado pelo proprietário. As decisões D01–D10 foram aprovadas. Estimativas e opções técnicas permanecem sujeitas à validação. Este texto descreve o produto pretendido. A [referência original](REFERENCIA-PRE-PWA.md) descreve o sistema que existe hoje.
+Fases 03 e 04 · Escopo de 37 funcionalidades aprovado pelo proprietário. As decisões D01–D18 foram aprovadas. Estimativas e opções técnicas permanecem sujeitas à validação. Este texto descreve o produto pretendido. A [referência original](REFERENCIA-PRE-PWA.md) descreve o sistema que existe hoje.
 
 ## Objetivo e rastreabilidade
 
@@ -56,7 +56,7 @@ A [matriz](MATRIZ-FUNCIONALIDADES.md) integra esta especificação. Cada RF corr
 
 ## Preparação conceitual para a Fase 04
 
-Estas relações descrevem o negócio. A escolha de esquema, índices, chaves concretas, versões e migrações permanece na fase seguinte, após aprovação.
+Estas relações descrevem o negócio. A [arquitetura aprovada](ARQUITETURA-DADOS-V1.md) detalha essas relações.
 
 | Conceitos | Relações e dependências a preservar |
 | --- | --- |
@@ -66,7 +66,7 @@ Estas relações descrevem o negócio. A escolha de esquema, índices, chaves co
 | Modelo, contrato, direito de uso, sessão | Uma cliente pode ter vários contratos. Distinguir limite por serviço, utilização, correção e atendimento. Renovação referencia o anterior |
 | Movimento, pagamento, estorno, cartão, ciclo | Relacionar origem e seus efeitos, inclusive reversões. Preservar compra, vencimento, fechamento e data financeira, sem multiplicar lançamentos por vínculo |
 | Categoria, subcategoria, série, ocorrência | Subcategoria pertence à categoria. Uma série produz várias ocorrências distinguíveis e cada quitação referencia o gasto correspondente |
-| Material, unidade, reposição e despesa | Uma reposição liga custo e evento de compra. Não pressupor conversão entre unidades. Decidir compras com vários materiais antes de fixar cardinalidade |
+| Material, unidade, reposição e despesa | Uma reposição liga custo e evento de compra. Não pressupor conversão entre unidades. Uma despesa admite vários itens conforme D06 |
 | Histórico, lixeira e gestão pessoal | Restaurar conjuntos coerentes, identificar o que deve permanecer anônimo e impedir restauração de segredos |
 | Cópia, revisão e contexto de consulta | Preservar identidade entre dispositivos, procedência e compatibilidade. Separar base ativa e consulta temporária. Derivar indicadores, nunca importá-los como fatos |
 
@@ -76,31 +76,31 @@ O [registro de decisões](DECISOES-V1.md) complementa os requisitos e separa as 
 
 | Requisito | Funcionalidade | Decisões |
 | --- | --- | --- |
-| RF01 | Dashboard financeiro | D01, D03, D04, D05, D06, D07, D08 |
-| RF02 | Personalização de serviços e preços | D02 |
+| RF01 | Dashboard financeiro | D01, D03, D04, D05, D06, D07, D08, D11, D17 |
+| RF02 | Personalização de serviços e preços | D02, D14 |
 | RF03 | Categorias e subcategorias de despesas | D05, D06 |
 | RF04 | Formas de pagamento personalizáveis | D04, D05 |
-| RF05 | Edição de lançamentos | D01, D03, D04, D05, D06, D07 |
-| RF06 | Múltiplos cartões | D04 |
-| RF07 | Despesas recorrentes | D04, D05, D08 |
-| RF08 | Duplicação de lançamentos | D05, D06 |
+| RF05 | Edição de lançamentos | D01, D03, D04, D05, D06, D07, D11, D12, D16, D17 |
+| RF06 | Múltiplos cartões | D04, D12 |
+| RF07 | Despesas recorrentes | D04, D05, D08, D13 |
+| RF08 | Duplicação de lançamentos | D05, D06, D11 |
 | RF09 | Pesquisa avançada | D04, D07 |
-| RF10 | Combinação de filtros | D01, D04, D05, D06 |
-| RF11 | Gráficos financeiros | D01, D04, D06, D09 |
-| RF12 | Relatórios de serviços e clientes | D01, D02, D09 |
+| RF10 | Combinação de filtros | D01, D04, D05, D06, D11, D12 |
+| RF11 | Gráficos financeiros | D01, D04, D06, D09, D17 |
+| RF12 | Relatórios de serviços e clientes | D01, D02, D09, D11, D15, D17 |
 | RF13 | Exportação em PDF e Excel | D09 |
 | RF14 | Cadastro e código exclusivo | D03, D07, D10 |
 | RF15 | Busca automática de clientes | D07 |
-| RF16 | Ficha individual e histórico | D01, D02, D03, D07, D08, D10 |
-| RF17 | Sistema de pacotes | D01, D02, D03, D07, D08 |
+| RF16 | Ficha individual e histórico | D01, D02, D03, D07, D08, D10, D11, D15, D17 |
+| RF17 | Sistema de pacotes | D01, D02, D03, D07, D08, D14, D15, D17 |
 | RF18 | Avisos de renovação | D02, D03, D08 |
 | RF19 | Lembretes de aniversário | D07, D08 |
-| RF20 | Cadastro de materiais | D06 |
-| RF21 | Reposição vinculada às despesas | D04, D06 |
-| RF22 | Histórico de reposições | D06 |
-| RF23 | Estimativa de duração | D06 |
-| RF24 | Previsão de próximas reposições | D06, D08 |
-| RF25 | Evolução de preços dos materiais | D06 |
+| RF20 | Cadastro de materiais | D06, D18 |
+| RF21 | Reposição vinculada às despesas | D04, D06, D12, D16, D18 |
+| RF22 | Histórico de reposições | D06, D16, D18 |
+| RF23 | Estimativa de duração | D06, D18 |
+| RF24 | Previsão de próximas reposições | D06, D08, D18 |
+| RF25 | Evolução de preços dos materiais | D06, D16 |
 | RF26 | Funcionamento offline | D09, D10 |
 | RF27 | Instalação no celular | D09, D10 |
 | RF28 | Backup e restauração | D07, D10 |
@@ -108,10 +108,10 @@ O [registro de decisões](DECISOES-V1.md) complementa os requisitos e separa as 
 | RF30 | Lembretes de backup | D08, D10 |
 | RF31 | Bloqueio por PIN | D10 |
 | RF32 | Lixeira e recuperação | D03, D05, D06, D07, D10 |
-| RF33 | Histórico de alterações | D03, D04, D05, D07, D10 |
+| RF33 | Histórico de alterações | D03, D04, D05, D07, D10, D11, D12, D17 |
 | RF34 | Tema claro e escuro | D10 |
 | RF35 | Consulta de backups no computador | D09, D10 |
-| RF36 | Central de avisos | D04, D05, D06, D08, D10 |
+| RF36 | Central de avisos | D04, D05, D06, D08, D10, D13, D18 |
 | RF37 | Gerenciamento de dados pessoais | D03, D07, D09, D10 |
 
 ## Detalhamento funcional aprovado
@@ -174,3 +174,7 @@ D08 define avisos configuráveis de aniversário e validade com sete dias, 28/02
 ## Fora da versão 1.0
 
 Ficam como possibilidades futuras sujeitas a nova aprovação as compras parceladas, identificação automática de clientes inativas, sincronização automática, banco remoto, agenda, envio automático de WhatsApp, integrações bancárias e estoque por unidade consumida.
+
+## Complementos aprovados na Fase 04
+
+D11 separa realização, previsão e confirmação financeira, inclusive em antecipações. D12 e D13 fixam o vencimento no mês seguinte para dias configurados iguais e o retorno a 29/02 nas anuais. D14–D15 exigem referências válidas e rateio exato com ordem congelada. D16–D18 determinam descontos proporcionais, devoluções por data com bruto preservado e previsão pela média arredondada para cima. Aplicar os [critérios adicionais](DECISOES-V1.md) e os casos 26–40 de [integridade](INTEGRIDADE-DADOS-V1.md) aos RF relacionados. Manter o escopo de 37 funções.

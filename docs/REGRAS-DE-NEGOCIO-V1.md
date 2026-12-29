@@ -1,16 +1,16 @@
 # Lume 1.0 — regras de negócio
 
-[RF e cenários](MATRIZ-FUNCIONALIDADES.md) · [Decisões D01–D10](DECISOES-V1.md) · [Referência pré-PWA](REFERENCIA-PRE-PWA.md)
+[RF e cenários](MATRIZ-FUNCIONALIDADES.md) · [Decisões D01–D18](DECISOES-V1.md) · [Referência pré-PWA](REFERENCIA-PRE-PWA.md)
 
-As decisões D01 a D10 foram aprovadas pelo proprietário. Métodos técnicos sugeridos e pendências P01 a P04 no registro de decisões permanecem sujeitos a validação. Exemplos fictícios.
+As decisões D01 a D18 foram aprovadas pelo proprietário. Métodos técnicos sugeridos e pendências P01 a P04 no registro de decisões permanecem sujeitos a validação. Exemplos fictícios.
 
 ## RN01 · Datas e caixa · RF01, RF05–08, RF10
 
-**Aprovado.** BRL em centavos inteiros. Receitas positivas e saídas negativas na referência. Na apresentação, despesas são magnitudes positivas. Saldo do período = entradas realizadas menos despesas realizadas, sem saldo anterior. Somar uma única vez cada efeito financeiro válido. Desconsiderar lixeira, previsões recorrentes não pagas e compras programadas antes do débito. Pagamentos de pacotes e outras receitas entram no caixa, utilizações pré-pagas não. Uma edição substitui o efeito anterior.
+**Aprovado.** BRL em centavos inteiros. Receitas positivas e saídas negativas na referência. Na apresentação, despesas são magnitudes positivas. Saldo do período = entradas realizadas menos despesas realizadas, com reversões assinadas contabilizadas uma vez e sem saldo anterior. Somar uma única vez cada efeito financeiro válido. Desconsiderar lixeira, previsões recorrentes não pagas e compras programadas antes do débito. Pagamentos de pacotes e outras receitas entram no caixa, utilizações pré-pagas não. Uma edição substitui o efeito anterior.
 
 Usar calendário de São Paulo, datas exibidas em DD/MM/AAAA e limites inclusivos. Dia, segunda a domingo, mês, ano ou intervalo escolhido. Conservar seleção mensal inicial e datas de referência originais. Validar fevereiro, mudança de mês, ano e ordenação por data de efeito e identificador. Evitar converter uma data sem horário em instante que possa mudar de dia em outro fuso.
 
-**Limite de D05.** A confirmação obrigatória aplica-se às recorrências. O sistema legado inclui avulsos futuros no período correspondente. Separar previsão de realização sem converter automaticamente o histórico. A transição dos avulsos futuros ainda requer validação em P02.
+**D11 aprovada.** Separar previsão, realização e pagamento. Exigir confirmação manual única mesmo depois da data. Antecipação entra no dia recebido e não comprova serviço. Contar visitas só após realização. Permitir correção e cancelamento rastreáveis sem apagar pagamentos. Preservar legado identificado e revisar datas futuras ambíguas na conversão. Sem agenda. Manter RN03 e RN04.
 
 ## RN02 · Cadastros e valores · RF02–04, RF14, RF20
 
@@ -33,13 +33,13 @@ Corte 10 e vencimento 17, em modo de fechamento. Compra em 10/12 afeta 10/12. Co
 
 **D04 aprovada.** A compra pertence ao ciclo até o corte inclusive. Ajustar dias inexistentes ao último dia do mês, inclusive fevereiro bissexto. Com compra em 09/12, fechamento em 10/12 e vencimento em 05/01, descontar uma única vez em 09/12, 10/12 ou 05/01, conforme a regra. No modo vencimento a despesa continua pendente mesmo após o corte até a data de efeito. Preservar datas antigas, inclusive do cartão legado sem inventar vencimentos desconhecidos. A instituição pode processar em datas diferentes. Permitir corrigir manualmente com prévia, confirmação e histórico, recalculando os períodos afetados. Não armazenar número completo, CVV, senhas ou credenciais bancárias.
 
-**Detalhe para validação P02.** Para derivar o mês do vencimento, sugere-se a primeira data configurada a partir do corte, com validação específica para dias coincidentes.
+**D12 aprovada.** Vencimento configurado igual ao corte passa ao mês seguinte, inclusive na virada do ano. Ajustar o dia ao mês de destino. Preservar a previsão original e registrar correção pela fatura real.
 
 ## RN04 · Recorrência · RF07, RF36
 
 **Aprovado.** A série guarda a previsão. Ao abrir ou retomar, localizar ocorrências próximas e atrasadas no intervalo ativo. A mesma série e competência originam uma única ocorrência mesmo em reabertura ou toque repetido. Editar individualmente preserva as demais. Confirmar uma vez vincula o pagamento real ao gasto. Se for crédito programado, aplicar RN03 sem segunda saída. Desativar preserva o histórico e interrompe novas previsões.
 
-**D05 aprovada.** Frequências semanal, mensal e anual. No dia 31 usar o último dia disponível e retomar o dia original no mês seguinte. Alterar o valor de uma ocorrência não muda o modelo. Preservar ocorrências históricas ao editar a série. Exibir atrasadas ao desativar para decisão explícita. Recuperar uma ocorrência excluída pela lixeira, sem recriação automática.
+**D05 e D13 aprovadas.** Na anual de 29/02 usar 28/02 em ano comum e retomar 29/02 em ano bissexto sem trocar a competência. Frequências semanal, mensal e anual. No dia 31 usar o último dia disponível e retomar o dia original no mês seguinte. Alterar o valor de uma ocorrência não muda o modelo. Preservar ocorrências históricas ao editar a série. Exibir atrasadas ao desativar para decisão explícita. Recuperar uma ocorrência excluída pela lixeira, sem recriação automática.
 
 ## RN05 · Edição, cópia, lixeira e histórico · RF05, RF08, RF32–33
 
@@ -73,7 +73,7 @@ Avisos de limite configurável, término e validade próxima podem ser marcados 
 
 **Aprovado.** Contar atendimentos efetivamente realizados na data do serviço, incluindo utilizações, sem contar venda isolada como visita. Na ficha, restringir ao identificador da titular. Separar dinheiro recebido de valor associado ao trabalho. Na referência, cada entrada era um atendimento, com ticket igual a receita dividida pelas visitas e arredondamento de meio centavo para cima. A equivalência deixa de valer quando existem pacotes e outras receitas.
 
-**D01 aprovada.** Ticket médio financeiro = soma de recebimentos comerciais de avulsos e pacotes dividida pela quantidade desses recebimentos, ambos pela data de pagamento. Excluir de ambas as médias receitas alheias a serviços. Um cancelamento sem recebimento não cria evento financeiro. Cancelar contrato pago não apaga a entrada. Apresentar estornos e devoluções confirmados separadamente, reduzindo o saldo na data da reversão sem contar novo recebimento ou desfazer visitas realizadas. Para o ticket bruto considerar os recebimentos originais válidos. A apresentação de ajustes líquidos entre períodos permanece em P02. Valor médio por atendimento = soma dos valores atribuídos aos atendimentos realizados dividida pela quantidade deles, pela data de atendimento. Usar o mesmo critério na ficha individual. Mostrar zero quando o divisor for zero e indicar ausência de eventos. O total pago pela cliente deve distinguir recebido bruto e líquido de devoluções.
+**D01 aprovada.** Ticket médio financeiro = soma de recebimentos comerciais de avulsos e pacotes dividida pela quantidade desses recebimentos, ambos pela data de pagamento. Excluir de ambas as médias receitas alheias a serviços. Um cancelamento sem recebimento não cria evento financeiro. Cancelar contrato pago não apaga a entrada. Apresentar estornos e devoluções confirmados separadamente, reduzindo o saldo na data da reversão sem contar novo recebimento ou desfazer visitas realizadas. Para o ticket bruto considerar os recebimentos originais válidos. D17 separa bruto, devoluções confirmadas e líquido por período. Deduzir cada devolução uma vez, fora das despesas operacionais. Valor médio por atendimento = soma dos valores atribuídos aos atendimentos realizados dividida pela quantidade deles, pela data de atendimento. Usar o mesmo critério na ficha individual. Mostrar zero quando o divisor for zero e indicar ausência de eventos. O total pago pela cliente deve distinguir recebido bruto e líquido de devoluções.
 
 | Evento fictício | Entradas | Visitas | Valor atribuído | Ticket financeiro | Média por visita | Restantes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -84,17 +84,17 @@ Avisos de limite configurável, término e validade próxima podem ser marcados 
 
 **D02 aprovada.** Congelar os preços na contratação. Peso de cada serviço = preço de referência vezes quantidade. Distribuir o total proporcionalmente a esses pesos e às sessões, em centavos inteiros. Não recalcular com tarifas futuras. Exemplo com quatro manicures a R$ 30 e duas pedicures a R$ 40. Os pesos são 120 e 80. Num pacote vendido por R$ 180, atribuir R$ 108 às manicures e R$ 72 às pedicures, ou R$ 27 e R$ 36 por sessão, respectivamente. Os valores de desempenho jamais geram outra receita.
 
-A soma final precisa coincidir exatamente com o contrato. Exemplo de R$ 100 em três sessões iguais admite R$ 33,34, R$ 33,33 e R$ 33,33. Sugestão técnica P02 para casos gerais, distribuir resíduos pelas maiores frações, com ordem estável nos empates. Sem referência válida, pedir revisão antes de confirmar.
+A soma final precisa coincidir exatamente com o contrato. Exemplo de R$ 100 em três sessões iguais admite R$ 33,34, R$ 33,33 e R$ 33,33. D14 e D15 exigem referência positiva e maiores restos com desempate pela ordem original de serviços e sessões. Sem referência válida, pedir revisão antes de confirmar.
 
 ## RN09 · Materiais · RF20–25
 
 **Aprovado.** A mesma operação liga material, quantidade positiva, unidade, total, compra e meio à despesa. Compra inicial abre a referência. Término ou proximidade gera um marco de reposição. Antecipação registra custo e compra sem inferir término. Datas reais de início e término refinam a estimativa. No crédito, usar a compra para analisar preços e a data de efeito para o saldo. Exibir separadamente custo adquirido e gasto efetivado. Nenhum consumo unitário obrigatório.
 
-**D06 aprovada.** Uma despesa pode conter vários materiais. Cada item tem quantidade, unidade, valor e classificação próprios. Distribuir descontos e acréscimos com reconciliação em centavos. Exemplo de R$ 30, R$ 45 e R$ 15 gera três registros e uma despesa de R$ 90. Com desconto de R$ 9, uma distribuição possível é R$ 27, R$ 40,50 e R$ 13,50, total R$ 81. Bloquear divergências. Editar, excluir ou restaurar deve atualizar todos os itens, custos, intervalos, previsões e totais em conjunto. Exigir pelo menos dois intervalos válidos para estimativa histórica. Exibir duração manual em separado.
+**D06 aprovada.** Uma despesa pode conter vários materiais. Cada item tem quantidade, unidade, valor e classificação próprios. Distribuir descontos e acréscimos com reconciliação em centavos. Exemplo de R$ 30, R$ 45 e R$ 15 gera três registros e uma despesa de R$ 90. Com desconto de R$ 9, a distribuição D16 pelo valor bruto com resíduos conforme D15 é R$ 27, R$ 40,50 e R$ 13,50, total R$ 81. Bloquear divergências. Editar, excluir ou restaurar deve atualizar todos os itens, custos, intervalos, previsões e totais em conjunto. Exigir pelo menos dois intervalos válidos para estimativa histórica. Exibir duração manual em separado.
 
-**Método de estimativa a validar.** Comparar ciclos do mesmo material, quantidade e unidade equivalentes. Preferir fim menos início real, senão intervalo entre marcos válidos consecutivos, em dias de calendário. Não usar intervalos negativos, nulos, antecipações ou sobreposições ambíguas. Separar quantidades diferentes em amostras distintas até aprovar normalização. Comparar unidades convertíveis somente com conversão explícita. Sem dois intervalos válidos exibir “Histórico insuficiente” e, se houver, mostrar duração informada com rótulo separado.
+**D18 aprovada.** Usar média aritmética de pelo menos dois intervalos válidos, arredondando fração para cima. Comparar ciclos do mesmo material, quantidade e unidade equivalentes. Preferir fim menos início real, senão intervalo entre marcos válidos consecutivos, em dias de calendário. Não usar intervalos negativos, nulos, antecipações ou sobreposições ambíguas. Separar quantidades diferentes em amostras distintas até aprovar normalização. Comparar unidades convertíveis somente com conversão explícita. Sem dois intervalos válidos exibir “Histórico insuficiente” e, se houver, mostrar duração informada com rótulo separado.
 
-Com ciclos comparáveis de 20 e 24 dias, média de 22, mínimo 20 e máximo 24. Próxima data sugerida = início do ciclo atual mais a média arredondada em dias. Sem início, usar último marco identificado. Mostrar atraso como previsão a revisar, nunca como certeza de falta. Frequência pode ser exibida como ciclos por período. Preço unitário da compra = custo dividido pela quantidade. Custo unitário médio ponderado = soma dos custos dividida pela soma das quantidades compatíveis. Arredondar apenas a exibição. A projeção não confirma estoque disponível.
+Com ciclos comparáveis de 20 e 24 dias, média de 22, mínimo 20 e máximo 24. Próxima data sugerida = início do ciclo atual mais a média arredondada para cima em dias. Sem início, usar último marco identificado. Mostrar atraso como previsão a revisar, nunca como certeza de falta. Frequência pode ser exibida como ciclos por período. Preço unitário da compra = custo dividido pela quantidade. Custo unitário médio ponderado = soma dos custos dividida pela soma das quantidades compatíveis. Arredondar apenas a exibição. A projeção não confirma estoque disponível.
 
 ## RN10 · Consultas e relatórios · RF09–13, RF35
 
@@ -127,7 +127,7 @@ Com ciclos comparáveis de 20 e 24 dias, média de 22, mínimo 20 e máximo 24. 
 
 ## RN13 · Integridade transversal · RF01–37
 
-- Validar antes da gravação e aplicar de forma atômica quando tecnicamente possível. Se houver falha, conservar ou recuperar o conjunto completo. Nunca apresentar sucesso parcial.
+- Validar antes da gravação e exigir gravação atômica nas operações vinculadas ou interromper antes de escrever. Se houver falha, conservar ou recuperar o conjunto completo. Nunca apresentar sucesso parcial.
 - Conferir cliente, contrato, cotas por serviço, atendimento e eventual pagamento. Remover ou corrigir uso recompõe apenas a cota atingida. Recuperar exige disponibilidade e vínculo válido. Bloquear conflitos e direitos pendentes até resolução explícita.
 - Conferir cartões e compras, séries e ocorrências, despesas e itens. Recuperar uma única vez e recalcular após cada alteração, sem dupla contagem. Manter itens na lixeira fora dos indicadores ativos.
 - Renomear ou desativar serviço, categoria, subcategoria, meio ou cartão preserva nomes históricos e consulta de registros antigos. Alterar preços e modelos de pacotes ou recorrências não reescreve contratos, ocorrências, datas ou valores anteriores.

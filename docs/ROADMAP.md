@@ -1,6 +1,6 @@
 # Lume — plano de desenvolvimento
 
-**Progresso por etapas — 3 de 12 fases concluídas (25% do roadmap).** A Fase 04 aguarda autorização e não foi iniciada.
+**Progresso por etapas — 3 de 12 fases concluídas (25% do roadmap).** Fase 04 aprovada, aguardando confirmação de envio. Fase 05 não iniciada.
 
 Objetivo de custo adicional zero, com código no GitHub e dados financeiros exclusivamente nos dispositivos na versão PWA. Cada etapa depende da validação da anterior. A referência funcional está em [Regras da versão original](REFERENCIA-PRE-PWA.md).
 
@@ -9,8 +9,8 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 01 | Diagnóstico técnico | Identificar arquitetura, recursos, riscos e limitações | Concluída |
 | 02 | Preservação da versão atual | Testes isolados, tag, branch, cópia SQLite verificada e documentação | Concluída com a branch `pwa-local` e a tag `v0.1-pre-pwa` verificadas no GitHub |
 | 03 | Definição de novas funcionalidades | Exclusivamente levantar, planejar e definir as novas funcionalidades do Lume antes de projetar o banco de dados | 37 funcionalidades e [D01–D10](DECISOES-V1.md) aprovadas. Concluída após verificações documentais e confirmação do envio de `b6c40b2` à branch `pwa-local` no GitHub |
-| 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Aguardando autorização do proprietário |
-| 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Planejada |
+| 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Aprovada, aguardando confirmação de envio |
+| 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Aguardando autorização |
 | 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Planejada |
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Planejada |
 | 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Planejada |
@@ -28,7 +28,7 @@ Os números remetem à [matriz](MATRIZ-FUNCIONALIDADES.md). Cada RF tem uma fase
 | Fase | Cobertura | Trabalho previsto |
 | --- | --- | --- |
 | 03 | 01 a 37 | Preservar [requisitos aprovados](REQUISITOS-V1.md), [regras](REGRAS-DE-NEGOCIO-V1.md) e [planejamento da interface](PLANEJAMENTO-INTERFACE.md) |
-| 04 | 01 a 37 | Após autorização, especificar vínculos, datas, privacidade e versões |
+| 04 | 01 a 37 | Estrutura e salvaguardas aprovadas |
 | 05 | 02, 03, 04, 05, 06, 07, 17, 21, 23, 24 | Calcular com exemplos isolados antes da persistência |
 | 06 | 14, 20, 32, 33, 37 | Persistir também os eventos da fase 05 e preferências dos demais módulos |
 | 07 | 28, 29, 30, 35 | Validar recuperação e leitura isolada. Integrar filtros e relatórios do RF35 na fase 08 |
@@ -39,3 +39,9 @@ Os números remetem à [matriz](MATRIZ-FUNCIONALIDADES.md). Cada RF tem uma fase
 | 12 | 01 a 37 | Recuperação ensaiada e lançamento autorizado |
 
 Sugestão para a fase 08, sujeita à aprovação. Primeiro integrar caixa e cadastros, depois relatórios e consulta de cópias, por fim avisos e acessibilidade. Permanecem as 12 fases.
+
+## Registro da Fase 04
+
+Consultar [arquitetura e índices](ARQUITETURA-DADOS-V1.md), [campos e exemplos](DICIONARIO-DADOS-V1.md), [integridade e cenários](INTEGRIDADE-DADOS-V1.md), [conversão e versões](ESTRATEGIA-MIGRACAO-V1.md) e [backup](ESTRUTURA-BACKUP-V1.md). A [matriz](MATRIZ-FUNCIONALIDADES.md) liga as 37 funcionalidades à arquitetura aprovada. O proprietário aprovou as 19 coleções, os ajustes preventivos e D11–D18, totalizando 18 decisões. Ver [pendências por fase](DECISOES-V1.md) sobre retenção P01, exceções financeiras P02, proteção e compatibilidade P03 e operação P04. Esta documentação não autoriza a etapa seguinte.
+
+Verificações documentais da Fase 04 conferiram 37 RF e 37 CA, 13 grupos RN, 18 decisões, 19 coleções com exemplos JSON, campos, tipos, índices, referências internas e 12 fases. Permanecem 21 operações críticas. Aos 25 cenários originais foram acrescentados 15, totalizando 40. Os exemplos de cálculo foram revisados sem testes de execução do produto.

@@ -1,6 +1,6 @@
-# Lume 1.0 — decisões oficiais da Fase 03
+# Lume 1.0 — decisões oficiais das Fases 03 e 04
 
-O proprietário aprovou as 37 funcionalidades e as dez decisões abaixo. Cada decisão complementa os [requisitos](REQUISITOS-V1.md). Os números RF apontam para a [matriz](MATRIZ-FUNCIONALIDADES.md) e os cenários complementam os critérios CA de mesmo número. A aprovação é de escopo. Os testes do produto ainda serão realizados. Todos os exemplos são fictícios.
+O proprietário aprovou as 37 funcionalidades e as dezoito decisões abaixo. Cada decisão complementa os [requisitos](REQUISITOS-V1.md). Os números RF apontam para a [matriz](MATRIZ-FUNCIONALIDADES.md) e os cenários complementam os critérios CA de mesmo número. A aprovação é de escopo. Os testes do produto ainda serão realizados. Todos os exemplos são fictícios.
 
 ## D01 — Dois indicadores de valor
 
@@ -102,9 +102,244 @@ O proprietário aprovou as 37 funcionalidades e as dez decisões abaixo. Cada de
 - **Regras complementares** — Informar última cópia e alterações. Validar, criar cópia preventiva e restaurar integralmente com confirmação. Consulta separada somente leitura. Não guardar senha no arquivo nem PIN puro. Avaliar Web Crypto, sem criptografia caseira. Perder a senha pode inviabilizar recuperação.
 - **Aceitação** — Senha incorreta, cancelamento ou interrupção preservam destino. Consulta não escreve. Recuperar PIN não apaga dados silenciosamente. Testar bloqueio em cinco minutos e aviso após sete dias.
 
-## Pendências separadas das decisões aprovadas
+## D11 — Lançamentos futuros
 
-- **P01 · Antes do lançamento.** Definir com orientação adequada os fundamentos e prazos de guarda financeira, de dados pessoais e do histórico de alterações, inclusive cópias externas, além do procedimento após a janela da lixeira. Não presumir conformidade integral com a LGPD.
-- **P02 · Antes da implementação financeira.** Validar apresentação de devoluções nas médias entre períodos, regra para lançamentos avulsos futuros, vencimento coincidente com corte, recorrência anual em 29/02, rateio sem preços de referência válidos, distribuição de ajustes e desempate de centavos. Os exemplos de método nas [regras](REGRAS-DE-NEGOCIO-V1.md) não fixam essas escolhas.
-- **P03 · Validação técnica posterior.** Especificar e testar proteção e recuperação de PIN, parâmetros criptográficos, compatibilidade de versões e limites locais. Avaliar bibliotecas conforme D09 sem autorização implícita de instalação. Verificar termos gratuitos de hospedagem antes de publicar.
-- **P04 · Operação.** Validar horários de avisos, tratamento de alertas simultâneos por serviço, espaço necessário para cópias e procedimento de conciliação manual em caso de divergência entre dispositivos. Nenhuma sincronização automática foi aprovada.
+**Aprovada pelo proprietário** · Registro em 29/12/2026 · RF01, RF05, RF08, RF10, RF12, RF16, RF33
+
+- **Entidades** — X12, X13, X19 no [dicionário](DICIONARIO-DADOS-V1.md).
+- **Alternativas consideradas** — Automático na data, imediato ou manual.
+- **Escolha aprovada** — B — Exigir confirmação do recebimento.
+- **Justificativa** — A data não comprova recebimento nem execução.
+- **Aceitação** — Antecipar, confirmar duas vezes e realizar depois resulta em um crédito e uma visita em datas independentes.
+
+**Regras complementares**
+
+- Um atendimento futuro não deverá gerar automaticamente uma receita realizada.
+- A chegada da data prevista não deverá confirmar automaticamente o recebimento.
+- O recebimento deverá ser confirmado manualmente.
+- Valores futuros não confirmados deverão permanecer separados do saldo realizado.
+- Pagamentos antecipados poderão ser registrados na data em que efetivamente ocorreram.
+- Diferenciar data do atendimento, data prevista e data efetiva do recebimento.
+- Impedir a duplicação do recebimento durante confirmações repetidas.
+- Permitir correção ou cancelamento de registros futuros.
+- Preservar o histórico das alterações relevantes.
+
+A confirmação do pagamento não deverá, por si só, marcar um atendimento futuro como realizado.
+
+Os indicadores operacionais deverão considerar apenas os atendimentos efetivamente realizados.
+
+Esta decisão não autoriza a criação de um módulo de agendamento.
+
+Preservar as regras específicas de efeito financeiro das compras no crédito e das despesas recorrentes.
+
+## D12 — Fechamento e vencimento do cartão no mesmo dia
+
+**Aprovada pelo proprietário** · Registro em 29/12/2026 · RF05, RF06, RF10, RF21, RF33
+
+- **Entidades** — X07, X13, X19 no [dicionário](DICIONARIO-DADOS-V1.md).
+- **Alternativas consideradas** — Mesmo mês ou seguinte.
+- **Escolha aprovada** — B — Considerar o vencimento no mês seguinte, permitindo correção manual.
+- **Justificativa** — Separar ciclos quando os dias coincidem.
+- **Aceitação** — Corte 10/12 e vencimento 10 geram 10/01 seguinte. Correção deixa histórico.
+
+**Regras complementares**
+
+Quando o dia de fechamento e o dia de vencimento configurados forem iguais, considerar o vencimento no mês seguinte ao fechamento.
+
+- Fechamento: 10 de janeiro.
+- Vencimento: 10 de fevereiro.
+
+- Tratar corretamente mudanças de mês e ano.
+- Tratar meses com 28, 29, 30 e 31 dias.
+- Preservar a configuração original utilizada no cálculo.
+- Permitir correção manual conforme a fatura real.
+- Registrar correções relevantes no histórico.
+- Não modificar retroativamente compras antigas quando as configurações do cartão forem alteradas.
+- Manter as três opções de efeito financeiro aprovadas na decisão D04. A previsão pode divergir da instituição financeira.
+
+## D13 — Recorrência anual em 29 de fevereiro
+
+**Aprovada pelo proprietário** · Registro em 29/12/2026 · RF07, RF36
+
+- **Entidades** — X14, X15, X18 no [dicionário](DICIONARIO-DADOS-V1.md).
+- **Alternativas consideradas** — 28/02 ou 01/03.
+- **Escolha aprovada** — A — Utilizar 28 de fevereiro nos anos não bissextos.
+- **Justificativa** — Manter a referência de fevereiro.
+- **Aceitação** — Gerar de 2028 a 2032 duas vezes mantém cinco ocorrências.
+
+**Regras complementares**
+
+- Recorrências anuais originalmente configuradas para 29 de fevereiro deverão ocorrer em 28 de fevereiro nos anos não bissextos.
+- Em anos bissextos, deverão voltar a ocorrer em 29 de fevereiro.
+- O ajuste não deverá modificar permanentemente a referência original.
+- Impedir a geração duplicada de ocorrências.
+- Preservar a competência original e a data efetiva calculada.
+
+| Ano | Data da ocorrência |
+|---|---|
+| 2028 | 29/02/2028 |
+| 2029 | 28/02/2029 |
+| 2030 | 28/02/2030 |
+| 2031 | 28/02/2031 |
+| 2032 | 29/02/2032 |
+
+Preservar as demais regras de recorrência aprovadas na decisão D05.
+
+## D14 — Pacotes com serviços sem preço de referência
+
+**Aprovada pelo proprietário** · Registro em 29/12/2026 · RF02, RF17
+
+- **Entidades** — X04, X10, X11 no [dicionário](DICIONARIO-DADOS-V1.md).
+- **Alternativas consideradas** — Solicitar preço, dividir igualmente ou definir parcelas livres.
+- **Escolha aprovada** — A — Solicitar o preço de referência antes de concluir a venda.
+- **Justificativa** — O peso precisa ser verificável.
+- **Aceitação** — Sem referência positiva bloquear venda até fornecimento e congelar os preços.
+
+**Regras complementares**
+
+- Todos os serviços integrantes de um pacote deverão possuir preço de referência válido para o rateio proporcional.
+- Caso um serviço não possua preço de referência, solicitar seu preenchimento antes de concluir a contratação.
+- Não distribuir automaticamente o valor de maneira igualitária.
+- Preservar os preços de referência utilizados no momento da contratação.
+- Não alterar retroativamente contratos existentes quando os preços cadastrados forem modificados.
+- Impedir a conclusão de um contrato cujo rateio não possa ser calculado de forma consistente.
+- Diferenciar preço de referência, preço contratado e valor atribuído a cada sessão.
+
+## D15 — Distribuição proporcional dos centavos restantes
+
+**Aprovada pelo proprietário** · Registro em 29/12/2026 · RF17, RF12, RF16
+
+- **Entidades** — X11, X12, X13 no [dicionário](DICIONARIO-DADOS-V1.md).
+- **Alternativas consideradas** — Maiores restos ou regra alternativa de distribuição.
+- **Escolha aprovada** — A — Aprovar a distribuição proporcional dos centavos restantes.
+- **Justificativa** — Evitar centavos perdidos e resultados variáveis.
+- **Aceitação** — Repetir 10000 em três direitos iguais entrega sempre 3334, 3333, 3333.
+
+**Regras complementares**
+
+Utilizar o método das maiores frações, com critério de desempate determinístico baseado na ordem original dos serviços e das sessões.
+
+Um pacote de R$ 100,00 dividido entre três sessões de mesmo valor de referência deverá resultar em:
+
+- Sessão 1: R$ 33,34.
+- Sessão 2: R$ 33,33.
+- Sessão 3: R$ 33,33.
+- Total: R$ 100,00.
+
+- Utilizar centavos inteiros nos valores armazenados.
+- Garantir que a soma dos valores atribuídos corresponda exatamente ao valor contratado.
+- Evitar erros de precisão decorrentes de operações com ponto flutuante.
+- Utilizar critérios determinísticos.
+- Preservar os valores atribuídos às sessões após a contratação.
+- Utilizar os valores históricos nas devoluções e cancelamentos.
+- Garantir que a mesma entrada produza o mesmo resultado.
+- Considerar limites numéricos seguros também nas operações intermediárias.
+
+## D16 — Descontos em compras de materiais
+
+**Aprovada pelo proprietário** · Registro em 29/12/2026 · RF05, RF21, RF22, RF25
+
+- **Entidades** — X13, X17 no [dicionário](DICIONARIO-DADOS-V1.md).
+- **Alternativas consideradas** — Proporcional, igual ou manual.
+- **Escolha aprovada** — A — Distribuir proporcionalmente ao valor dos produtos.
+- **Justificativa** — Preservar a relação entre custos e total pago.
+- **Aceitação** — 5000, 3000 e 2000 menos 2000 geram 4000, 2400 e 1600 em uma saída de 8000.
+
+**Regras complementares**
+
+Compra original:
+
+- Luvas: R$ 50,00.
+- Esmaltes: R$ 30,00.
+- Algodão: R$ 20,00.
+- Total: R$ 100,00.
+
+Com desconto geral de R$ 20,00:
+
+- Luvas: R$ 40,00.
+- Esmaltes: R$ 24,00.
+- Algodão: R$ 16,00.
+- Total financeiro: R$ 80,00.
+
+- Distribuir descontos gerais proporcionalmente ao valor original de cada item.
+- Preservar o valor original, o desconto atribuído e o valor efetivamente pago.
+- Utilizar o critério determinístico de arredondamento aprovado na decisão D15.
+- Garantir que a soma dos itens corresponda exatamente ao total financeiro.
+- Impedir valores líquidos inválidos.
+- Registrar apenas uma despesa financeira para a compra.
+- Atualizar os indicadores de custo dos materiais utilizando os valores efetivamente pagos.
+- Preservar a rastreabilidade dos descontos.
+
+## D17 — Devoluções em períodos diferentes
+
+**Aprovada pelo proprietário** · Registro em 29/12/2026 · RF01, RF05, RF11, RF12, RF16, RF17, RF33
+
+- **Entidades** — X11, X12, X13, X19 no [dicionário](DICIONARIO-DADOS-V1.md).
+- **Alternativas consideradas** — Separar valores por período ou rever apresentação.
+- **Escolha aprovada** — A — Preservar valores brutos e apresentar devoluções e valores líquidos separadamente.
+- **Justificativa** — Preservar o recebimento e a data real da devolução.
+- **Aceitação** — 200 em janeiro e devolução de 50 em fevereiro mantêm ticket de janeiro de 200 e líquido acumulado de 150 para uma venda.
+
+**Regras complementares**
+
+- Janeiro: venda de pacote por R$ 200,00.
+- Fevereiro: devolução parcial de R$ 50,00.
+- Resultado líquido acumulado: R$ 150,00.
+
+- Preservar o recebimento original no período em que ocorreu.
+- Registrar a devolução no período correspondente à sua efetivação.
+- Não modificar retroativamente o recebimento bruto original.
+- Preservar o ticket médio financeiro bruto do período original.
+- Apresentar separadamente recebimentos brutos, devoluções e recebimentos líquidos.
+- Vincular devoluções à movimentação financeira original.
+- Impedir devoluções duplicadas.
+- Impedir que o total devolvido ultrapasse o valor elegível para devolução.
+- Preservar o histórico de atendimentos já realizados.
+- Exigir confirmação antes de efetivar uma devolução.
+- Diferenciar devoluções comerciais de despesas operacionais comuns.
+- Garantir que os indicadores financeiros não contabilizem a mesma devolução duas vezes.
+
+Preservar integralmente as decisões D01, D02 e D03.
+
+Não realizar estornos automáticos.
+
+## D18 — Estimativa de duração dos materiais
+
+**Aprovada pelo proprietário** · Registro em 29/12/2026 · RF20, RF21, RF22, RF23, RF24, RF36
+
+- **Entidades** — X08, X16, X17, X18 no [dicionário](DICIONARIO-DADOS-V1.md).
+- **Alternativas consideradas** — Média com teto, outro arredondamento ou outro método.
+- **Escolha aprovada** — A — Utilizar a média dos intervalos válidos, arredondando para cima.
+- **Justificativa** — Evitar antecipar o dia por truncamento.
+- **Aceitação** — Dois intervalos de 20 e 23 dias projetam 22. Um intervalo é insuficiente.
+
+**Regras complementares**
+
+- Exigir pelo menos dois intervalos válidos e comparáveis.
+- Utilizar a média aritmética dos intervalos considerados.
+- Arredondar para o próximo dia inteiro quando houver fração.
+- Diferenciar compras antecipadas de reposições efetivas.
+- Não interpretar automaticamente compras antecipadas como término do material anterior.
+- Considerar quantidades e unidades de medida.
+- Não misturar unidades incompatíveis.
+- Não combinar intervalos de quantidades diferentes sem um critério válido de comparabilidade.
+- Desconsiderar intervalos inválidos ou incompletos.
+- Recalcular estimativas após alterações relevantes.
+- Diferenciar estimativas históricas de durações configuradas manualmente.
+- Apresentar previsões como estimativas, nunca como confirmação de estoque disponível.
+
+- Primeiro intervalo: 20 dias.
+- Segundo intervalo: 24 dias.
+- Terceiro intervalo: 19 dias.
+- Média: 21 dias.
+
+Caso a média seja de 21,3 dias, utilizar 22 dias para a previsão.
+
+Na ausência de histórico suficiente, informar que ainda não existem dados para uma estimativa histórica confiável.
+
+## Pendências após a aprovação documental
+
+- **P01 · Fase 12, antes do lançamento.** Validar fundamentos, prazos por finalidade, histórico, expurgo, anonimização, lixeira e dados pessoais em cópias antigas. Sem garantia de conformidade integral com a LGPD.
+- **P02 · Antes de implementar os casos excepcionais na Fase 05.** D11–D18 resolvem as oito escolhas, inclusive valores líquidos, coincidência configurada, resíduos e descontos. Não presumir autorização para gratuidade, referência zero, bonificação ou desconto integral. Referência ausente exige preenchimento positivo. Confirmar política de exceções, acréscimos gerais (proposta proporcional com sinal positivo e D15), combinação de ajustes e coincidência causada só por mês curto. Sem aprovação, suspender esses casos e solicitar revisão.
+- **P03 · Fase 06** para proteção local, limites e PIN, **07** para recuperação, parâmetros criptográficos e versões, **08** para avaliação D09, **09–11** para compatibilidade de navegadores, dispositivos reais e termos gratuitos.
+- **P04 · Fase 06** para persistência, **07** para espaço, transferência, divergências, lembrete de backup e consulta isolada, **08** para relatórios somente leitura, horários e agrupamento de avisos, **09 e 11** para comportamento com aplicativo fechado e validação em aparelhos. Sem garantia de avisos em segundo plano ou bloqueio entre aparelhos independentes.
