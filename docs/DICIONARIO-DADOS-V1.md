@@ -1,6 +1,6 @@
 # Lume 1.0 · Dicionário aprovado
 
-Modelo aprovado na Fase 04. Cada seção X corresponde a uma coleção independente do IndexedDB, chamada object store. Os exemplos JSON são fictícios e individuais. Não formam um arquivo importável. O item exemplifica uma despesa externa ao exemplo. IDs ilustrativos seguem um padrão legível apenas aqui.
+Modelo aprovado na Fase 04 com ajustes D19–23 autorizados na Fase 05. Cada seção X corresponde a uma coleção independente do IndexedDB, chamada object store. Os exemplos JSON são fictícios e individuais. Não formam um arquivo importável. O item exemplifica uma despesa externa ao exemplo. IDs ilustrativos seguem um padrão legível apenas aqui.
 
 ## Convenções
 
@@ -802,4 +802,4 @@ Registrar ações e deduplicar comandos. Classe T. Um por operação, id igual a
 
 X12 e X13 têm estados independentes. Uma única linha financeira por avulso passa de prevista para confirmada ou cancelada. Previsão representa valor esperado positivo sem efeito. Confirmar registra pagamento e efeito reais iguais, sem alterar execução. Cancelar visita paga conserva receita e exige tratamento separado de eventual devolução. Preservar datas previstas, alterações em X19 e situação histórica do legado.
 
-X07 e X13 conservam ambos os dias do ciclo. X14.inicio ancora o dia original e X15.vencimento guarda a data calculada ou corrigida com histórico. X11.cotas mantém ordem original, referências positivas, quantidades e valores atribuídos imutáveis no reajuste. X13.originalId liga a devolução ao pagamento. X17.brutoCent e ajusteCent preservam custo líquido por soma. Usar a ordem original das linhas registrada em X17.ordem, inclusive na edição, sem depender da ordem de consulta. X16.duracaoDias é manual. Recalcular a estimativa de X17 sem armazená-la.
+X07 e X13 conservam ambos os dias do ciclo. X14.inicio ancora o dia original e X15.vencimento guarda a data calculada ou corrigida com histórico. X11.cotas mantém ordem original, referências positivas dos serviços pagos, cortesias explícitas, quantidades e valores atribuídos imutáveis no reajuste. X13.originalId liga a devolução ao pagamento. X17.brutoCent e ajusteCent preservam custo líquido por soma. Usar a ordem original das linhas registrada em X17.ordem, inclusive na edição, sem depender da ordem de consulta. X16.duracaoDias é manual. Recalcular a estimativa de X17 sem armazená-la.

@@ -110,7 +110,7 @@ Se houver indícios de cópia antiga, comparar primeiro marcas e os dois contado
 | Momento | Pendência preservada |
 | --- | --- |
 | Agora | Agrupamentos e códigos aprovados. Validar precisão técnica na Fase 06. P01 exige separar dados pessoais, P02 exige representar datas e resíduos, P03 e P04 exigem versões e marcas. Exceções comerciais pendentes constam em P02 |
-| Fase 05 | D11–D18 aprovadas. Resolver exceções P02 antes de implementá-las conforme [decisões](DECISOES-V1.md) |
+| Fase 05 | D11–D24 aprovadas. P02 resolvida no escopo pago, contratos totalmente gratuitos fora da fase conforme [decisões](DECISOES-V1.md) |
 | Fase 06 | P03 validar capacidade, compatibilidade, concorrência, proteção local e recuperação do PIN |
 | Fase 07 | P03 validar proteção, versões e recuperação. P04 definir espaço e conciliação manual entre aparelhos |
 | Fase 08 | P04 definir horários, agrupamento de alertas simultâneos e fluxo de divergência. P03 avaliar exportadores sob D09 |

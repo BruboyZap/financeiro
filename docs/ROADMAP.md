@@ -1,6 +1,6 @@
 # Lume — plano de desenvolvimento
 
-**Progresso por etapas — 4 de 12 fases concluídas (aproximadamente 33,3% do roadmap).** Fase 04 concluída. Fase 05 não iniciada e aguardando autorização do proprietário.
+**Progresso por etapas — 4 de 12 fases concluídas (aproximadamente 33,3% do roadmap).** Fase 04 concluída. Fase 05 implementada e aguardando validação do proprietário.
 
 Objetivo de custo adicional zero, com código no GitHub e dados financeiros exclusivamente nos dispositivos na versão PWA. Cada etapa depende da validação da anterior. A referência funcional está em [Regras da versão original](REFERENCIA-PRE-PWA.md).
 
@@ -10,7 +10,7 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 02 | Preservação da versão atual | Testes isolados, tag, branch, cópia SQLite verificada e documentação | Concluída com a branch `pwa-local` e a tag `v0.1-pre-pwa` verificadas no GitHub |
 | 03 | Definição de novas funcionalidades | Exclusivamente levantar, planejar e definir as novas funcionalidades do Lume antes de projetar o banco de dados | 37 funcionalidades e [D01–D10](DECISOES-V1.md) aprovadas. Concluída após verificações documentais e confirmação do envio de `b6c40b2` à branch `pwa-local` no GitHub |
 | 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Concluída em 29/12/2026 após aprovação, verificações documentais e confirmação dos 11 documentos no commit `23764ea` da branch `pwa-local` no GitHub |
-| 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Aguardando autorização |
+| 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Implementada e aguardando validação do proprietário |
 | 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Planejada |
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Planejada |
 | 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Planejada |
@@ -45,3 +45,7 @@ Sugestão para a fase 08, sujeita à aprovação. Primeiro integrar caixa e cada
 Consultar [arquitetura e índices](ARQUITETURA-DADOS-V1.md), [campos e exemplos](DICIONARIO-DADOS-V1.md), [integridade e cenários](INTEGRIDADE-DADOS-V1.md), [conversão e versões](ESTRATEGIA-MIGRACAO-V1.md) e [backup](ESTRUTURA-BACKUP-V1.md). A [matriz](MATRIZ-FUNCIONALIDADES.md) liga as 37 funcionalidades à arquitetura aprovada. O proprietário aprovou as 19 coleções, os ajustes preventivos e D11–D18, totalizando 18 decisões. Ver [pendências por fase](DECISOES-V1.md) sobre retenção P01, exceções financeiras P02, proteção e compatibilidade P03 e operação P04. Esta documentação não autoriza a etapa seguinte.
 
 Verificações documentais da Fase 04 conferiram 37 RF e 37 CA, 13 grupos RN, 18 decisões, 19 coleções com exemplos JSON, campos, tipos, índices, referências internas e 12 fases. Permanecem 21 operações críticas. Aos 25 cenários originais foram acrescentados 15, totalizando 40. Os exemplos de cálculo foram revisados sem testes de execução do produto.
+
+## Fase 05 — Implementada e aguardando validação do proprietário.
+
+Os cinco blocos internos são 05.1 valores, datas e validações, 05.2 caixa, indicadores e cartões, 05.3 recorrências e rateios, 05.4 pacotes, devoluções e materiais e 05.5 integridade e qualidade. Ver [motor](MOTOR-FINANCEIRO-V1.md), [testes](TESTES-FASE-05.md) e [matriz](MATRIZ-FUNCIONALIDADES.md). D19 a D24 registradas, total de 24 decisões. Commits locais aguardam avaliação e autorização de envio. A Fase 06 não foi iniciada.

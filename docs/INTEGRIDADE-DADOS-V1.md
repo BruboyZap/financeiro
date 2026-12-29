@@ -43,7 +43,7 @@ Gravar conjunto, revisões, nova marca, anterior e evento mínimo juntos. Só an
 | O04 correção X11–13 | validar ocupação antiga, destino e direitos preservados | corrigir visita ou composição confirmada, recalcular usos sem exceder cotas |
 | O05 cancelamento X11–13 | direitos livres ainda vigentes como direitos, sem duplicar cancelamento | marcar direitos e eventual encerramento, guardar proposta apenas como cálculo |
 | O06 devolução X11–13 | confirmação própria, origem e limite disponíveis | inserir uma reversão vinculada, validar acumulado |
-| O07 compra X05–08/13/16/17 | cartão se necessário, classes e totais conciliados | uma saída e todas as linhas, zero débitos por item |
+| O07 compra X05–08/13/16/17 | cartão se necessário, classes e totais conciliados | todas as linhas, uma saída se houver pagamento e nenhuma se gratuito |
 | O08 editar X04–17 pertinentes | prévia confirmada, vínculos e reversões compatíveis | corrigir lançamento, ciclo, visita ou conjunto de itens juntos. Rever períodos, avisos e previsões |
 | O09 excluir grafo dependente | confirmar conjunto, impedir perda de direito ou evidência | marcar lote completo e liberar ocupação ou quitação quando cabível |
 | O10 recuperar mesmo grafo | prazo, referências, direitos e chaves disponíveis | remover marcas do lote inteiro e recomputar indicadores |

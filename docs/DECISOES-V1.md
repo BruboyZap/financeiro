@@ -375,7 +375,7 @@ Se vencimento ajustado for igual ou anterior ao corte, recalcular no mês seguin
 
 ## Pendências após a aprovação documental
 
-- **P01 · Fase 12, antes do lançamento.** Validar fundamentos, prazos por finalidade, histórico, expurgo, anonimização, lixeira e dados pessoais em cópias antigas. Sem garantia de conformidade integral com a LGPD.
+- **P01 · Antes de fixar o armazenamento na Fase 06**, avaliar campos e retenção que afetem a estrutura. Antes do lançamento na Fase 12, Validar fundamentos, prazos por finalidade, histórico, expurgo, anonimização, lixeira e dados pessoais em cópias antigas. Sem garantia de conformidade integral com a LGPD.
 - **P02 · Fase 05.** As seis questões anteriores foram decididas por D19–D24. Respostas adicionais do proprietário na Fase 05 aprovam X17 com recebimentoId, compra, gratuidade, descontos e acréscimos separados e movimentoId nulo apenas no recebimento sem pagamento. Ratear acréscimo pelo líquido após desconto, depois pelo bruto se todo líquido zerar. Sem qualquer peso bruto exigir distribuição manual confirmada. Contratos inteiramente gratuitos ficam fora desta fase até nova aprovação.
 - **P03 · Fase 06** para proteção local, limites e PIN, **07** para recuperação, parâmetros criptográficos e versões, **08** para avaliação D09, **09–11** para compatibilidade de navegadores, dispositivos reais e termos gratuitos.
 - **P04 · Fase 06** para persistência, **07** para espaço, transferência, divergências, lembrete de backup e consulta isolada, **08** para relatórios somente leitura, horários e agrupamento de avisos, **09 e 11** para comportamento com aplicativo fechado e validação em aparelhos. Sem garantia de avisos em segundo plano ou bloqueio entre aparelhos independentes.

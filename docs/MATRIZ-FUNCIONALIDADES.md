@@ -111,3 +111,47 @@ Cada número retoma o RF e o CA completos acima. X identifica simultaneamente a 
 | 37 | CA37 | X09, X11, X12, X13, X19 | contato, nomeBusca, notas e vínculos por clienteId e alvos | O16, O20 |
 
 Casos complementares em [integridade](INTEGRIDADE-DADOS-V1.md) com vínculos adicionais aos CA existentes. Para D11 a D18 aplicar respectivamente 26 a 33 aos RF indicados em [decisões](DECISOES-V1.md), incluindo as coleções X e O01–O08, O11, O13–O16 e O21 conforme o evento. Para RF14/17/28–31/35 verificar 34–37, para gravações RF01/05/07/17/21/32–33 verificar 38, para RF14/28 verificar 39 e para RF26–29 verificar 40. Usar O12, O17–O19 para proteção, restauração e atualização.
+
+## Fase 05 · Implementação por critério
+
+P indica funcionalidade parcial com regra implementada e testada em memória. N indica entrega ainda não implementada. Os números finais indicam dependências principais, 06 para persistência e transações, 07 para cópias, 08 para telas e arquivos, 09 para PWA e 12 para validação legal. Nenhum CA de ponta a ponta foi homologado. Letras A–J remetem aos [fluxos integrados](TESTES-FASE-05.md) e nomes de módulo aos arquivos unitários. Para N a coluna de alcance identifica o trabalho futuro.
+
+| Referência | Decisões | Módulo e funções | Testes | Alcance do critério e limitações | Estado e fases |
+| --- | --- | --- | --- | --- | --- |
+| RF01 / CA01 | D01, D03, D04, D05, D06, D07, D08, D11, D17 | indicadores.indicadores e caixa.caixa | A–D, J | separação de médias, caixa e pendências | P · 06/08 |
+| RF02 / CA02 | D02, D14, D20 | caixa.preco, pacotes.contratar | caixa e pacotes | tarifa e referências históricas | P · 06/08 |
+| RF03 / CA03 | D05, D06 | validacoes.classe e caixa.caixa | caixa | raiz e filtro, falta gestão da hierarquia | P · 06/08 |
+| RF04 / CA04 | D04, D05 | caixa.entrada e indicadores.indicadores | J | vínculo e agrupamento, falta gestão | P · 06/08 |
+| RF05 / CA05 | D01, D03, D04, D05, D06, D07, D11, D12, D16, D17, D22, D23 | materiais.adquirir e integridade.propor | integridade, E | reconciliação e revisões | P · 06/08 |
+| RF06 / CA06 | D04, D12, D24 | cartoes.cicloCartao e corrigirCiclo | cartoes, H | três efeitos, datas e correção | P · 06/08 |
+| RF07 / CA07 | D04, D05, D08, D13 | recorrencias.gerar e quitar | recorrencias, G | competências, confirmação e limites | P · 06/08 |
+| RF08 / CA08 | D05, D06, D11 | integridade.propor | integridade | somente prevenção de repetição, falta duplicação assistida | P · 06/08 |
+| RF09 / CA09 | D04, D07 | — | — | busca textual | N · 06/08 |
+| RF10 / CA10 | D01, D04, D05, D06, D11, D12 | caixa.caixa e datas.periodo | caixa e regressão | filtros escalares sem chips nem ordenação de tela | P · 06/08 |
+| RF11 / CA11 | D01, D04, D06, D09, D17 | indicadores.compararPeriodos | indicadores, J | grupos e diferenças sem gráficos | P · 06/08 |
+| RF12 / CA12 | D01, D02, D09, D11, D15, D17, D19 | indicadores.indicadores | C, J | produção separada de vendas, sem relatório por titular completo | P · 06/08 |
+| RF13 / CA13 | D09 | — | — | PDF, XLSX e CSV | N · 06/08 |
+| RF14 / CA14 | D03, D07, D10 | validacoes.id e pacotes.contratar | validacoes e pacotes | identidade e titular, falta emissão de código | P · 06/08 |
+| RF15 / CA15 | D07 | — | — | sugestões de clientes | N · 06/08 |
+| RF16 / CA16 | D01, D02, D03, D07, D08, D10, D11, D15, D17, D19 | pacotes.corrigirUso e indicadores.indicadores | pacotes, C | uso e média, falta ficha individual | P · 06/08 |
+| RF17 / CA17 | D01, D02, D03, D07, D08, D14, D15, D17, D19, D20 | pacotes.contratar, utilizar e devolucoes.reverter | pacotes, devolucoes, C–D | rateio, cotas e devolução | P · 06/08 |
+| RF18 / CA18 | D02, D03, D08 | pacotes.situacao, prorrogar e renovar | pacotes | limites e vencimento sem central | P · 06/08 |
+| RF19 / CA19 | D07, D08 | — | — | aniversários | N · 06/08 |
+| RF20 / CA20 | D06, D18, D21 | materiais.validarMaterial | materiais | validação de cadastro | P · 06/08 |
+| RF21 / CA21 | D04, D06, D12, D16, D18, D21, D22, D23, D24 | materiais.adquirir e custo | materiais, E–F | gratuidade e pagamento único | P · 06/08 |
+| RF22 / CA22 | D06, D16, D18, D21 | materiais.historico | materiais, F | antecipação e preços | P · 06/08 |
+| RF23 / CA23 | D06, D18, D21 | materiais.estimar | materiais | intervalos válidos e duração manual | P · 06/08 |
+| RF24 / CA24 | D06, D08, D18, D21 | materiais.estimar | materiais | previsão, falta gestão de avisos | P · 06/08 |
+| RF25 / CA25 | D06, D16, D21, D22, D23 | materiais.historico | materiais | custo por unidade | P · 06/08 |
+| RF26 / CA26 | D09, D10 | — | — | offline e atualização | N · 06/09 |
+| RF27 / CA27 | D09, D10 | — | — | instalação | N · 06/09 |
+| RF28 / CA28 | D07, D10 | — | — | backup e restauração | N · 06/07/08 |
+| RF29 / CA29 | D09, D10 | — | — | criptografia | N · 06/07/08 |
+| RF30 / CA30 | D08, D10 | — | — | lembrete de cópia | N · 06/07/08 |
+| RF31 / CA31 | D10 | — | — | PIN | N · 06/08 |
+| RF32 / CA32 | D03, D05, D06, D07, D10 | integridade.lixeira e validarConjunto | integridade, I | recuperação e conflito de cota | P · 06/08 |
+| RF33 / CA33 | D03, D04, D05, D07, D10, D11, D12, D17 | integridade.propor | integridade | recibo mínimo em memória, falta trilha persistente | P · 06/08 |
+| RF34 / CA34 | D10 | — | — | tema | N · 06/08 |
+| RF35 / CA35 | D09, D10 | — | — | consulta de arquivos | N · 06/07/08 |
+| RF36 / CA36 | D04, D05, D06, D08, D10, D13, D18 | pacotes.situacao, cartoes.pendente e materiais.estimar | pacotes, H, materiais | condições calculáveis, falta central | P · 06/08 |
+| RF37 / CA37 | D03, D07, D09, D10 | — | — | gestão de dados pessoais | N · 06/08/12 |

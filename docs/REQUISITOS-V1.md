@@ -1,6 +1,6 @@
 # Lume 1.0 — requisitos oficiais aprovados
 
-Fases 03 e 04 · Escopo de 37 funcionalidades aprovado pelo proprietário. As decisões D01–D18 foram aprovadas. Estimativas e opções técnicas permanecem sujeitas à validação. Este texto descreve o produto pretendido. A [referência original](REFERENCIA-PRE-PWA.md) descreve o sistema que existe hoje.
+Fases 03 a 05 · Escopo de 37 funcionalidades aprovado pelo proprietário. As decisões D01–D24 foram aprovadas. Estimativas e opções técnicas permanecem sujeitas à validação. Este texto descreve o produto pretendido. A [referência original](REFERENCIA-PRE-PWA.md) descreve o sistema que existe hoje.
 
 ## Objetivo e rastreabilidade
 
@@ -178,3 +178,7 @@ Ficam como possibilidades futuras sujeitas a nova aprovação as compras parcela
 ## Complementos aprovados na Fase 04
 
 D11 separa realização, previsão e confirmação financeira, inclusive em antecipações. D12 e D13 fixam o vencimento no mês seguinte para dias configurados iguais e o retorno a 29/02 nas anuais. D14–D15 exigem referências válidas e rateio exato com ordem congelada. D16–D18 determinam descontos proporcionais, devoluções por data com bruto preservado e previsão pela média arredondada para cima. Aplicar os [critérios adicionais](DECISOES-V1.md) e os casos 26–40 de [integridade](INTEGRIDADE-DADOS-V1.md) aos RF relacionados. Manter o escopo de 37 funções.
+
+## Alcance da Fase 05
+
+D19 e D20 incorporam cortesias identificadas sem receita. D21–23 incluem recebimentos gratuitos e rateio sequencial de desconto e acréscimo. D24 resolve o vencimento nos meses curtos. O [motor](MOTOR-FINANCEIRO-V1.md) trabalha em memória. Consultar a seção da Fase 05 da [matriz](MATRIZ-FUNCIONALIDADES.md) para os vínculos atualizados e a parte efetivamente testada de cada critério.
