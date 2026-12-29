@@ -1,6 +1,6 @@
-# Lume 1.0 — decisões oficiais das Fases 03 e 04
+# Lume 1.0 — decisões oficiais das Fases 03 a 05
 
-O proprietário aprovou as 37 funcionalidades e as dezoito decisões abaixo. Cada decisão complementa os [requisitos](REQUISITOS-V1.md). Os números RF apontam para a [matriz](MATRIZ-FUNCIONALIDADES.md) e os cenários complementam os critérios CA de mesmo número. A aprovação é de escopo. Os testes do produto ainda serão realizados. Todos os exemplos são fictícios.
+O proprietário aprovou as 37 funcionalidades e as vinte e quatro decisões abaixo. Cada decisão complementa os [requisitos](REQUISITOS-V1.md). Os números RF apontam para a [matriz](MATRIZ-FUNCIONALIDADES.md) e os cenários complementam os critérios CA de mesmo número. A aprovação é de escopo. Os testes do produto ainda serão realizados. Todos os exemplos são fictícios.
 
 ## D01 — Dois indicadores de valor
 
@@ -337,9 +337,45 @@ Caso a média seja de 21,3 dias, utilizar 22 dias para a previsão.
 
 Na ausência de histórico suficiente, informar que ainda não existem dados para uma estimativa histórica confiável.
 
+## D19 — Cortesias
+
+**Aprovada pelo proprietário** · Fase 05 · RF 12, 16, 17
+
+Identificar expressamente a cortesia. Conta como visita ao usar e respeita a cota sem receita ou valor atribuído. Quatro sessões iguais e uma cortesia por 16000 atribuem 4000 a cada paga e zero à cortesia.
+
+## D20 — Referência zero
+
+**Aprovada pelo proprietário** · Fase 05 · RF 02, 17
+
+Só para cortesia expressa, fora dos pesos. Exigir preços positivos históricos nos serviços pagos. Rejeitar ausência, pacote pago só de cortesias e contrato totalmente gratuito até autorização deste último.
+
+## D21 — Materiais gratuitos
+
+**Aprovada pelo proprietário** · Fase 05 · RF 20–25
+
+Preservar quantidade, unidade, data e histórico de brindes e descontos integrais. Custo zero sem entrada ou saída. Só frete ou outro custo pago gera despesa. Manter ciclos comparáveis.
+
+## D22 — Acréscimos
+
+**Aprovada pelo proprietário** · Fase 05 · RF 05, 21, 25
+
+Distribuir frete e taxas associados proporcionalmente por D15. Preservar bruto, descontos, acréscimos e líquido por linha. Um débito quando houver pagamento.
+
+## D23 — Ajustes simultâneos
+
+**Aprovada pelo proprietário** · Fase 05 · RF 05, 21, 25
+
+Descontar no máximo o subtotal elegível antes de acrescentar custos. Não descontar o frete. Conciliar 10000 − 1000 + 1500 = 10500.
+
+## D24 — Mês curto
+
+**Aprovada pelo proprietário** · Fase 05 · RF 06, 21
+
+Se vencimento ajustado for igual ou anterior ao corte, recalcular no mês seguinte com o dia configurado. Preservar ciclo e correção manual. Corte 30 e vencimento 31 em fevereiro de 2027 produzem 28/02 e 31/03.
+
 ## Pendências após a aprovação documental
 
 - **P01 · Fase 12, antes do lançamento.** Validar fundamentos, prazos por finalidade, histórico, expurgo, anonimização, lixeira e dados pessoais em cópias antigas. Sem garantia de conformidade integral com a LGPD.
-- **P02 · Antes de implementar os casos excepcionais na Fase 05.** D11–D18 resolvem as oito escolhas, inclusive valores líquidos, coincidência configurada, resíduos e descontos. Não presumir autorização para gratuidade, referência zero, bonificação ou desconto integral. Referência ausente exige preenchimento positivo. Confirmar política de exceções, acréscimos gerais (proposta proporcional com sinal positivo e D15), combinação de ajustes e coincidência causada só por mês curto. Sem aprovação, suspender esses casos e solicitar revisão.
+- **P02 · Fase 05.** As seis questões anteriores foram decididas por D19–D24. Confirmar o tratamento de contratos totalmente gratuitos, base dos acréscimos com desconto e a adaptação de X17 para recebimentos gratuitos.
 - **P03 · Fase 06** para proteção local, limites e PIN, **07** para recuperação, parâmetros criptográficos e versões, **08** para avaliação D09, **09–11** para compatibilidade de navegadores, dispositivos reais e termos gratuitos.
 - **P04 · Fase 06** para persistência, **07** para espaço, transferência, divergências, lembrete de backup e consulta isolada, **08** para relatórios somente leitura, horários e agrupamento de avisos, **09 e 11** para comportamento com aplicativo fechado e validação em aparelhos. Sem garantia de avisos em segundo plano ou bloqueio entre aparelhos independentes.

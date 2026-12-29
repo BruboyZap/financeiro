@@ -1,8 +1,8 @@
 # Lume 1.0 — regras de negócio
 
-[RF e cenários](MATRIZ-FUNCIONALIDADES.md) · [Decisões D01–D18](DECISOES-V1.md) · [Referência pré-PWA](REFERENCIA-PRE-PWA.md)
+[RF e cenários](MATRIZ-FUNCIONALIDADES.md) · [Decisões D01–D24](DECISOES-V1.md) · [Referência pré-PWA](REFERENCIA-PRE-PWA.md)
 
-As decisões D01 a D18 foram aprovadas pelo proprietário. Métodos técnicos sugeridos e pendências P01 a P04 no registro de decisões permanecem sujeitos a validação. Exemplos fictícios.
+As decisões D01 a D24 foram aprovadas pelo proprietário. Métodos técnicos sugeridos e pendências P01 a P04 no registro de decisões permanecem sujeitos a validação. Exemplos fictícios.
 
 ## RN01 · Datas e caixa · RF01, RF05–08, RF10
 
@@ -84,7 +84,7 @@ Avisos de limite configurável, término e validade próxima podem ser marcados 
 
 **D02 aprovada.** Congelar os preços na contratação. Peso de cada serviço = preço de referência vezes quantidade. Distribuir o total proporcionalmente a esses pesos e às sessões, em centavos inteiros. Não recalcular com tarifas futuras. Exemplo com quatro manicures a R$ 30 e duas pedicures a R$ 40. Os pesos são 120 e 80. Num pacote vendido por R$ 180, atribuir R$ 108 às manicures e R$ 72 às pedicures, ou R$ 27 e R$ 36 por sessão, respectivamente. Os valores de desempenho jamais geram outra receita.
 
-A soma final precisa coincidir exatamente com o contrato. Exemplo de R$ 100 em três sessões iguais admite R$ 33,34, R$ 33,33 e R$ 33,33. D14 e D15 exigem referência positiva e maiores restos com desempate pela ordem original de serviços e sessões. Sem referência válida, pedir revisão antes de confirmar.
+A soma final precisa coincidir exatamente com o contrato. Exemplo de R$ 100 em três sessões iguais admite R$ 33,34, R$ 33,33 e R$ 33,33. D14 e D15 exigem referência positiva dos serviços pagos e maiores restos com desempate pela ordem original de serviços e sessões. Sem referência válida, pedir revisão antes de confirmar.
 
 ## RN09 · Materiais · RF20–25
 
@@ -132,3 +132,7 @@ Com ciclos comparáveis de 20 e 24 dias, média de 22, mínimo 20 e máximo 24. 
 - Conferir cartões e compras, séries e ocorrências, despesas e itens. Recuperar uma única vez e recalcular após cada alteração, sem dupla contagem. Manter itens na lixeira fora dos indicadores ativos.
 - Renomear ou desativar serviço, categoria, subcategoria, meio ou cartão preserva nomes históricos e consulta de registros antigos. Alterar preços e modelos de pacotes ou recorrências não reescreve contratos, ocorrências, datas ou valores anteriores.
 - D09 permite apenas avaliação futura de recursos gratuitos para PDF, XLSX, CSV e outros formatos, observadas as condições dos requisitos. Qualquer instalação exige autorização específica.
+
+## Complemento da Fase 05
+
+D19–20 excepcionam RN07–08 para cortesia expressa com referência zero e direito contado sem participação no rateio. D21–23 complementam RN09 para aquisição gratuita sem movimento e para desconto antes de acréscimos proporcionais. D24 estende RN03 ao empate causado por ajuste ao último dia do mês. Conferir [decisões](DECISOES-V1.md).
