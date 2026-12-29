@@ -27,7 +27,7 @@ export function periodo(tipo,s,fim=s) {
   const [a,m]=data(s).split('-').map(Number)
   let inicio=s
   if(tipo==='semana'){
-    inicio=somarDias(s,-((dia(s)+700003)%7))
+    inicio=somarDias(s,-(((dia(s)+3)%7+7)%7))
     fim=somarDias(inicio,6)
   } else if(tipo==='mes'||tipo==='ano'){
     inicio=ajustar(a,tipo==='ano'?1:m,1)

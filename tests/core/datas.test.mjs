@@ -17,3 +17,9 @@ test('instantes equivalentes',()=>{
  for(const s of ['2027-01-01T02:59:59Z','2027-01-01T04:59:59+02:00'])assert.equal(d.saoPaulo(s),'2026-12-31')
  assert.throws(()=>d.saoPaulo('2027-01-01'))
 })
+test('séculos e limites civis',()=>{
+ assert.equal(d.bissexto(1900),false)
+ assert.equal(d.bissexto(2000),true)
+ assert.equal(d.periodo('semana','0001-01-01').inicio,'0001-01-01')
+ assert.throws(()=>d.somarDias('9999-12-31',1))
+})

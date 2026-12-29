@@ -26,3 +26,11 @@ test('tarifa, padrão, manual',()=>{
  const s={ativo:true,baseCent:10,tarifas:[{meioId,precoCent:12}]}
  assert.deepEqual([c.preco(s,meioId),c.preco(s,u(6)),c.preco(s,meioId,11)],[12,10,11])
 })
+test('pagamento futuro confirmado não pode inflar saldo',()=>{
+ assert.throws(()=>c.caixa([c.entrada({...m,pagamento:f.fim})],f),{code:'EFEITO_FUTURO'})
+})
+test('exclusão de avulso confirmado mantém original intacto',()=>{
+ const r=Object.freeze(c.entrada({...m,pagamento:dia}))
+ assert.equal(c.caixa([{...r,excluidoEm:dia}],f).bruto,0)
+ assert.equal(c.caixa([r],f).bruto,500)
+})

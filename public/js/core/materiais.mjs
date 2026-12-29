@@ -65,15 +65,22 @@ export function estimar(itens,material,q){
     .filter(l=>l.tipo!=='antecipada').map(l=>({...l,inicio:l.inicioUso??l.compra}))
     .sort((a,b)=>diferenca(a.inicio,b.inicio))
   const intervalos=[]
+  const ambiguos=new Set()
+  for(let i=1;i<ciclos.length;i++){
+    const anterior=ciclos[i-1]
+    if(anterior.inicio===ciclos[i].inicio || anterior.fimUso>ciclos[i].inicio){
+      ambiguos.add(i-1)
+      ambiguos.add(i)
+    }
+  }
   for(const [i,l] of ciclos.entries()){
     const prox=ciclos[i+1]
-    if(l.quantidade!==q || l.inicio<l.compra || (l.fimUso&&!l.inicioUso))continue
-    if(l.fimUso && prox && l.fimUso>prox.inicio)continue
+    if(ambiguos.has(i)||l.quantidade!==q || l.inicio<l.compra || (l.fimUso&&!l.inicioUso))continue
     const fim=l.fimUso??(prox?.quantidade===q?prox.inicio:null)
     if(fim && diferenca(fim,l.inicio)>0)intervalos.push(diferenca(fim,l.inicio))
   }
   const media=intervalos.length>=2?soma(intervalos)/intervalos.length:null
   const ultimo=ciclos.at(-1)
   return {intervalos,media,manual:material.duracaoDias??null,
-    previsao:media&&ultimo.quantidade===q?somarDias(ultimo.inicio,Math.ceil(media)):null}
+    previsao:media&&!ambiguos.has(ciclos.length-1)&&ultimo.quantidade===q?somarDias(ultimo.inicio,Math.ceil(media)):null}
 }

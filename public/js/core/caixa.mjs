@@ -21,12 +21,12 @@ export function entrada({id:chave,tipo,valorCent,meioId,pagamento=null,recebimen
 }
 export function confirmarRecebimento(m,dia) {
   exigir(ativo(m)&&m.estado==='previsto' && m.pagamento==null,'CONFIRMADO')
-  return entrada({...m,pagamento:data(dia)})
+  return {...m,...entrada({...m,pagamento:data(dia)})}
 }
 export function avulso(a,m) {
   const atendimento={id:id(a.id),servicoId:id(a.servicoId),clienteId:a.clienteId==null?null:id(a.clienteId),
     dataPrevista:data(a.dataPrevista),dataAtendimento:null,situacao:'previsto',atribuidoCent:inteiro(m.valorCent,1)}
-  return {atendimento,movimento:entrada({...m,tipo:'avulso',atendimentoId:a.id})}
+  return {atendimento,movimento:entrada({...m,recebimentoPrevisto:m.recebimentoPrevisto??a.dataPrevista,tipo:'avulso',atendimentoId:a.id})}
 }
 export function realizar(a,dia,hoje) {
   exigir(ativo(a)&&a.situacao==='previsto'&&data(dia)<=data(hoje),'REALIZACAO')
@@ -69,6 +69,7 @@ export function caixa(lista,{hoje,inicio,fim,...filtros}) {
     if(!Object.entries(filtros).every(([k,v])=>campos[k]===v)) continue
     const d=m.efeito??m.recebimentoPrevisto??m.vencimento
     if(d==null || data(d)<inicio || d>fim) continue
+    if(m.estado==='confirmado'&&m.efeito>hoje&&!m.cartaoId) exigir(false,'EFEITO_FUTURO')
     if(m.estado==='previsto') previstos.push(m)
     else if(pendente(m,hoje)) pendentes.push(m)
     else realizados.push(m)

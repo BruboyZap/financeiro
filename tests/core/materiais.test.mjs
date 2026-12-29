@@ -47,3 +47,13 @@ test('edição e ciclos reais sem sobreposição',()=>{
  assert.equal(estimativa(reais).media,18)
  assert.equal(estimativa([{...reais[0],fimUso:rows[2].compra},reais[1]]).media,null)
 })
+test('recebimento gratuito integra ciclos válidos',()=>{
+ const brindes=[0,15,30].map((d,i)=>adquirir({...lote,recebimentoId:u(50+i),totalCent:0,compra:somarDias(lote.compra,d),linhas:[{...linha(0,i),gratuito:true}]}).itens[0])
+ assert.equal(estimativa(brindes).media,15)
+})
+test('frete sem desconto e custo unitário comparável',()=>{
+ const r=comprar({acrescimoCent:10,totalCent:10010})
+ assert.deepEqual(r.itens.map(custo),[5005,3003,2002])
+ const l=comprar({linhas:[linha(2000),{...linha(3000,1),quantidade:'3'}],totalCent:5000})
+ assert.deepEqual(historico(l.itens,material.id,material.unidadeId).map(x=>x.unitarioCent),[1000,1000])
+})
