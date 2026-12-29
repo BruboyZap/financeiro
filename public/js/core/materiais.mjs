@@ -19,6 +19,12 @@ function custosExtras(n,liquidos,brutos,manual){
   exigir(Array.isArray(manual)&&manual.length===brutos.length&&Array.from(manual).every(x=>Number.isSafeInteger(x)&&x>=0)&&soma(manual)===n,'RATEIO_MANUAL')
   return manual
 }
+export function totalCompra(brutos,descontoCent,acrescimoCent){
+  const subtotal=soma(brutos)
+  inteiro(descontoCent,0,subtotal)
+  return soma([subtotal,-descontoCent,inteiro(acrescimoCent,0)])
+}
+
 /** Linhas na ordem original. Frete manual em centavos só quando não houver pesos. */
 export function adquirir({recebimentoId,compra,linhas,descontoCent=0,acrescimoCent=0,manual,totalCent},dadosDespesa){
   id(recebimentoId)
@@ -27,12 +33,10 @@ export function adquirir({recebimentoId,compra,linhas,descontoCent=0,acrescimoCe
   unicos(linhas)
   exigir(linhas.every(l=>l.gratuito===undefined||typeof l.gratuito==='boolean'),'GRATUITO')
   const brutos=linhas.map(l=>inteiro(l.brutoCent,l.gratuito===true?0:1))
-  const subtotal=soma(brutos)
-  inteiro(descontoCent,0,subtotal)
+  const total=totalCompra(brutos,descontoCent,acrescimoCent)
   const descontos=descontoCent?ratear(descontoCent,brutos):brutos.map(()=>0)
   const liquidos=brutos.map((b,i)=>b-descontos[i])
   const extras=custosExtras(inteiro(acrescimoCent,0),liquidos,brutos,manual)
-  const total=soma([subtotal,-descontoCent,acrescimoCent])
   exigir(totalCent===total,'TOTAL')
   const movimento=total?{...despesa({...dadosDespesa,compra,valorCent:total}),ajusteCent:acrescimoCent-descontoCent}:null
   const itens=linhas.map((l,i)=>{

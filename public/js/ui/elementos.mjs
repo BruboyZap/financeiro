@@ -40,7 +40,14 @@ export function abrirModal(titulo,corpo){
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
-const erros={FORMATO:'Digite um valor como 45,90.',INTEIRO:'Confira o valor e os dias informados.',CONFLITO:'Os dados mudaram em outra aba. Recarregue antes de continuar.',REVISAO:'O registro foi atualizado. Recarregue a página.',SEM_ESPACO:'Falta espaço no dispositivo. Preserve os dados do navegador.',DEPENDENCIA:'Existem registros vinculados que impedem a exclusão.',DUPLICADO:'Já existe um registro com esses dados.',REFERENCIA:'Confira os vínculos do lançamento.',INDISPONIVEL:'O armazenamento do navegador está indisponível.',SERIE:'A data final deve ser igual ou posterior ao início.',REPETICAO:'Esta operação já foi registrada.'}
+const erros={
+ DIREITOS:'Há sessões pendentes. Resolva as sessões antes de arquivar.',
+ VALIDADE:'Confira o período de validade do pacote.',CONTRATO:'Confira a validade e as quantidades.',
+ SEM_SESSAO:'Não há sessão disponível para este serviço.',QUANTIDADE:'Informe uma quantidade positiva com até seis casas decimais.',
+ TOTAL:'Confira o valor da compra e seus ajustes.',INICIO:'O uso não pode iniciar antes da compra.',
+ FIM:'Informe um início de uso e um fim posterior a ele.',RATEIO_MANUAL:'Distribua o acréscimo entre os itens até fechar o total.',
+ PESOS:'Inclua pelo menos um serviço pago.',CORTESIA:'O pacote precisa de ao menos uma sessão paga.',
+ FORMATO:'Digite um valor como 45,90.',INTEIRO:'Confira o valor e os dias informados.',CONFLITO:'Os dados mudaram em outra aba. Recarregue antes de continuar.',REVISAO:'O registro foi atualizado. Recarregue a página.',SEM_ESPACO:'Falta espaço no dispositivo. Preserve os dados do navegador.',DEPENDENCIA:'Existem registros vinculados que impedem a exclusão.',DUPLICADO:'Já existe um registro com esses dados.',REFERENCIA:'Confira os vínculos do lançamento.',INDISPONIVEL:'O armazenamento do navegador está indisponível.',SERIE:'A data final deve ser igual ou posterior ao início.',REPETICAO:'Esta operação já foi registrada.'}
 let timer
 export function avisar(texto){
  const aviso=document.querySelector('#aviso')

@@ -179,3 +179,46 @@ dialog .segmento button{padding:0 5px;white-space:nowrap}
 [data-acao=mais] svg{stroke-width:3}
 @media(min-width:851px){body{background:linear-gradient(90deg,var(--papel) var(--lado),var(--fundo) var(--lado))}}
 .recorrentes{margin-top:var(--espaco)}
+
+/* Clientes, pacotes e materiais */
+.cadastros{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.pilha,.linhas,fieldset{display:grid;min-width:0;gap:var(--espaco)}
+.pilha{align-content:start}
+.bloco h2{margin:5px 0 14px;overflow-wrap:anywhere}
+.bloco{padding-bottom:18px;overflow-wrap:anywhere}
+.bloco .detalhe{margin:11px 0;gap:14px}
+.bloco .detalhe b{text-align:right}
+.busca{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,29%);gap:8px;margin:4px 0 12px}
+.busca input,.busca select{background:var(--fundo);padding-inline:10px}
+.resultados i{font:normal 17px Georgia,serif;color:var(--texto)}
+.selo,.sinal,output{padding:7px 10px;border-radius:12px;color:var(--texto);background:var(--tinta)}
+.selo{font-size:12px}
+.sinal,output{display:flex;align-items:center;gap:10px;padding:14px;font-size:14px}
+.sinal svg{color:var(--pendente)}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.acoes button,.secundario{border:1px solid var(--borda);font-size:14px;padding-inline:13px}
+.secundario{width:100%;min-height:48px;background:var(--papel);font-weight:600}
+.cota{margin-top:15px}
+progress{width:100%;accent-color:var(--receita);height:9px;display:block;margin:7px 0}
+.voltar{padding:0;margin-bottom:10px;color:var(--suave)}
+.boas h1{overflow-wrap:anywhere}
+.boas>div{min-width:0}
+.novo-cadastro{flex:none;margin-left:8px;min-width:183px}
+fieldset{padding:14px;border:1px solid var(--borda);border-radius:16px;gap:10px}
+fieldset:only-child [data-acao=remover]{display:none}
+fieldset summary{cursor:pointer;padding:10px 0}
+summary+.dupla{margin-bottom:10px}
+@media(max-width:1030px){
+ .cadastros{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .novo-cadastro{padding:0 11px;font-size:13px;gap:5px;min-width:0}
+ .novo-cadastro svg{width:17px}
+ .cadastros{margin-top:21px}
+ .cadastros .painel{padding-top:13px}
+ .busca select{font-size:16px;padding-inline:5px}
+ .busca input{font-size:16px}
+ .cadastros .linha{min-height:69px}
+ .selo{padding:6px 8px}
+ .resultados i{font-size:15px}
+}

@@ -9,7 +9,7 @@ const padrao={
   categorias:['Materiais','Equipamentos','Aluguel','Água e luz','Comissões','Limpeza','Marketing','Taxas','Impostos','Outros']
 }
 let db
-const tabelas=['base','preferencias','servicos','meios','categorias','cartoes','clientes','movimentos','atendimentos','series','ocorrencias','itens']
+const tabelas=['base','preferencias','servicos','meios','categorias','cartoes','clientes','movimentos','atendimentos','series','ocorrencias','itens','modelos','contratos','materiais','unidades']
 export async function carregar(){
  db??=await abrir()
  const b=await transacao(db,tabelas,'readonly',(tx,ok)=>{

@@ -25,15 +25,12 @@ export function formulario(b,confirmar,origem=null,duplicar=false,tipo=origem?.t
  ${avulso?escolher('servico','Serviço',ativos(b.servicos,visita?.servicoId))+
    escolher('cliente','Cliente (opcional)',ativos(b.clientes,visita?.clienteId).map(c=>({...c,nome:c.nome+' · '+c.codigo})),'Sem identificação'):
    campo('descricao','Descrição','text',origem?.descricao,'required maxlength="120" placeholder="Descrição do lançamento"')}
+ ${avulso&&!origem?'<div id="pacotes" hidden></div>':''}
  ${gasto?`<div class="dupla">${escolher('categoria','Categoria',ativos(b.categorias,origem?.classe?.categoriaId).filter(c=>!c.paiId))}
  ${escolher('sub','Subcategoria',[],'Sem subcategoria')}</div>`:''}
  <div class="dupla">${escolher('meio','Pagamento',ativos(b.meios,origem?.meioId))}
  ${campo('valor','Valor (R$)','text',origem?dinheiro(origem.valorCent):'','required inputmode="decimal" placeholder="0,00"')}</div>
- ${gasto?`<section id="credito">${cartoes.length?escolher('cartao','Cartão',cartoes):`
- ${campo('apelido','Apelido do primeiro cartão','text','','placeholder="Sem números ou senhas"')}
- <div class="dupla">${['Corte','Vencimento'].map(t=>campo(t,'Dia de '+t.toLowerCase(),'number','','min="1" max="31" inputmode="numeric"')).join('')}</div>
- <label>Debitar na data de<select name="regra">${['fechamento','vencimento','compra'].map(t=>opcao(t,t)).join('')}</select></label>`}
- </section>`:`<label class="check"><input type="checkbox" name="pago" ${recebido?'checked':''} ${original&&recebido?'disabled':''}>Recebimento confirmado</label>`}
+ ${gasto?camposCartao(cartoes):`<label class="check"><input type="checkbox" name="pago" ${recebido?'checked':''} ${original&&recebido?'disabled':''}>Recebimento confirmado</label>`}
  <div class="dupla">
  ${gasto||avulso?campo('data',gasto?'Data da compra':'Atendimento','date',data,'required'):''}
  ${gasto?'':campo('pagamento','<span id="rotulo">Recebimento</span>','date',original?.pagamento??original?.recebimentoPrevisto??dia,'required')}</div>
@@ -47,16 +44,21 @@ export function formulario(b,confirmar,origem=null,duplicar=false,tipo=origem?.t
  for(const [k,v] of Object.entries({servico:visita?.servicoId,cliente:visita?.clienteId,meio:origem?.meioId,categoria:origem?.classe?.categoriaId,cartao:origem?.cartaoId}))
    if(f[k]&&v)f[k].value=v
  const idCartao=novoId()
- function cartao(){
-   if(cartoes.length)return pegar(cartoes,f.cartao.value)
-   return {id:idCartao,nome:f.apelido.value.trim(),ativo:true,diaCorte:Number(f.Corte.value),diaVencimento:Number(f.Vencimento.value),regra:f.regra.value}
- }
+ const cartao=()=>lerCartao(f,cartoes,idCartao)
  const credito=()=>gasto&&pegar(b.meios,f.meio.value)?.tipo==='credito'
  function atualizar(nome){
    if(avulso&&(!origem&&!nome||['servico','meio'].includes(nome))){
      const s=pegar(b.servicos,f.servico.value)
      if(s?.ativo&&(s.baseCent||s?.tarifas?.some(t=>t.meioId===f.meio.value)))f.valor.value=dinheiro(m.preco(s,f.meio.value))
      else if(nome==='servico'||s?.tarifas?.length)f.valor.value=''
+   }
+   const painel=form.querySelector('#pacotes')
+   if(painel&&(!nome||['cliente','servico','data'].includes(nome))){
+     const disponiveis=b.contratos.filter(p=>p.clienteId===f.cliente.value&&p.contratacao<=f.data.value&&
+       (!p.validade||p.validade>=f.data.value)&&m.situacao(p,b.atendimentos,dia).cotas.some(c=>c.servicoId===f.servico.value&&c.restantes))
+     painel.hidden=!disponiveis.length
+     painel.innerHTML=painel.hidden?'':disponiveis.map(p=>botao('usar-pacote:'+p.id,'Usar sessão · '+esc(p.nome),'ticket','secundario')).join('')+
+       '<label class="check"><input type="checkbox" required name="avulso">Cobrar como avulso, sem usar o pacote</label>'
    }
    if(!gasto){
      modal.querySelector('#rotulo').textContent=f.pago.checked?'Recebimento':'Previsão'
@@ -126,3 +128,14 @@ export function formulario(b,confirmar,origem=null,duplicar=false,tipo=origem?.t
  }
  form.onsubmit=e=>{e.preventDefault();confirmar(montar,op)}
 }
+
+export {campo,escolher,opcao,dinheiro,ativos,pegar}
+export const camposCartao=cartoes=>`<section id="credito">${cartoes.length?escolher('cartao','Cartão',cartoes):`
+ ${campo('apelido','Apelido do primeiro cartão','text','','placeholder="Sem números ou senhas"')}
+ <div class="dupla">${['Corte','Vencimento'].map(t=>campo(t,'Dia de '+t.toLowerCase(),'number','','min="1" max="31" inputmode="numeric"')).join('')}</div>
+ <label>Debitar na data de<select name="regra">${['fechamento','vencimento','compra'].map(t=>opcao(t,t)).join('')}</select></label>`}
+ </section>`
+export function lerCartao(f,cartoes,idCartao){
+   if(cartoes.length)return pegar(cartoes,f.cartao.value)
+   return {id:idCartao,nome:f.apelido.value.trim(),ativo:true,diaCorte:Number(f.Corte.value),diaVencimento:Number(f.Vencimento.value),regra:f.regra.value}
+ }

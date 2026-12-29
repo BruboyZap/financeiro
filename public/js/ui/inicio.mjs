@@ -1,3 +1,6 @@
+import {usar} from './pacotes.mjs'
+import {clientes} from './clientes.mjs'
+import {materiais} from './materiais.mjs'
 import * as m from '../core/index.mjs'
 import {novoId} from '../dados/banco.mjs'
 import {carregar,alterar,salvar,resumo,hoje} from './dados.mjs'
@@ -90,6 +93,9 @@ function editarSerie(s){
 function render(){
  aplicarTema()
  navegacao()
+ principal.onclick=null
+ if(area==='clientes')return clientes(principal,b,confirmar,render,moeda)
+ if(area==='caixa')return materiais(principal,b,confirmar,render,moeda,detalhes)
  const inicio=area==='inicio'
  if(!inicio&&area!=='lista'){
    principal.innerHTML=`<h1>${areas[area]}</h1><p class="card painel">Área prevista para as próximas entregas.</p>${botao('area-inicio','Voltar ao início','antes')}`
@@ -112,6 +118,7 @@ async function confirmar(montar,op,lixeira){
  ocupado=true
  try{
    const alteracoes=montar?.()
+   if(montar&&!alteracoes)return
    await salvar(b,alteracoes,op,lixeira)
    modal.close()
    try{b=await carregar();render();avisar(lixeira?'Lançamento movido para a lixeira.':'Alterações salvas.')}
@@ -123,7 +130,8 @@ function detalhes(r){
  const o=conta(r),a=visita(r),pendente=status(r)
  const simples=r.estado!=='cancelado'&&['avulso','outra','despesa'].includes(r.tipo)&&!r.origem&&!r.ocorrenciaId&&!o&&
    !b.itens.some(x=>x.movimentoId===r.id)&&!b.movimentos.some(x=>x.originalId===r.id)
- const info=[['Situação',pendente||'Confirmado'],['Serviço',a?.nomeServico],['Atendimento',a?.dataAtendimento&&dataBR(a.dataAtendimento)],
+ const linhas=b.itens.filter(i=>i.movimentoId===r.id)
+ const info=[...linhas.map(i=>[i.nomeMaterial,i.quantidade+' '+i.sigla+' · '+moeda(m.custo(i))]),['Situação',pendente||'Confirmado'],['Serviço',a?.nomeServico],['Atendimento',a?.dataAtendimento&&dataBR(a.dataAtendimento)],
    ['Cliente',b.clientes.find(x=>x.id===a?.clienteId)?.nome],['Categoria',r.classe?.nome],['Subcategoria',r.classe?.subnome],
    ['Meio',r.nomeMeio],['Cartão',r.ciclo?.nome],['Compra',r.compra&&dataBR(r.compra)],['Efeito',r.efeito&&dataBR(r.efeito)],
    ['Previsto',r.recebimentoPrevisto&&dataBR(r.recebimentoPrevisto)],['Vencimento',o&&dataBR(o.vencimento)],['Observação',r.nota]]
@@ -161,6 +169,10 @@ document.addEventListener('click',e=>{
  const k=e.target.closest('[data-acao]')?.dataset.acao
  if(!k||!b||ocupado)return
  if(k==='fechar')return modal.close()
+ if(k.startsWith('usar-pacote:')){
+   const f=modal.querySelector('form').elements
+   return usar(b,confirmar,b.contratos.find(p=>p.id===k.split(':')[1]),f.servico.value,f.data.value)
+ }
  if(k==='novo')return formulario(b,confirmar)
  if(k==='mais')return abrirModal('Mais',['lista','clientes','caixa','ajustes'].map(x=>botao('area-'+x,areas[x],x,'menu')).join(''))
  if(k.startsWith('serie-'))return editarSerie(b.series.find(s=>s.id===k.slice(6)))

@@ -6,7 +6,11 @@ Planejamento das funções aprovadas segundo [D01 a D24](DECISOES-V1.md). A impl
 
 Entrega 1 aprovada. 08.1 inclui o SVG com a marca Lume — Controle Financeiro e Studio Heloisa Gama, Georgia e fonte nativa, ícones locais e tema claro/escuro salvo nas preferências. Paleta em public/lume.css com café #34251E, creme #F7EFE4, areia #E8DCCB, marfim #FFFCF8, taupe #8B7868, dourado #B59A72, receitas #52765B, despesas #A45B54 e pendências #AC8546.
 
-08.2 inclui Início e Lançamentos. No celular usar Início, Lançar, Consultas e Mais (histórico, Clientes, Materiais e Configurações). No notebook as seis áreas ficam na lateral. Demais áreas identificadas como futuras. Entregas 2 (08.3–08.4) e 3 (08.5–08.6) aguardam autorização, incluindo personalização do estabelecimento em 08.6.
+08.2 inclui Início e Lançamentos. No celular usar Início, Lançar, Consultas e Mais (histórico, Clientes, Materiais e Configurações). No notebook as seis áreas ficam na lateral.
+
+Entrega 2 implementada localmente e aguardando avaliação. Em Clientes (08.3), a ficha reúne pagamentos, avisos e pacotes. Usar uma sessão não gera nova receita. Em Materiais (08.4), uma compra reúne várias linhas em uma única despesa ou nenhuma se gratuita. A previsão exige dois intervalos comparáveis. Para verificar com dados fictícios em Chromium, execute `python3 tests/interface/entrega2.py`.
+
+Entrega 3 (08.5–08.6) aguarda autorização, incluindo personalização do estabelecimento em 08.6.
 
 Catálogos vazios recebem as opções originais na primeira gravação financeira. Sem tarifas cadastradas, informar o preço. O primeiro cartão exige apelido, corte, vencimento e regra. As próximas contas são projetadas pelo motor até o fim do mês atual ou do período consultado, o que for posterior. Confirmar grava a ocorrência e a quitação juntas. Edição e duplicação diretas para lançamentos simples, preservando vínculos complexos.
 
