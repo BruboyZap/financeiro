@@ -9,6 +9,11 @@ export function elegivel(ms,originalId,contratos=[],visitas=[]){
   const m=validarMovimento(referencia(ms,originalId))
   opcao(m.tipo,['avulso','pacote','outra','despesa'])
   exigir(['confirmado','legado'].includes(m.estado),'ORIGINAL')
+  if(m.tipo==='pacote'||m.tipo==='avulso'){
+    const campo=m.tipo==='pacote'?'contratoId':'atendimentoId'
+    id(m[campo])
+    exigir(ms.filter(x=>ativo(x)&&x[campo]===m[campo]).length===1,'DUPLICADO')
+  }
   let teto=Math.abs(m.valorCent)
   if(m.tipo==='pacote'){
     const p=referencia(contratos,m.contratoId)

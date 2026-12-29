@@ -25,6 +25,7 @@ export function referencia(lista, chave) {
   return achados[0]
 }
 export function unicos(lista, chave = r => id(r.id)) {
+  exigir(Array.isArray(lista) && Array.from(lista).every(x=>x!=null),'LISTA')
   exigir(new Set(lista.map(chave)).size === lista.length,'DUPLICADO')
 }
 export function quantidade(q) {

@@ -14,7 +14,12 @@ export function reais(n) {
   const s=String(Math.abs(inteiro(n))).padStart(3,'0')
   return (n<0?'-R$ ':'R$ ')+s.slice(0,-2).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s.slice(-2)
 }
-export const soma = valores => inteiro(Number(valores.reduce((a,b)=>a+BigInt(inteiro(b)),0n)))
+export function soma(valores) {
+  exigir(Array.isArray(valores),'LISTA')
+  let total=0n
+  for(const valor of valores)total+=BigInt(inteiro(valor))
+  return inteiro(Number(total))
+}
 export const subtrair = (a,b)=>soma([a,-inteiro(b)])
 export const comparar = (a,b)=>Math.sign(inteiro(a)-inteiro(b))
 /** Razão positiva, metade para cima. Escala opcional para preços unitários. */

@@ -46,6 +46,11 @@ export function validarMovimento(m) {
   id(m.meioId)
   opcao(m.tipo,['avulso','pacote','outra','despesa','estorno','devolucao'])
   opcao(m.estado,['previsto','confirmado','legado','cancelado'])
+  exigir(m.cartaoId==null||m.tipo==='despesa','CARTAO')
+  if(m.tipo==='estorno'||m.tipo==='devolucao'){
+    id(m.originalId)
+    exigir(m.estado==='confirmado','REVERSAO')
+  }
   const n=inteiro(m.valorCent)
   exigir(m.tipo==='estorno'?n!==0:['despesa','devolucao'].includes(m.tipo)?n<0:n>0,'SINAL')
   if(['previsto','cancelado'].includes(m.estado)){
@@ -61,8 +66,17 @@ export function caixa(lista,{hoje,inicio,fim,...filtros}) {
   data(hoje)
   periodo('intervalo',inicio,fim)
   unicos(lista)
+  // Conferir o conjunto antes dos filtros. Uma quitação em outro mês
+  // também substitui a previsão antiga que ainda esteja na consulta.
+  const ativos=lista.filter(ativo)
+  for(const campo of ['contratoId','atendimentoId','ocorrenciaId']){
+    unicos(ativos.filter(m=>m.estado!=='cancelado' && m[campo]!=null),m=>id(m[campo]))
+  }
+  const quitadas=new Set(ativos.filter(m=>m.tipo==='despesa'&&m.estado==='confirmado'&&m.ocorrenciaId)
+    .map(m=>m.ocorrenciaId))
   const realizados=[], previstos=[], pendentes=[]
-  for(const m of lista.filter(ativo)){
+  for(const m of ativos){
+    if(m.estado==='previsto' && m.tipo==='despesa' && quitadas.has(m.id))continue
     validarMovimento(m)
     if(m.estado==='cancelado') continue
     const campos={...m,categoriaId:m.classe?.categoriaId,subcategoriaId:m.classe?.subcategoriaId}

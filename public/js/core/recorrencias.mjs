@@ -1,4 +1,4 @@
-import {data,diferenca,deslocarMes,somarDias,periodo} from './datas.mjs'
+import {data,diferenca,deslocarMes,somarDias,periodo,saoPaulo} from './datas.mjs'
 import {ativo,exigir,id,opcao,inteiro,classe,texto,unicos} from './validacoes.mjs'
 import {despesa} from './caixa.mjs'
 
@@ -57,7 +57,7 @@ export function editarOcorrencia(o,ms,{vencimento=o.vencimento,previstoCent=o.pr
 }
 export function cancelarOcorrencia(o,ms,loteId,instante){
   verificar(o,ms)
-  exigir(Number.isFinite(Date.parse(instante)),'INSTANTE')
+  saoPaulo(instante)
   return {...o,excluidoEm:instante,loteId:id(loteId)}
 }
 export function quitar(o,ms,{id:chave,pagamento,valorCent=o.previstoCent,cartao}){
@@ -69,6 +69,7 @@ export function quitar(o,ms,{id:chave,pagamento,valorCent=o.previstoCent,cartao}
 }
 // Projeção temporária. Nunca persistir como segunda despesa.
 export function previsoes(ocorrencias,ms){
+  unicos(ocorrencias,chaveOcorrencia)
   return ocorrencias.filter(o=>aberta(o,ms)).map(o=>({id:id(o.id),tipo:'despesa',estado:'previsto',
     classe:o.classe,meioId:o.meioId,cartaoId:o.cartaoId,vencimento:o.vencimento,valorCent:-inteiro(o.previstoCent,1)}))
 }

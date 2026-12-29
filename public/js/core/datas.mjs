@@ -38,6 +38,7 @@ export function periodo(tipo,s,fim=s) {
 }
 export function saoPaulo(instante) {
   exigir(typeof instante==='string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(instante) && Number.isFinite(Date.parse(instante)),'INSTANTE')
+  exigir(Number(instante.slice(11,13))<24,'INSTANTE')
   data(instante.slice(0,10))
   const partes=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(instante))
   const p=Object.fromEntries(partes.map(x=>[x.type,x.value]))

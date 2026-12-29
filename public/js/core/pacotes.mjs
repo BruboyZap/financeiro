@@ -15,7 +15,7 @@ export function validarModelo(modelo){
 export function contratar(p,pagamento,sessaoIds){
   const n=validarModelo({ativo:true,componentes:p.cotas})
   exigir(sessaoIds.length===n && data(p.contratacao)<=data(p.validade??'9999-12-31'),'CONTRATO')
-  unicos(sessaoIds,id)
+  unicos([p.id,pagamento.id,...sessaoIds],id)
   const pesos=p.cotas.flatMap(c=>{
     exigir(c.cortesia==null || typeof c.cortesia==='boolean','CORTESIA')
     inteiro(c.precoCent,c.cortesia?0:1)
@@ -34,6 +34,7 @@ export function contratar(p,pagamento,sessaoIds){
 }
 export function renovar(anterior,p,pagamento,ids){
   exigir(ativo(anterior)&&p.id!==anterior.id && p.clienteId===anterior.clienteId && p.contratacao>=anterior.contratacao,'RENOVACAO')
+  unicos([...anterior.cotas.flatMap(c=>c.sessoes.map(s=>s.id)),...ids],id)
   const novo=contratar(p,pagamento,ids)
   return {...novo,contrato:{...novo.contrato,anteriorId:anterior.id}}
 }

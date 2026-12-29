@@ -5,6 +5,7 @@ import {chaveOcorrencia} from './recorrencias.mjs'
 import {custo} from './materiais.mjs'
 import {soma} from './dinheiro.mjs'
 import {data,saoPaulo,diferenca} from './datas.mjs'
+import {validarModelo} from './pacotes.mjs'
 import {ratear} from './rateios.mjs'
 
 const lojas=['atendimentos','movimentos','contratos','ocorrencias','itens']
@@ -17,7 +18,7 @@ function contratoValido(p,ms){
   if(p.validade)exigir(data(p.validade)>=p.contratacao,'VALIDADE')
   const pago=ms.find(m=>m.contratoId===p.id)
   exigir(pago?.tipo==='pacote'&&pago.estado==='confirmado'&&pago.valorCent===p.totalCent,'PAGAMENTO')
-  unicos(p.cotas,c=>id(c.servicoId))
+  validarModelo({ativo:true,componentes:p.cotas})
   const pesos=[]
   for(const c of p.cotas){
     exigir(c.sessoes.length===inteiro(c.quantidade,1),'COTA')
@@ -100,16 +101,16 @@ export function validarConjunto(base){
     exigir((m.tipo==='pacote')===(m.contratoId!=null)&&
       (m.tipo==='avulso')===(m.atendimentoId!=null)&&
       (['devolucao','estorno'].includes(m.tipo))===(m.originalId!=null),'VINCULO')
-    if(m.atendimentoId)exigir(!referencia(as,m.atendimentoId).contratoId,'AVULSO')
-    if(m.contratoId)referencia(cs,m.contratoId)
-    if(m.ocorrenciaId){
+    if(m.atendimentoId!=null)exigir(!referencia(as,m.atendimentoId).contratoId,'AVULSO')
+    if(m.contratoId!=null)referencia(cs,m.contratoId)
+    if(m.ocorrenciaId!=null){
       referencia(os,m.ocorrenciaId)
       exigir(m.tipo==='despesa'&&m.estado==='confirmado','QUITACAO')
     }
-    if(m.originalId)elegivel(ms,m.originalId,cs,as)
   }
   for(const p of cs){
     contratoValido(p,ms)
+    if(base.servicos)for(const c of p.cotas)referencia(base.servicos,c.servicoId)
     const cadeia=new Set([p.id])
     let atual=p
     while(atual.anteriorId){
@@ -122,6 +123,9 @@ export function validarConjunto(base){
       exigir(s.canceladaEm||as.some(a=>a.sessaoId===s.id),'CANCELADO')
   }
   for(const a of as)visitaValida(a,cs,ms)
+  // Só calcular o teto depois de validar a ocupação dos direitos.
+  const origens=new Set(ms.filter(m=>m.originalId!=null).map(m=>m.originalId))
+  for(const origem of origens)elegivel(ms,origem,cs,as)
   for(const r of base.itens??[]){
     if(r.movimentoId!=null){
       const pai=base.movimentos?.find(m=>m.id===r.movimentoId)
@@ -139,6 +143,12 @@ export function validarConjunto(base){
   for(const g of grupos)compraValida(g,ms)
   // Quando fornecidos, os catálogos devem cobrir inclusive referências históricas.
   for(const r of todas.filter(ativo)){
+    if(r.classe&&base.categorias){
+      const raiz=referencia(base.categorias,r.classe.categoriaId)
+      exigir(raiz.paiId==null,'CLASSE')
+      if(r.classe.subcategoriaId!=null)
+        exigir(referencia(base.categorias,r.classe.subcategoriaId).paiId===raiz.id,'CLASSE')
+    }
     for(const [campo,k] of Object.entries({clienteId:'clientes',meioId:'meios',servicoId:'servicos',materialId:'materiais',cartaoId:'cartoes',serieId:'series',unidadeId:'unidades'})){
       if(r[campo]!=null&&base[k])referencia(base[k],r[campo])
     }
@@ -161,6 +171,11 @@ export function propor(base,{operacaoId,revisao,alteracoes}){
     const antes=lista.find(x=>x.id===registro.id)
     exigir(antes?rev===inteiro(antes.rev,1):rev===null,'REVISAO')
     if(antes && loja==='movimentos' && antes.estado==='confirmado'){
+      // Uma nova revisão não legitima trocar o alvo ou apagar uma devolução.
+      for(const campo of ['atendimentoId','contratoId','ocorrenciaId','originalId'])
+        exigir((registro[campo]??null)===(antes[campo]??null),'VINCULO')
+      if(antes.originalId||antes.contratoId)
+        exigir(ativo(antes)===ativo(registro),'DEPENDENCIA')
       exigir(registro.estado==='confirmado'&&registro.tipo===antes.tipo,'ESTADO')
     }
     const novo={...registro,rev:inteiro((rev??0)+1)}

@@ -16,7 +16,7 @@ function custosExtras(n,liquidos,brutos,manual){
   if(!n)return brutos.map(()=>0)
   if(liquidos.some(Boolean))return ratear(n,liquidos)
   if(brutos.some(Boolean))return ratear(n,brutos)
-  exigir(Array.isArray(manual)&&manual.length===brutos.length&&soma(manual.map(x=>inteiro(x,0)))===n,'RATEIO_MANUAL')
+  exigir(Array.isArray(manual)&&manual.length===brutos.length&&Array.from(manual).every(x=>Number.isSafeInteger(x)&&x>=0)&&soma(manual)===n,'RATEIO_MANUAL')
   return manual
 }
 /** Linhas na ordem original. Frete manual em centavos só quando não houver pesos. */
@@ -25,6 +25,7 @@ export function adquirir({recebimentoId,compra,linhas,descontoCent=0,acrescimoCe
   data(compra)
   exigir(linhas?.length>0,'ITENS')
   unicos(linhas)
+  exigir(linhas.every(l=>l.gratuito===undefined||typeof l.gratuito==='boolean'),'GRATUITO')
   const brutos=linhas.map(l=>inteiro(l.brutoCent,l.gratuito===true?0:1))
   const subtotal=soma(brutos)
   inteiro(descontoCent,0,subtotal)
