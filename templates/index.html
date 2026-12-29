@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lume · Caixa do salão</title>
 <link rel="stylesheet" href="/static/app.css">
-<header><div class="wrap flex"><div class="logo">✽ Lume</div><span>Estúdio de unhas</span></div></header>
+{% include 'header.html' %}
 <main class="wrap">
 <div class="flex title"><h1>Caixa do salão</h1>
 <nav aria-label="Período do balanço">
@@ -29,8 +29,21 @@
 <small>{{ ['Entradas menos gastos', quantidade|string + (' atendimento' if quantidade==1 else ' atendimentos'), gastos|length|string + (' categoria' if gastos|length==1 else ' categorias'), 'Por atendimento'][loop.index0] }}</small></article>
 {% endfor %}
 </section>
-<div class="actions"><button onclick="document.querySelector('#atendimento').showModal()">＋ Novo atendimento</button>
+<div class="actions">{% if servicos %}<button onclick="document.querySelector('#atendimento').showModal()">＋ Novo atendimento</button>{% else %}<a href="/configuracoes">Ativar serviços</a>{% endif %}
 <button class="light" onclick="document.querySelector('#gasto').showModal()">＋ Novo gasto</button></div>
+{% if pendentes %}
+<article style="margin-bottom:18px"><details>
+<summary>Crédito pendente · {{ (pendentes|sum(attribute='valor')|abs)|moeda }}
+<small>Todos os próximos fechamentos · ainda fora do saldo</small></summary>
+{% for item in pendentes %}
+<div class="row"><div class="detail">{{ item.descricao }} · {{ item.categoria }}
+<small>Compra em {{ item.compra.split('-')|reverse|join('/') }} · Débito em {{ item.dia.split('-')|reverse|join('/') }}</small></div>
+<b>{{ (-item.valor)|moeda }}</b>
+<form method="post" action="/excluir/{{ item.id }}" onsubmit="return confirm('Excluir esta compra pendente?')">
+<input type="hidden" name="periodo" value="{{ periodo }}"><input type="hidden" name="data" value="{{ dia }}">
+<button class="delete" aria-label="Excluir compra pendente">×</button></form></div>
+{% endfor %}</details></article>
+{% endif %}
 <div class="grid">
 <article><div class="flex"><h2>Movimentações</h2>
 <select aria-label="Filtrar movimentações" id="filtro"><option value="">Todas</option><option value="atendimento">Atendimentos</option><option value="gasto">Gastos</option></select></div>
@@ -39,7 +52,7 @@
 <div class="row" data-tipo="{{ 'atendimento' if entrada else 'gasto' }}">
 <i class="{{ 'green' if entrada else 'pink' }}">{{ '↗' if entrada else '↘' }}</i>
 <div class="detail"><b>{{ item.categoria if entrada else item.descricao }}</b>
-<small>{{ item.dia[8:] }}/{{ item.dia[5:7] }} · {{ item.pagamento }}
+<small>{{ item.dia[8:] }}/{{ item.dia[5:7] }} · {{ item.pagamento }}{% if item.compra %} · Compra em {{ item.compra.split('-')|reverse|join('/') }}{% endif %}
 {% if not entrada or item.descricao %} · {{ item.descricao if entrada else item.categoria }}{% endif %}</small></div>
 <b class="{{ 'green' if entrada else 'pink' }}">{{ item.valor|moeda }}</b>
 <form method="post" action="/excluir/{{ item.id }}" onsubmit="return confirm('Excluir este lançamento definitivamente?')"><input type="hidden" name="periodo" value="{{ periodo }}"><input type="hidden" name="data" value="{{ dia }}"><button class="delete" aria-label="Excluir lançamento" title="Excluir lançamento">×</button></form></div>
@@ -64,14 +77,28 @@
 <input type="hidden" name="periodo" value="{{ periodo }}">
 <label>{{ 'Serviço' if entrada else 'Categoria' }}<select name="categoria">{% for opcao in opcoes %}<option>{{ opcao }}</option>{% endfor %}</select></label>
 <label>{{ 'Cliente ou observação (opcional)' if entrada else 'Descrição do gasto' }}<input name="descricao" maxlength="120" placeholder="{{ 'Ex. Ana, francesinha' if entrada else 'Ex. Esmaltes e lixas' }}" {% if not entrada %}required pattern=".*\S.*"{% endif %}></label>
-<label>Valor (R$)<input name="valor" inputmode="decimal" required pattern="(?=.*[1-9])[0-9]{1,10}([.,][0-9]{1,2})?" title="Valor positivo sem separador de milhar, como 120,50" placeholder="0,00"></label>
 <label>Forma de pagamento<select name="pagamento">{% for p in pagamentos %}<option>{{ p }}</option>{% endfor %}</select></label>
+{% if not entrada %}<small id="aviso" hidden>Crédito · {{ 'Desconto no fechamento do dia ' ~ fechamento if fechamento else 'Desconto imediato' }}. <a href="/configuracoes">Configurar cartão</a></small>{% endif %}
+<label>Valor (R$)<input name="valor" inputmode="decimal" required pattern="(?=.*[1-9])[0-9]{1,10}([.,][0-9]{1,2})?" title="Valor positivo sem separador de milhar, como 120,50" placeholder="0,00"></label>
 <label>Data<input type="date" name="dia" value="{{ dia }}" required></label>
 <button>Salvar {{ tipo }}</button>
 </form></dialog>
 {% endfor %}
 </main>
 <script>
+const servicos = {{ servicos|tojson }};
+const atendimento = document.querySelector('#atendimento form').elements;
+function atualizarPreco() {
+  const servico = servicos[atendimento.categoria.selectedIndex];
+  if (!servico) return;
+  const preco = servico.precos[atendimento.pagamento.value] ?? servico.base;
+  atendimento.valor.value = preco ? (preco / 100).toFixed(2).replace('.', ',') : '';
+}
+atendimento.categoria.onchange = atendimento.pagamento.onchange = atualizarPreco;
+atualizarPreco();
+document.querySelector('#gasto select[name=pagamento]').onchange = function () {
+  document.querySelector('#aviso').hidden = this.value !== 'Crédito';
+};
 document.querySelector('#filtro').onchange = function () {
   document.querySelectorAll('.row').forEach(row => {
     row.hidden = !!this.value && row.dataset.tipo !== this.value;

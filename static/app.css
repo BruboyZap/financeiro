@@ -57,3 +57,12 @@ nav a{padding:10px 16px;color:#792746;font-weight:600;text-decoration:none;borde
 nav a[aria-current]{background:#852e53;color:white}
 .periodo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;color:#704459}
 .title{flex-wrap:wrap;gap:14px}
+.settings input:not([type=checkbox]),.settings select{display:block;width:100%;margin-top:6px;font-size:16px}
+.settings input[type=checkbox]{accent-color:#852e53}
+.settings details,.pending{border-top:1px solid #ede4e6;padding:16px 0}
+summary{cursor:pointer;color:#792746;font-weight:600}
+summary small{font-weight:400;margin-top:4px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.prices label{min-width:0}
+.pending{margin-top:20px}
+@media(max-width:500px){header nav a{padding:10px 7px}.logo{font-size:23px}.settings .grid article:last-child{order:-1}}

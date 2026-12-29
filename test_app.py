@@ -55,3 +55,38 @@ class Caixa(unittest.TestCase):
         self.assertEqual(semana.count('data-tipo='), 4)
         for valor in ["135", "160", "25", "80"]:
             self.assertIn(f"<strong>R$ {valor},00</strong>", semana)
+
+    def test_servicos(self):
+        self.inserir("atendimento", "40")
+        url = "/configuracoes/servicos/1"
+        dados = {"nome": "Spa das mãos", "base": "65,90", "Crédito": "70", "ativo": "on"}
+        self.assertEqual(self.client.post(url, data=dados).status_code, 303)
+        self.assertIn('value="65,90"', self.client.get("/configuracoes").text)
+        self.assertIn("Manicure", self.client.get("/?mes=2026-01").text)
+        self.assertEqual(self.inserir("atendimento", "65", "Spa das mãos").status_code, 303)
+        del dados["ativo"]
+        self.client.post(url, data=dados)
+        self.assertEqual(self.inserir("atendimento", "65", "Spa das mãos").status_code, 400)
+
+    def test_fechamento(self):
+        from app import fechamento
+        from datetime import date
+        from unittest.mock import patch
+
+        self.assertEqual(fechamento(date(2028, 2, 1), 31), date(2028, 2, 29))
+        self.assertEqual(fechamento(date(2026, 12, 10), 10), date(2026, 12, 10))
+        self.client.post("/configuracoes/cartao", data={"fechamento": "10"})
+        dados = dict(dia="2026-12-11", descricao="Gel", categoria="Materiais",
+                     valor="32,10", pagamento="Crédito")
+        with patch("app.hoje_local", return_value=date(2026, 12, 12)):
+            self.client.post("/gasto", data=dados)
+            html = self.client.get("/").text
+            self.assertIn("Débito em 10/01/2027", html)
+            self.assertIn("Crédito pendente", html)
+            self.assertNotIn("<strong>R$ 32,10", html)
+            self.client.post("/configuracoes/cartao", data={"fechamento": "20"})
+        with patch("app.hoje_local", return_value=date(2027, 1, 10)):
+            html = self.client.get("/?periodo=dia").text
+            self.assertIn("<strong>-R$ 32,10</strong>", html)
+            self.assertNotIn("Crédito pendente", html)
+            self.assertNotIn("32,10", self.client.get("/?mes=2026-12").text)

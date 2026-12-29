@@ -1,0 +1,5 @@
+<header><div class="wrap flex"><div class="logo">✽ Lume</div>
+<nav aria-label="Menu principal">
+<a href="/" {% if request.endpoint=='painel' %}aria-current="page"{% endif %}>Caixa</a>
+<a href="/configuracoes" {% if request.endpoint!='painel' %}aria-current="page"{% endif %}>Configurações</a>
+</nav></div></header>

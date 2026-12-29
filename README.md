@@ -22,3 +22,17 @@ O banco fica fora do Git e não acompanha novos clones.
 Uso local e individual. O servidor de desenvolvimento não tem autenticação.
 Não o exponha à internet. Antes de usar dados reais em nuvem, configure controle
 de acesso, armazenamento persistente e backups.
+
+## Configurações
+
+Abra **Configurações** e selecione um serviço ou **Novo serviço**.
+O preço da forma de pagamento prevalece sobre o preço padrão. Deixe ambos
+em branco para digitação manual. O preço sugerido pode ser editado no caixa.
+Desmarque **Disponível nos atendimentos** para ocultar um serviço sem apagar o histórico.
+
+O cartão tem um único ciclo para gastos no crédito. Por padrão, a saída é imediata.
+Ao escolher o dia, novas compras até essa data entram no fechamento do mesmo mês.
+Depois dessa data, entram no próximo mês. Em meses curtos, vale o último dia.
+O painel mostra as compras pendentes separadas e recalcula o saldo ao abrir ou
+atualizar a página. O fechamento segue o horário de São Paulo. Alterações não
+recalculam compras anteriores. Não lance o pagamento da fatura novamente.

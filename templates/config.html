@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lume · Configurações</title>
+<link rel="stylesheet" href="/static/app.css">
+{% include 'header.html' %}
+{% macro preco(campo,valor) %}
+<label>{{ campo if campo!='base' else 'Preço padrão' }} (R$)
+<input name="{{ campo }}" inputmode="decimal" pattern="(?=.*[1-9])[0-9]{1,10}([.,][0-9]{1,2})?" title="Valor positivo como 50,00" placeholder="{{ 'Manual' if campo=='base' else 'Usar padrão' }}" value="{{ (valor|moeda)[3:]|replace('.','') if valor else '' }}"></label>
+{% endmacro %}
+<main class="wrap settings">
+<h1 class="title">Configurações</h1>
+{% if erro %}<p role="alert" class="pink">{{ erro }}</p>
+{% elif request.args.salvo %}<p role="status" class="green">Alterações salvas.</p>{% endif %}
+<div class="grid">
+<article><h2>Serviços e preços</h2>
+<p>Abra um serviço para editar. Preencha só os preços que mudam conforme o pagamento. Sem preço padrão, digite o valor no atendimento.</p>
+{% for s in [none]+servicos %}
+<details>
+<summary>{{ s.nome if s else '＋ Novo serviço' }}
+{% if s %}<small>{{ 'Inativo · ' if not s.ativo }}{{ s.base|moeda if s.base else 'Sem preço padrão' }}</small>{% endif %}</summary>
+<form method="post" action="/configuracoes/servicos/{{ s.id if s else 0 }}">
+<label>Nome do serviço<input name="nome" required maxlength="60" pattern=".*\S.*" value="{{ s.nome if s else '' }}"></label>
+<label><input type="checkbox" name="ativo" {% if not s or s.ativo %}checked{% endif %}> Disponível nos atendimentos</label>
+{{ preco('base',s.base if s else none) }}
+<b>Preços por pagamento</b>
+<div class="prices">{% for p in pagamentos %}{{ preco(p,s.precos.get(p) if s else none) }}{% endfor %}</div>
+<button>Salvar serviço</button>
+</form></details>
+{% endfor %}
+</article>
+<article><h2>Cartão de crédito</h2>
+<p>Escolha quando descontar os novos gastos no crédito do saldo do salão.</p>
+<form method="post" action="/configuracoes/cartao">
+<label>Dia de fechamento<select name="fechamento"><option value="">Descontar na compra</option>
+{% for n in range(1,32) %}<option value="{{ n }}" {% if fechamento==n %}selected{% endif %}>Dia {{ n }}</option>{% endfor %}
+</select></label>
+<button>Salvar cartão</button></form>
+<p>Compras até o fechamento, inclusive, entram nesse dia. Depois disso, entram no próximo fechamento. Em meses mais curtos, usamos o último dia do mês.</p>
+<small>Os gastos já registrados mantêm suas datas. Esta opção só altera o caixa do Lume. O pagamento da fatura ao banco continua por sua conta.</small>
+</article></div></main>
+</html>
