@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 230" fill="none" stroke="#d9b887" stroke-width="1">
+<defs>
+<g id="folha"><path d="M0 0Q-21-56 4-95Q30-46 0 0ZM0 0Q8-44 4-95"/><path stroke-width=".55" d="M2-14Q-7-37 1-82M5-23Q16-49 6-83M-2-16Q-14-47 0-85M4-8Q23-46 6-90"/></g>
+</defs>
+<path d="M165 248Q148 128 85 74M170 240Q147 169 206 76M164 223Q145 181 69 165"/>
+<use href="#folha" transform="translate(135 145) rotate(-60) scale(1 .96)"/>
+<use href="#folha" transform="translate(113 107) rotate(-29) scale(.84 1.05)"/>
+<use href="#folha" transform="translate(147 171) rotate(-7) scale(1.1 1.3)"/>
+<use href="#folha" transform="translate(167 169) rotate(21) scale(.96 1.52)"/>
+<use href="#folha" transform="translate(164 199) rotate(52) scale(1.2 1.15)"/>
+<use href="#folha" transform="translate(131 188) rotate(-72) scale(.87 1.15)"/>
+<use href="#folha" transform="translate(161 218) rotate(-99) scale(1.12 .98)"/>
+<path fill="#d9b887" stroke="none" d="M51 64q0 12 9 12-9 0-9 12 0-12-9-12 9 0 9-12M163 17q0 8 6 8-6 0-6 8 0-8-6-8 6 0 6-8M18 119q0 7 5 7-5 0-5 7 0-7-5-7 5 0 5-7"/>
+</svg>

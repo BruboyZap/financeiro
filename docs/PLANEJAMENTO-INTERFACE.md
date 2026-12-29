@@ -1,10 +1,18 @@
 # Lume 1.0 — planejamento de interface
 
-Planejamento das funções aprovadas segundo [D01 a D18](DECISOES-V1.md). A disposição visual é uma proposta. A [matriz](MATRIZ-FUNCIONALIDADES.md) define o escopo e as [regras](REGRAS-DE-NEGOCIO-V1.md) orientam os cálculos. Este documento não altera telas.
+Planejamento das funções aprovadas segundo [D01 a D24](DECISOES-V1.md). A implementação é incremental. A [matriz](MATRIZ-FUNCIONALIDADES.md) define o escopo e as [regras](REGRAS-DE-NEGOCIO-V1.md) orientam os cálculos.
 
 ## Navegação e contexto
 
-Preservar nome, destaque vinho, rosa e hierarquia dos cartões originais. No celular, propor barra inferior com Início, Lançamentos, Consultas e Mais. Mais abre Clientes, Materiais e Configurações. São seis áreas. Avisos, pacotes e lixeira são acessos internos. Manter atalhos de atendimento e gasto no Início. No computador, oferecer menu lateral com seis opções e espaço para lista e detalhe simultâneos.
+Entrega 1 implementada localmente, aguardando avaliação. 08.1 inclui o SVG original Lume — Controle Financeiro e Studio Heloisa Gama, Georgia e fonte nativa, ícones locais e tema claro/escuro salvo nas preferências. Paleta em public/lume.css com café #34251E, creme #F7EFE4, areia #E8DCCB, marfim #FFFCF8, taupe #8B7868, dourado #B59A72, receitas #52765B, despesas #A45B54 e pendências #AC8546.
+
+08.2 inclui Início e Lançamentos. No celular usar Início, Lançar, Consultas e Mais (histórico, Clientes, Materiais e Configurações). No notebook as seis áreas ficam na lateral. Demais áreas identificadas como futuras. Entregas 2 (08.3–08.4) e 3 (08.5–08.6) aguardam autorização, incluindo personalização do estabelecimento em 08.6.
+
+Catálogos vazios recebem as opções originais na primeira gravação financeira. Sem tarifas cadastradas, informar o preço. O primeiro cartão exige apelido, corte, vencimento e regra. As próximas contas são projetadas pelo motor até o fim do mês atual ou do período consultado, o que for posterior. Confirmar grava a ocorrência e a quitação juntas. Edição e duplicação diretas para lançamentos simples, preservando vínculos complexos.
+
+Na raiz, usar `python3 -m http.server 8000 --bind 127.0.0.1 --directory public` e abrir http://127.0.0.1:8000/. Para o ensaio isolado, `python3 tests/interface/verificar.py` aceita como argumento opcional uma pasta existente para as capturas. Resoluções simuladas em Chromium, sem validação física.
+
+### Planejamento para a interface completa
 
 Mostrar sempre área, período, contexto de edição ou consulta e estado de disponibilidade offline. Voltar recupera seleção e posição na lista. Ao sair com mudanças, oferecer continuar ou descartar. Ao retomar, verificar bloqueio antes de exibir dados. Exibir atualização disponível e adiar recarga enquanto houver formulário em andamento.
 
