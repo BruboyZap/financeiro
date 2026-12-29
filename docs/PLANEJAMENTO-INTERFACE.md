@@ -4,7 +4,7 @@ Planejamento das funções aprovadas segundo [D01 a D24](DECISOES-V1.md). A impl
 
 ## Navegação e contexto
 
-Entrega 1 implementada localmente, aguardando avaliação. 08.1 inclui o SVG original Lume — Controle Financeiro e Studio Heloisa Gama, Georgia e fonte nativa, ícones locais e tema claro/escuro salvo nas preferências. Paleta em public/lume.css com café #34251E, creme #F7EFE4, areia #E8DCCB, marfim #FFFCF8, taupe #8B7868, dourado #B59A72, receitas #52765B, despesas #A45B54 e pendências #AC8546.
+Entrega 1 aprovada. 08.1 inclui o SVG com a marca Lume — Controle Financeiro e Studio Heloisa Gama, Georgia e fonte nativa, ícones locais e tema claro/escuro salvo nas preferências. Paleta em public/lume.css com café #34251E, creme #F7EFE4, areia #E8DCCB, marfim #FFFCF8, taupe #8B7868, dourado #B59A72, receitas #52765B, despesas #A45B54 e pendências #AC8546.
 
 08.2 inclui Início e Lançamentos. No celular usar Início, Lançar, Consultas e Mais (histórico, Clientes, Materiais e Configurações). No notebook as seis áreas ficam na lateral. Demais áreas identificadas como futuras. Entregas 2 (08.3–08.4) e 3 (08.5–08.6) aguardam autorização, incluindo personalização do estabelecimento em 08.6.
 
