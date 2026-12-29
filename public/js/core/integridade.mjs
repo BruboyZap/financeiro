@@ -128,7 +128,13 @@ export function validarConjunto(base){
       exigir(pai&&ativo(pai)===ativo(r)&&pai.loteId==r.loteId,'LOTE')
     }
   }
-  const grupos=Object.values(Object.groupBy(itens,l=>id(l.recebimentoId)))
+  const porCompra=new Map()
+  for(const item of itens){
+    const chave=id(item.recebimentoId)
+    if(!porCompra.has(chave))porCompra.set(chave,[])
+    porCompra.get(chave).push(item)
+  }
+  const grupos=Array.from(porCompra.values())
   vinculo(grupos.map(g=>g[0]),'movimentoId')
   for(const g of grupos)compraValida(g,ms)
   // Quando fornecidos, os catálogos devem cobrir inclusive referências históricas.

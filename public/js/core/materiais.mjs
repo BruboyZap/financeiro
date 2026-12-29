@@ -80,7 +80,7 @@ export function estimar(itens,material,q){
     if(fim && diferenca(fim,l.inicio)>0)intervalos.push(diferenca(fim,l.inicio))
   }
   const media=intervalos.length>=2?soma(intervalos)/intervalos.length:null
-  const ultimo=ciclos.at(-1)
+  const ultimo=ciclos[ciclos.length-1]
   return {intervalos,media,manual:material.duracaoDias??null,
     previsao:media&&!ambiguos.has(ciclos.length-1)&&ultimo.quantidade===q?somarDias(ultimo.inicio,Math.ceil(media)):null}
 }

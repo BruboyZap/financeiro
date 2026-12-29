@@ -4,7 +4,13 @@ import {data} from './datas.mjs'
 import {arredondar,soma,subtrair} from './dinheiro.mjs'
 
 function agrupar(rows,key,valor=r=>r.valorCent){
-  const grupos=Object.groupBy(rows.filter(r=>key(r)!=null),key)
+  const grupos=Object.create(null)
+  for(const r of rows){
+    const k=key(r)
+    if(k==null)continue
+    if(!grupos[k])grupos[k]=[]
+    grupos[k].push(r)
+  }
   return Object.fromEntries(Object.entries(grupos).map(([k,rs])=>[k,{quantidade:rs.length,total:soma(rs.map(valor))}]))
 }
 export function indicadores(movimentos,atendimentos,filtro){

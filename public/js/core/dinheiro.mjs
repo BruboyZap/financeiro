@@ -5,7 +5,7 @@ export function centavos(s, {negativo=false, zero=false}={}) {
   exigir(typeof s === 'string','FORMATO')
   const t=s.trim()
   exigir(/^-?(?:\d{1,10}(?:[.,]\d{1,2})?|[1-9]\d{0,2}(?:\.\d{3})+,\d{1,2})$/.test(t),'FORMATO')
-  const [a,b='']=(t.includes(',')?t.replaceAll('.',''):t).replace('-','').split(/[.,]/)
+  const [a,b='']=(t.includes(',')?t.split('.').join(''):t).replace('-','').split(/[.,]/)
   exigir(a.length<=10 && (negativo || !t.startsWith('-')),'VALOR')
   const n=inteiro(Number(a+b.padEnd(2,'0')),zero?0:1)
   return n && t.startsWith('-') ? -n : n
