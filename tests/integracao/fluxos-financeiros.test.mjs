@@ -22,7 +22,7 @@ test('C um pacote, cinco visitas incluindo cortesia',()=>{
  const {contrato:c,movimento:m}=vender(),visitas=[]
  for(let j=0;j<5;j++)visitas.push(x.utilizar(c,visitas,{...uso,id:u(50+j),servicoId:u(j===4?13:12)}))
  assert.ok(x.situacao(c,visitas,fevereiro).concluido)
- assert.throws(()=>x.utilizar(c,visitas,uso))
+ assert.throws(()=>x.utilizar(c,visitas,uso),{code:'SEM_SESSAO'})
  const i=x.indicadores([m],visitas,filtro)
  assert.deepEqual([i.bruto,i.atendimentos,i.media,i.ticket],[16000,5,3200,16000])
 })

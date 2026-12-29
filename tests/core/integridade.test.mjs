@@ -18,36 +18,36 @@ test('liberar e bloquear recuperação com sessão ocupada',()=>{
  const b=x.propor(apos,{operacaoId:u(77),revisao:1,alteracoes}).resultado
  const nova=x.utilizar(contrato,b.atendimentos,{...uso,servicoId:u(13),id:u(78)})
  assert.throws(()=>x.lixeira({...b,atendimentos:[...b.atendimentos,nova]},sessao.id,u(76),instante,true),{code:'DUPLICADO'})
- assert.throws(()=>x.lixeira(b,sessao.id,u(76),'2027-04-01T10:00:00Z',true))
+ assert.throws(()=>x.lixeira(b,sessao.id,u(76),'2027-04-01T10:00:00Z',true),{code:'PRAZO'})
 })
 test('órfãos, pagamentos e identificadores',()=>{
  assert.equal(x.validarConjunto(apos),true)
- for(const patch of [{contratos:[]},{clientes:[]},{movimentos:[]},{movimentos:[movimento,movimento]},
- {movimentos:[movimento,{...movimento,id:u(74)}]},{atendimentos:[{...sessao,atribuidoCent:100}]}])
-   assert.throws(()=>x.validarConjunto({...apos,...patch}))
- assert.throws(()=>x.lixeira(apos,movimento.id,u(76),instante))
+ for(const [indice,patch] of [{contratos:[]},{clientes:[]},{movimentos:[]},{movimentos:[movimento,movimento]},
+ {movimentos:[movimento,{...movimento,id:u(74)}]},{atendimentos:[{...sessao,atribuidoCent:100}]}].entries())
+   assert.throws(()=>x.validarConjunto({...apos,...patch}),{code:['REFERENCIA','REFERENCIA','PAGAMENTO','DUPLICADO','DUPLICADO','SESSAO'][indice]})
+ assert.throws(()=>x.lixeira(apos,movimento.id,u(76),instante),{code:'DEPENDENCIA'})
 })
 test('integridade da devolução',()=>{
  const p=x.cancelarContrato(contrato,[],instante)
  const d=x.reverter([movimento],retorno,[p])
  const b={movimentos:[movimento,d],contratos:[p]}
  assert.ok(x.validarConjunto(b))
- assert.throws(()=>x.validarConjunto({...b,movimentos:[movimento,{...d,valorCent:-20000}]}))
+ assert.throws(()=>x.validarConjunto({...b,movimentos:[movimento,{...d,valorCent:-20000}]}),{code:'INTEIRO'})
 })
 test('compra divergente, exclusão em conjunto e recebimento gratuito',()=>{
  const c=x.adquirir(lote,gasto)
  const b={movimentos:[c.movimento],itens:c.itens}
  assert.ok(x.validarConjunto(b))
  assert.equal(x.lixeira(b,gasto.id,u(80),instante).length,4)
- assert.throws(()=>x.validarConjunto({...b,itens:c.itens.slice(1)}))
+ assert.throws(()=>x.validarConjunto({...b,itens:c.itens.slice(1)}),{code:'TOTAL'})
  assert.ok(x.validarConjunto({itens:x.adquirir({...lote,totalCent:0,descontoCent:10000}).itens}))
 })
 test('competência e quitação duplicadas',()=>{
  const o={...x.gerar(serie,dia,dia)[0],id:u(41)}
  const m=x.quitar(o,[],{id:u(42),pagamento:dia})
  assert.ok(x.validarConjunto({ocorrencias:[o],movimentos:[m]}))
- assert.throws(()=>x.validarConjunto({ocorrencias:[o,{...o,id:u(43)}]}))
- assert.throws(()=>x.validarConjunto({ocorrencias:[o],movimentos:[m,{...m,id:u(43)}]}))
+ assert.throws(()=>x.validarConjunto({ocorrencias:[o,{...o,id:u(43)}]}),{code:'DUPLICADO'})
+ assert.throws(()=>x.validarConjunto({ocorrencias:[o],movimentos:[m,{...m,id:u(43)}]}),{code:'DUPLICADO'})
 })
 test('renovação não admite ciclos',()=>{
  const b={...base,contratos:[{...contrato,anteriorId:contrato.id}]}
@@ -76,5 +76,5 @@ test('impossível alterar cartão sem ajustar efeito',()=>{
 test('estado previsto não permite execução oculta',()=>{
  const {movimento:m,atendimento:a}=x.avulso({id:u(2),servicoId:u(3),dataPrevista:dia},{...pagamento,pagamento:null,valorCent:1000})
  assert.ok(x.validarConjunto({movimentos:[m],atendimentos:[a]}))
- assert.throws(()=>x.validarConjunto({movimentos:[m],atendimentos:[{...a,dataAtendimento:dia}]}))
+ assert.throws(()=>x.validarConjunto({movimentos:[m],atendimentos:[{...a,dataAtendimento:dia}]}),{code:'SITUACAO'})
 })

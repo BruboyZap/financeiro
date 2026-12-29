@@ -8,7 +8,7 @@ test('um material e preço por unidade',()=>{
  validarMaterial(material)
  const {itens}=comprar({linhas:[linha(2000)],totalCent:2000})
  assert.equal(historico(itens,material.id,material.unidadeId)[0].unitarioCent,1000)
- assert.throws(()=>validarMaterial({...material,ativo:false}))
+ assert.throws(()=>validarMaterial({...material,ativo:false}),{code:'MATERIAL'})
 })
 test('desconto geral e acréscimo após desconto',()=>{
  const c=comprar({descontoCent:2000,totalCent:8000})
@@ -26,11 +26,11 @@ test('desconto integral sem débito e com frete pelo bruto',()=>{
 test('brindes com frete exigem rateio manual',()=>{
  const patch={linhas:[0,0].map((n,i)=>({...linha(n,i),gratuito:true})),totalCent:100,acrescimoCent:100}
  assert.throws(()=>comprar(patch),{code:'RATEIO_MANUAL'})
- assert.throws(()=>comprar({...patch,manual:[20,70]}))
+ assert.throws(()=>comprar({...patch,manual:[20,70]}),{code:'RATEIO_MANUAL'})
  assert.deepEqual(comprar({...patch,manual:[30,70]}).itens.map(custo),[30,70])
 })
 test('rejeitar incompletos e totais divergentes',()=>{
- for(const x of [{totalCent:0},{descontoCent:10001},{linhas:[linha(0)],totalCent:0}])assert.throws(()=>comprar(x))
+ for(const x of [{totalCent:0},{descontoCent:10001},{linhas:[linha(0)],totalCent:0}])assert.throws(()=>comprar(x),{code:x.totalCent===0&&!x.linhas?'TOTAL':'INTEIRO'})
 })
 const rows=[0,20,43].map((d,i)=>({...comprar({}).itens[i],compra:somarDias(lote.compra,d)}))
 const estimativa=(x)=>estimar(x,material,'2')

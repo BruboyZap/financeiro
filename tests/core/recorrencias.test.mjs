@@ -17,12 +17,12 @@ test('alterar, cancelar, preservar chave',()=>{
  assert.equal(e.competencia,o.competencia)
  const cancelada=r.cancelarOcorrencia(e,[],u(9),dia+'T12:00:00Z')
  assert.equal(r.gerar({...s,previstoCent:50},dia,s.inicio,[cancelada]).length,0)
- assert.throws(()=>r.quitar(cancelada,[],{id:u(8),pagamento:dia}))
+ assert.throws(()=>r.quitar(cancelada,[],{id:u(8),pagamento:dia}),{code:'OCORRENCIA_FECHADA'})
 })
 test('quitação única',()=>{
  const args={id:u(8),pagamento:dia}
  const m=r.quitar(o,[],args)
  assert.equal(r.previsoes([o],[])[0].valorCent,-500)
  assert.deepEqual(r.previsoes([o],[m]),[])
- assert.throws(()=>r.quitar(o,[m],args))
+ assert.throws(()=>r.quitar(o,[m],args),{code:'OCORRENCIA_FECHADA'})
 })

@@ -9,7 +9,7 @@ test('previsão, antecipação e cancelamento',()=>{
  assert.equal(c.caixa([movimento],f).previsto,500)
  assert.equal(c.cancelarPrevisao(atendimento,movimento).movimento.estado,'cancelado')
  const pago=c.confirmarRecebimento(movimento,dia)
- assert.throws(()=>c.confirmarRecebimento(pago,dia))
+ assert.throws(()=>c.confirmarRecebimento(pago,dia),{code:'CONFIRMADO'})
  assert.equal(c.cancelarPrevisao(atendimento,pago).movimento.estado,'confirmado')
  assert.equal(c.realizar(atendimento,dia,dia).situacao,'realizado')
  assert.equal(atendimento.situacao,'previsto')
@@ -20,7 +20,7 @@ test('crédito, projeção, filtros e exclusão',()=>{
  assert.equal(c.caixa([gasto],{...f,cartaoId:u(5)}).creditoPendente,0)
  assert.equal(c.caixa([gasto],{...f,hoje:f.fim,categoriaId:classe.categoriaId,meioId,estado:'confirmado'}).saldo,-500)
  assert.equal(c.caixa([{...gasto,excluidoEm:dia}],f).saldo,0)
- assert.throws(()=>c.validarMovimento({...gasto,valorCent:50}))
+ assert.throws(()=>c.validarMovimento({...gasto,valorCent:50}),{code:'SINAL'})
 })
 test('tarifa, padrão, manual',()=>{
  const s={ativo:true,baseCent:10,tarifas:[{meioId,precoCent:12}]}

@@ -4,7 +4,7 @@ import {ratear} from '../../public/js/core/rateios.mjs'
 for(const [n,w,r] of [[10000,[1,1,1],[3334,3333,3333]],[1,[0,1,1],[0,1,0]],[7,[2,5],[2,5]],[0,[1],[0]]])
  test('rateio '+n,()=>assert.deepEqual(ratear(n,w),r))
 test('pesos inválidos',()=>{
- for(const w of [[],[0,0],[-1],[null],Array(2)])assert.throws(()=>ratear(100,w))
+ for(const w of [[],[0,0],[-1],[null],Array(2)])assert.throws(()=>ratear(100,w),{code:!w.length?'PESOS':w[0]===0?'SEM_BASE':'INTEIRO'})
 })
 test('produtos além da precisão de Number e conservação',()=>{
  const max=Number.MAX_SAFE_INTEGER

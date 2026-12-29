@@ -21,5 +21,5 @@ test('correção preserva original',()=>{
  assert.equal(m.ciclo.diaCorte,10)
  assert.equal(pendente(m,dia),false)
  assert.equal(pendente(novo,dia),true)
- assert.throws(()=>cicloCartao(dia,{...cfg,diaCorte:0}))
+ assert.throws(()=>cicloCartao(dia,{...cfg,diaCorte:0}),{code:'INTEIRO'})
 })

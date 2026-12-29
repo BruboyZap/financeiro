@@ -16,17 +16,17 @@ test('múltiplos serviços pagos',()=>{
  assert.equal(v.cotas[1].sessoes[0].valorCent,4000)
 })
 for(const [nome,patch] of [['sem preço',{precoCent:null}],['zero',{precoCent:0}],['só cortesia',{cortesia:true,precoCent:0}]])
- test(nome,()=>assert.throws(()=>vender({...base,cotas:[{...base.cotas[0],...patch},base.cotas[1]]})))
+ test(nome,()=>assert.throws(()=>vender({...base,cotas:[{...base.cotas[0],...patch},base.cotas[1]]}),{code:patch.cortesia?'SEM_BASE':'INTEIRO'}))
 test('sem cliente e contrato gratuito bloqueados',()=>{
- assert.throws(()=>vender({...base,clienteId:null}))
- assert.throws(()=>vender({...base,totalCent:0}))
+ assert.throws(()=>vender({...base,clienteId:null}),{code:'ID'})
+ assert.throws(()=>vender({...base,totalCent:0}),{code:'INTEIRO'})
 })
 test('cortesia, cota separada, utilização posterior',()=>{
  assert.equal(visita.atribuidoCent,4000)
  const a=p.utilizar(c,[],{...uso,servicoId:u(13)})
  assert.equal(a.atribuidoCent,0)
- assert.throws(()=>p.utilizar(c,[a],{...uso,id:u(75),servicoId:u(13)}))
- assert.throws(()=>p.utilizar(c,[],{...uso,servicoId:u(99)}))
+ assert.throws(()=>p.utilizar(c,[a],{...uso,id:u(75),servicoId:u(13)}),{code:'SEM_SESSAO'})
+ assert.throws(()=>p.utilizar(c,[],{...uso,servicoId:u(99)}),{code:'REFERENCIA'})
  const status=p.situacao(c,[a],'2027-02-18')
  assert.equal(status.restantes,4)
  assert.ok(status.avisarValidade&&status.cotas[1].esgotada)
@@ -34,7 +34,7 @@ test('cortesia, cota separada, utilização posterior',()=>{
 test('vencimento e prorrogação',()=>{
  const dataAtendimento='2027-02-21'
  assert.ok(p.situacao(c,[],dataAtendimento).vencido)
- assert.throws(()=>p.utilizar(c,[],{...uso,dataAtendimento}))
+ assert.throws(()=>p.utilizar(c,[],{...uso,dataAtendimento}),{code:'VALIDADE'})
  assert.equal(p.utilizar(p.prorrogar(c,dataAtendimento),[],{...uso,dataAtendimento}).atribuidoCent,4000)
 })
 test('correção libera o direito anterior',()=>{
@@ -45,7 +45,7 @@ test('correção libera o direito anterior',()=>{
 test('renovação e cancelamento',()=>{
  const novo=p.renovar(c,{...base,id:u(45)}, {...pagamento,id:u(46)},ids.map((_,i)=>u(i+50)))
  assert.equal(novo.contrato.anteriorId,c.id)
- assert.throws(()=>p.cancelarContrato(c,[visita],instante,[visita.sessaoId]))
- assert.throws(()=>p.utilizar(p.cancelarContrato(c,[],instante),[],uso))
+ assert.throws(()=>p.cancelarContrato(c,[visita],instante,[visita.sessaoId]),{code:'DIREITO'})
+ assert.throws(()=>p.utilizar(p.cancelarContrato(c,[],instante),[],uso),{code:'TITULAR'})
  assert.equal(c.canceladoEm,null)
 })
