@@ -5,7 +5,7 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | Fase | Etapa | Resultado esperado | Situação |
 | --- | --- | --- | --- |
 | 01 | Diagnóstico técnico | Identificar arquitetura, recursos, riscos e limitações | Concluída |
-| 02 | Preservação da versão atual | Testes isolados, tag, branch, cópia SQLite verificada e documentação | Concluída localmente |
+| 02 | Preservação da versão atual | Testes isolados, tag, branch, cópia SQLite verificada e documentação | Concluída com a branch `pwa-local` e a tag `v0.1-pre-pwa` verificadas no GitHub |
 | 03 | Definição de novas funcionalidades | Exclusivamente levantar, planejar e definir as novas funcionalidades do Lume antes de projetar o banco de dados | Aguardando aprovação |
 | 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Planejada |
 | 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Planejada |
