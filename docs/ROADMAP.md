@@ -1,6 +1,6 @@
 # Lume — plano de desenvolvimento
 
-**Progresso por etapas — 3 de 12 fases concluídas (25% do roadmap).** Fase 04 aprovada, aguardando confirmação de envio. Fase 05 não iniciada.
+**Progresso por etapas — 4 de 12 fases concluídas (aproximadamente 33,3% do roadmap).** Fase 04 concluída. Fase 05 não iniciada e aguardando autorização do proprietário.
 
 Objetivo de custo adicional zero, com código no GitHub e dados financeiros exclusivamente nos dispositivos na versão PWA. Cada etapa depende da validação da anterior. A referência funcional está em [Regras da versão original](REFERENCIA-PRE-PWA.md).
 
@@ -9,7 +9,7 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 01 | Diagnóstico técnico | Identificar arquitetura, recursos, riscos e limitações | Concluída |
 | 02 | Preservação da versão atual | Testes isolados, tag, branch, cópia SQLite verificada e documentação | Concluída com a branch `pwa-local` e a tag `v0.1-pre-pwa` verificadas no GitHub |
 | 03 | Definição de novas funcionalidades | Exclusivamente levantar, planejar e definir as novas funcionalidades do Lume antes de projetar o banco de dados | 37 funcionalidades e [D01–D10](DECISOES-V1.md) aprovadas. Concluída após verificações documentais e confirmação do envio de `b6c40b2` à branch `pwa-local` no GitHub |
-| 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Aprovada, aguardando confirmação de envio |
+| 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Concluída em 29/12/2026 após aprovação, verificações documentais e confirmação dos 11 documentos no commit `23764ea` da branch `pwa-local` no GitHub |
 | 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Aguardando autorização |
 | 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Planejada |
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Planejada |
