@@ -1,12 +1,14 @@
 # Lume — plano de desenvolvimento
 
-**Progresso oficial — 6 de 12 fases concluídas (50%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
+**Progresso oficial — 7 de 12 fases concluídas (58,3%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
 
 **Fase 05 — Oficialmente concluída.**
 
 **Fase 06 — Oficialmente concluída.**
 
-**Fase 07 — Implementada localmente, aguardando aprovação final.**
+**Fase 07 — Oficialmente concluída.**
+
+**Fase 08 — Aguardando autorização.**
 
 Objetivo de custo adicional zero, com código no GitHub e dados financeiros exclusivamente nos dispositivos na versão PWA. Cada etapa depende da validação da anterior. A referência funcional está em [Regras da versão original](REFERENCIA-PRE-PWA.md).
 
@@ -18,8 +20,8 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 04 | Definição da estrutura dos dados | Especificar identificadores, datas, centavos, versões e formato JSON | Concluída em 29/12/2026 após aprovação, verificações documentais e confirmação dos 11 documentos no commit `23764ea` da branch `pwa-local` no GitHub |
 | 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Oficialmente concluída |
 | 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Oficialmente concluída |
-| 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Implementada localmente, aguardando aprovação final |
-| 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Planejada |
+| 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Oficialmente concluída |
+| 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Aguardando autorização |
 | 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Planejada |
 | 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Planejada |
 | 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Planejada |
@@ -64,6 +66,8 @@ Implementação confirmada no GitHub em `c981acc`. Ver [acesso local e testes](A
 
 Uma proprietária, um salão, 37 funcionalidades e 12 fases. Priorizar registros no iPhone 13 com Chrome e consultas e manutenção no notebook Windows com Opera GX. Avaliar Safari para instalação futura. Preservar confiabilidade financeira e proteção contra perda, com custo adicional zero. Preferir soluções simples, rápidas de manter, uso econômico de tokens, documentação curta e testes essenciais com dados fictícios. Sem meta percentual de cobertura, auditorias repetidas ou preparação para grandes volumes e múltiplos usuários. Executar a suíte existente uma vez no final e repetir os testes afetados por correções.
 
-## Fase 07 — Implementada localmente, aguardando aprovação final
+## Fase 07 — Oficialmente concluída
 
-[Backup, consulta e restauração](ESTRUTURA-BACKUP-V1.md) e [conversor](ESTRATEGIA-MIGRACAO-V1.md) ensaiados com dados fictícios. Progresso oficial mantido em 50% até validação e envio autorizado. Fase 08 não iniciada.
+[Backup, consulta e restauração](ESTRUTURA-BACKUP-V1.md) e [conversor](ESTRATEGIA-MIGRACAO-V1.md) ensaiados com dados fictícios. Implementação confirmada no GitHub em `e3dd5e9`.
+
+Pendências para uso real incluem validar a migração, definir a retenção de dados pessoais e testar o desempenho da criptografia e os limites iniciais de 16 MiB por backup e 25 mil registros no iPhone 13 com Chrome e no notebook Windows com Opera GX. A integração visual aguarda a autorização da Fase 08.
