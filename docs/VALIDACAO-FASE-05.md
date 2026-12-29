@@ -109,4 +109,6 @@ Revisão por commit dos caminhos, diffs e versões completas alteradas, inclusiv
 
 ## Parecer e publicação
 
-Correções 084b1fd e e1aedc1, testes 196ed42. Critérios técnicos atingidos para o motor em memória. Encerramento depende da confirmação dos dois envios normais exclusivos à pwa-local, sem merge ou alteração da referência original. Fase 06 não iniciada.
+Correções 084b1fd e e1aedc1, testes 196ed42. Critérios técnicos atingidos para o motor em memória. Primeiro envio normal confirmado no GitHub na branch `pwa-local` em `33866c0ad703fb9340f1e9969b3235b2249adaa8`. Os oito commits originais e quatro complementares estavam presentes, com 13 arquivos do motor, 18 arquivos em tests e 15 documentos. Histórico local e remoto idênticos. Nenhum arquivo privado identificado no conjunto enviado. A main e a referência de recuperação permaneceram em `d35b71e`.
+
+O registro de conclusão no roadmap passa a valer após confirmação deste segundo envio documental na mesma branch. Fase 06 não iniciada.
