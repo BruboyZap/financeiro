@@ -42,7 +42,7 @@ Cada propriedade segue o mesmo padrão de obrigatoriedade. Só existem dentro do
 | Tarifa | meioId U, precoCent M | Um meio existente por tarifa, sem repetição no serviço |
 | Classe | categoriaId U, nome S, subcategoriaId U?, subnome S? | Raiz e rótulo congelado. Se houver filho, conferir pai e nome histórico juntos. Usada por despesas, materiais, séries e ocorrências |
 | Componente | servicoId U, quantidade I | Uma linha por serviço existente no modelo |
-| Cota | servicoId U, nome S, precoCent M, quantidade I, sessoes [Sessao] | Uma por serviço no contrato. Preço e nome congelados. Uma sessão por unidade contratada |
+| Cota | servicoId U, nome S, precoCent Z, cortesia B=false, quantidade I, sessoes [Sessao] | Uma por serviço no contrato. Preço positivo salvo cortesia expressa de peso zero. Preço e nome congelados. Uma sessão por unidade contratada |
 | Sessao | id U gerado, valorCent Z, canceladaEm T? | Direito individual com valor distribuído. ID único inclusive entre contratos. Só cancelar direito livre |
 | Ciclo | nome S, regra E compra/fechamento/vencimento, diaCorte I?, diaVencimento I?, fechamento D?, vencimento D?, corrigido B=false | Regra e datas históricas. Dias 1–31 e datas obrigatórios em novas compras no crédito. Nulos apenas para legado desconhecido |
 | Alvo | loja E nome de coleção, id U | Alvo de evento, sem segredos. Após descarte autorizado só referência técnica mínima se permitida |
@@ -432,6 +432,7 @@ Preservar direitos e histórico de renovação. Classe F. Código único. Valida
       "nome": "Manicure",
       "precoCent": 3000,
       "quantidade": 2,
+      "cortesia": false,
       "sessoes": [
         {
           "id": "00000000-0000-4000-8000-000000000042",
@@ -678,20 +679,25 @@ Gerir insumos e preferências individuais. Classe O. Inativar e reativar preserv
 }
 ```
 
-## X17 · itens · Itens de compra e reposições · 21 campos
+## X17 · itens · Itens de compra e reposições · 26 campos
 
 Detalhar uma despesa sem outro débito. Classe F. Editar, excluir e recuperar conciliando todas as linhas do movimento. Portátil conforme contrato.
 
 | Campo específico | Tipo e padrão | Uso e restrições |
 | --- | --- | --- |
 | ordem | I | posição original única na compra, conservar nos ajustes D16 |
-| movimentoId | U | gasto |
+| movimentoId | U? | gasto obrigatório se houve pagamento e ausente caso contrário |
+| recebimentoId | U | agrupa a aquisição inclusive gratuita |
+| compra | D | data da aquisição |
+| gratuito | B | linha recebida gratuitamente ou integralmente descontada antes do frete |
+| descontoCent | Z=0 | desconto da linha |
+| acrescimoCent | Z=0 | custo adicional da linha |
 | materialId | U | insumo |
 | nomeMaterial | S | cópia |
 | unidadeId | U | medida |
 | sigla | S | cópia |
 | quantidade | Q | comprada |
-| brutoCent | M | antes do ajuste |
+| brutoCent | Z | zero só para brinde expresso |
 | ajusteCent | A=0 | parcela assinada |
 | tipo | E | inicial/termino/antecipada |
 | inicioUso | D? | início real |
@@ -709,6 +715,11 @@ Detalhar uma despesa sem outro débito. Classe F. Editar, excluir e recuperar co
   "loteId": null,
   "origem": null,
   "ordem": 1,
+  "recebimentoId": "00000000-0000-4000-8000-000000000045",
+  "compra": "2026-01-10",
+  "gratuito": false,
+  "descontoCent": 0,
+  "acrescimoCent": 0,
   "movimentoId": "00000000-0000-4000-8000-000000000044",
   "materialId": "00000000-0000-4000-8000-000000000016",
   "nomeMaterial": "Luvas",

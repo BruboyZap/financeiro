@@ -57,7 +57,7 @@ erDiagram
   cartoes o|..o{ ocorrencias : preve
   series ||..o{ ocorrencias : gera
   ocorrencias o|..o| movimentos : quita
-  movimentos ||..o{ itens : compra
+  movimentos o|..o{ itens : compra
   materiais ||..o{ itens : detalha
   unidades ||..o{ itens : mede
   unidades ||..o{ materiais : padroniza
@@ -91,7 +91,7 @@ Chave primária id em todas. Cada X identifica o conjunto completo de acessos da
 | X14 series | inicio | percorrer vigentes, parar em fim |
 | X15 ocorrencias | [serieId,competencia]!, vencimento | previsão ligada ao modelo até quando paga |
 | X16 materiais | nome | uma classe e unidade padrão |
-| X17 itens | [movimentoId,ordem]!, movimentoId, materialId, [materialId,inicioUso] | uma despesa e um material por linha, data de compra vem da despesa |
+| X17 itens | [recebimentoId,ordem]!, movimentoId, materialId, [materialId,inicioUso] | um material por linha, data própria, uma despesa compartilhada somente quando houver pagamento (D21) |
 | X18 avisos | [tipo,alvoId,ciclo]!, alteradoEm | um estado por evento |
 | X19 historico | criadoEm, marca | localizar alterações por intervalo e conferir alvos internos |
 
