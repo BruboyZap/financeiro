@@ -150,12 +150,12 @@ export function materiais(main,b,confirmar,render,moeda,detalhes){
    <div class="pilha">${bloco('Próximas reposições',proximas.map(x=>linha('material:'+x.r.id,x.r.nome,x.alerta?'Revisar reposição':'Previsão de uso',dataBR(x.previsao),'tempo')).join('')||vazio('Histórico insuficiente. São necessários dois intervalos de uso comparáveis.'))}
    ${bloco('Últimas compras',[...new Set([...b.itens].sort((a,b)=>b.compra.localeCompare(a.compra)).map(i=>i.recebimentoId))].slice(0,4).map(id=>{
      const itens=b.itens.filter(x=>x.recebimentoId===id),i=itens[0]
-     return linha(i.movimentoId?'despesa:'+i.movimentoId:'material:'+i.materialId,dataBR(i.compra),itens.map(x=>x.nomeMaterial).join(', '),i.movimentoId?moeda(m.soma(itens.map(m.custo))):'Gratuito')
+     return linha(i.movimentoId?'despesa:'+i.movimentoId:'material:'+i.materialId,dataBR(i.compra),itens.map(x=>x.nomeMaterial).join(', '),i.movimentoId?'Total '+moeda(m.soma(itens.map(m.custo))):'Gratuito')
    }).join('')||vazio('Nenhuma compra registrada.'))}</div></div>`
    filtrar(main,'Buscar material','<select aria-label="Situação"><option value="">Todos</option><option value="sim">Ativos</option><option value="nao">Inativos</option></select>',(termo,estado)=>
      lista.filter(x=>(!estado||x.r.ativo===(estado==='sim'))&&(!termo||normalizar(x.r.nome).includes(normalizar(termo))))
-       .map(x=>linha('material:'+x.r.id,x.r.nome,x.unidade.sigla+' · '+(!x.r.ativo?'Inativo':x.ultima?'Compra em '+dataBR(x.ultima.compra):'Sem compras'),
-         x.ultima?moeda(x.ultima.unitarioCent):'','caixa')).join('')||vazio('Nenhum material encontrado.'))
+       .map(x=>linha('material:'+x.r.id,x.r.nome,x.unidade.sigla+' · '+(!x.r.ativo?'Inativo':x.ultima?'Última compra em '+dataBR(x.ultima.compra):'Sem compras'),
+         x.ultima?moeda(x.ultima.unitarioCent)+'/'+x.unidade.sigla:'','caixa')).join('')||vazio('Nenhum material encontrado.'))
    return
  }
  const {previsao,media,unidade}=dados(b,r)
@@ -164,7 +164,7 @@ export function materiais(main,b,confirmar,render,moeda,detalhes){
    const itens=m.historico(b.itens,r.id,u).reverse()
    return itens.map(i=>{
      const sub=tipos[i.tipo]+' · '+i.quantidade+' '+i.sigla+' · '+moeda(i.unitarioCent)+'/'+i.sigla
-     return i.movimentoId?linha('despesa:'+i.movimentoId,dataBR(i.compra),sub,moeda(i.totalCent)):detalhe(dataBR(i.compra)+' · '+sub,'Gratuito')
+     return i.movimentoId?linha('despesa:'+i.movimentoId,dataBR(i.compra),sub,'Total do item '+moeda(i.totalCent)):detalhe(dataBR(i.compra)+' · '+sub,'Gratuito')
    }).join('')
  }).join('')
  main.innerHTML=botao('material','Materiais','antes','voltar')+cabecalho(r.nome,r.classe.nome+' · '+unidade.sigla,'cadastrar','Editar material')+`

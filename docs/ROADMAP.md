@@ -8,7 +8,7 @@
 
 **Fase 07 — Oficialmente concluída.**
 
-**Fase 08 — Entrega 1 aprovada e concluída. Entrega 2 implementada localmente, aguardando avaliação. Progresso interno aprovado de 1 de 3 entregas (33,3%).**
+**Fase 08 — Entregas 1 e 2 aprovadas e concluídas. Progresso interno de 2 de 3 entregas (66,7%). Entrega 3 aguardando autorização.**
 
 Objetivo de custo adicional zero, com código no GitHub e dados financeiros exclusivamente nos dispositivos na versão PWA. Cada etapa depende da validação da anterior. A referência funcional está em [Regras da versão original](REFERENCIA-PRE-PWA.md).
 
@@ -21,7 +21,7 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Oficialmente concluída |
 | 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Oficialmente concluída |
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Oficialmente concluída |
-| 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Entrega 1 concluída, Entrega 2 em avaliação |
+| 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Entregas 1 e 2 concluídas, Entrega 3 aguardando autorização |
 | 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Planejada |
 | 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Planejada |
 | 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Planejada |
@@ -75,7 +75,7 @@ Pendências para uso real incluem validar a migração, definir a retenção de 
 ## Fase 08 — Três entregas
 
 1. 08.1 identidade e navegação, 08.2 Início e Lançamentos. Blocos concluídos e Entrega 1 aprovada.
-2. Entrega 2 (08.3 Clientes e pacotes, 08.4 Materiais) implementada localmente, aguardando avaliação.
-3. 08.5 e 08.6 aguardam autorização.
+2. 08.3 Clientes e pacotes e 08.4 Materiais concluídos. Entrega 2 aprovada e concluída.
+3. Entrega 3 (08.5 e 08.6) aguardando autorização.
 
 [Identidade Lume e Studio Heloisa Gama, paleta e navegação](PLANEJAMENTO-INTERFACE.md) com menu inferior no celular e lateral no notebook. Progresso oficial mantido em 58,3%.

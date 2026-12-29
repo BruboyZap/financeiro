@@ -8,7 +8,7 @@ Entrega 1 aprovada. 08.1 inclui o SVG com a marca Lume — Controle Financeiro e
 
 08.2 inclui Início e Lançamentos. No celular usar Início, Lançar, Consultas e Mais (histórico, Clientes, Materiais e Configurações). No notebook as seis áreas ficam na lateral.
 
-Entrega 2 implementada localmente e aguardando avaliação. Em Clientes (08.3), a ficha reúne pagamentos, avisos e pacotes. Usar uma sessão não gera nova receita. Em Materiais (08.4), uma compra reúne várias linhas em uma única despesa ou nenhuma se gratuita. A previsão exige dois intervalos comparáveis. Para verificar com dados fictícios em Chromium, execute `python3 tests/interface/entrega2.py`.
+Entrega 2 aprovada e concluída. Em Clientes (08.3), a ficha reúne pagamentos, avisos e pacotes. Usar uma sessão não gera nova receita. Em Materiais (08.4), uma compra reúne várias linhas em uma única despesa ou nenhuma se gratuita. A previsão exige dois intervalos comparáveis. Para verificar com dados fictícios em Chromium, execute `python3 tests/interface/entrega2.py`.
 
 Entrega 3 (08.5–08.6) aguarda autorização, incluindo personalização do estabelecimento em 08.6.
 

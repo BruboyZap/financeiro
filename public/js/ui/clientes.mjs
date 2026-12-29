@@ -43,6 +43,7 @@ function avisos(b,c,contratos){
 function cartao(b,c,p,moeda){
  const s=situacao(b,p),pagamento=b.movimentos.find(r=>r.contratoId===p.id)
  const limite=m.elegivel(b.movimentos,pagamento.id,b.contratos,b.atendimentos)
+ const usos=m.usos(p,b.atendimentos)
  const estado=s.cancelado?'Cancelado':s.concluido?'Concluído':s.vencido?'Vencido':'Ativo'
  const acao=(k,t)=>botao(k+':'+p.id,t,'',k==='usar'?'principal':'')
  return `<article class="card painel bloco">
@@ -50,9 +51,16 @@ function cartao(b,c,p,moeda){
  <small>${p.codigo} · ${moeda(p.totalCent)} · ${p.validade?'Até '+dataBR(p.validade):'Sem vencimento'}</small>
  ${s.cotas.map((x,i)=>{
    const cota=p.cotas[i]
+   const valores=cota.sessoes.map(r=>r.valorCent)
+   const porSessao=valores.every(v=>v===valores[0])?' · '+moeda(valores[0])+' por sessão':''
+   const utilizados=m.soma(usos.filter(a=>a.servicoId===cota.servicoId).map(a=>a.atribuidoCent))
+   const restantes=m.soma(m.livres(cota,usos).map(r=>r.valorCent))
    return `<div class="cota">${detalhe(cota.nome+(cota.cortesia?' · cortesia':''),x.restantes+(x.restantes===1?' restante':' restantes'))}
      <progress max="${x.contratadas}" value="${x.utilizadas}"></progress>
-     <small>Usos: ${x.utilizadas} de ${x.contratadas} · ${moeda(m.soma(cota.sessoes.map(r=>r.valorCent)))} atribuídos</small></div>`
+     <small>Usos: ${x.utilizadas} de ${x.contratadas}${porSessao}<br>
+     Total atribuído: ${moeda(m.soma(valores))}<br>
+     Sessões usadas: ${moeda(utilizados)}<br>
+     Sessões restantes: ${moeda(restantes)}</small></div>`
  }).join('')}
  <div class="acoes">
  ${s.restantes&&!s.vencido?acao('usar','Usar sessão'):''}
