@@ -1,3 +1,4 @@
+import {instalacao,atualizacao} from "./instalacao.mjs"
 import * as m from '../core/index.mjs'
 import {situacao} from './pacotes.mjs'
 import {consultar,novoId,solicitarPersistencia} from '../dados/banco.mjs'
@@ -143,6 +144,7 @@ export async function central(b,confirmar){
  if(espaco?.quota&&espaco.usage>=espaco.quota*0.9)add('armazenamento',b.base[0],'Pouco espaço disponível. Faça uma cópia externa.')
  const vistos=await consultar(banco(),'avisos')
  abrirModal('Central de avisos',itens.map(({tipo,alvoId,ciclo,texto},i)=>linha('visto'+i,texto,vistos.some(x=>x.tipo===tipo&&x.alvoId===alvoId&&x.ciclo===ciclo)?'Visto hoje':'Marcar como visto')).join('')||'Nenhum aviso hoje.')
+ if(atualizacao())modal.querySelector(".topo").insertAdjacentHTML("afterend","<p data-pwa>"+atualizacao()+"</p>")
  modal.querySelector('[role=alert]').insertAdjacentHTML('beforebegin','<p>Armazenamento local · '+(espaco?.quota?Math.ceil(espaco.usage/1048576)+' MB usados de aproximadamente '+Math.floor(espaco.quota/1048576)+' MB':'estimativa indisponível')+'</p>'+botao('persistir','Solicitar armazenamento persistente'))
  modal.querySelector('[data-acao=persistir]').onclick=async e=>{
    const btn=e.currentTarget
@@ -156,16 +158,17 @@ export async function central(b,confirmar){
 }
 export function ajustes(main,b,confirmar,render){
  const p=b.preferencias[0]
- const lista=obj=>Object.entries(obj).map(([k,n])=>linha('cfg-'+k,n,'','',({servicos:'ticket',categorias:'lista',meios:'entrada',cartoes:'cartao',preferencias:'ajustes',central:'tempo',dados:'clientes',historico:'data',lixo:'caixa'})[k])).join('')
+ const lista=obj=>Object.entries(obj).map(([k,n])=>linha('cfg-'+k,n,'','',({servicos:'ticket',categorias:'lista',meios:'entrada',cartoes:'cartao',preferencias:'ajustes',instalar:'adicionar',central:'tempo',dados:'clientes',historico:'data',lixo:'caixa'})[k])).join('')
  main.innerHTML=`<div class="boas"><div><h1>Configurações</h1><p>${esc(p.salao||'Studio Heloisa Gama')}</p></div></div>
  <div class="colunas cadastros"><div class="pilha">${bloco('Meu salão',lista({preferencias:'Salão e preferências',...tipos}))}
- ${bloco('Organização',lista({central:'Central de avisos',lixo:'Lixeira',historico:'Histórico de alterações',dados:'Dados pessoais'}))}</div>
+ ${bloco('Organização',lista({instalar:'Instalação e uso offline',central:'Central de avisos',lixo:'Lixeira',historico:'Histórico de alterações',dados:'Dados pessoais'}))}</div>
  ${bloco('Backup e segurança','<div id="seg"></div>')}</div>`
  seguranca(main.querySelector('#seg'),b,render)
  main.onclick=e=>{
    const k=e.target.closest('button')?.dataset.acao?.slice(4)
    if(Object.hasOwn(tipos,k))catalogo(b,k,confirmar)
    if(k==='preferencias')preferencias(p,confirmar)
+   if(k==='instalar')instalacao()
    if(k==='central')central(b,confirmar)
    if(k==='lixo'||k==='historico')historico(k==='lixo',confirmar)
    if(k==='dados')privacidade(b,confirmar)

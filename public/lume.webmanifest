@@ -1,0 +1,16 @@
+{
+  "id": "./index.html",
+  "name": "Lume · Controle Financeiro",
+  "short_name": "Lume",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf5ed",
+  "theme_color": "#34251e",
+  "icons": [
+    {"src":"./img/lume-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./img/lume-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"./img/lume-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
