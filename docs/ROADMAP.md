@@ -1,6 +1,6 @@
 # Lume — plano de desenvolvimento
 
-**Progresso oficial — 8 de 12 fases concluídas (66,7%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
+**Progresso oficial — 9 de 12 fases concluídas (75%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
 
 **Fase 05 — Oficialmente concluída.**
 
@@ -22,8 +22,8 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Oficialmente concluída |
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Oficialmente concluída |
 | 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Concluída com pendências registradas |
-| 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Implementada localmente, aguardando avaliação |
-| 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Planejada |
+| 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Concluída |
+| 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Aguardando autorização |
 | 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Planejada |
 | 12 | Lançamento oficial | Conferir a migração final, preservar a recuperação e publicar com autorização | Planejada |
 
@@ -77,13 +77,13 @@ Pendências para uso real incluem validar a migração, definir a retenção de 
 
 1. 08.1 identidade e navegação, 08.2 Início e Lançamentos. Blocos concluídos e Entrega 1 aprovada.
 2. 08.3 Clientes e pacotes e 08.4 Materiais concluídos. Entrega 2 aprovada e concluída.
-3. Entrega 3 (08.5 Consultas e relatórios, 08.6 Configurações e segurança) aprovada e concluída com pendências registradas na [matriz](MATRIZ-FUNCIONALIDADES.md). Fase 09 em avaliação.
+3. Entrega 3 (08.5 Consultas e relatórios, 08.6 Configurações e segurança) aprovada e concluída com pendências registradas na [matriz](MATRIZ-FUNCIONALIDADES.md).
 
-[Identidade Lume e Studio Heloisa Gama, paleta e navegação](PLANEJAMENTO-INTERFACE.md) com menu inferior no celular e lateral no notebook. Progresso oficial de 66,7% (8 de 12 fases).
+[Identidade Lume e Studio Heloisa Gama, paleta e navegação](PLANEJAMENTO-INTERFACE.md) com menu inferior no celular e lateral no notebook. Progresso ao encerrar a Fase 08 de 66,7% (8 de 12 fases).
 
-## Fase 09 — PWA em avaliação
+## Fase 09 — PWA concluída
 
-RF26, RF27 e aviso de atualização de RF36 implementados localmente. Progresso oficial mantido em 66,7% (8/12). Permanecem as demais pendências e a validação física no iPhone e Windows. Fase 10 não iniciada.
+RF26, RF27 e aviso de atualização de RF36 implementados em `e518fe8`. Progresso oficial de 75% (9/12). Permanecem as demais pendências e a validação física no iPhone e Windows. Fase 10 não iniciada.
 
 Consulte Configurações → Instalação e uso offline. Abra com internet até aparecer “Pronto para uso offline”. Ao receber aviso de atualização, salve o trabalho, feche todas as janelas do Lume e reabra. Mantenha backup separado.
 
