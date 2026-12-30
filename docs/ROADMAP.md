@@ -1,6 +1,6 @@
 # Lume — plano de desenvolvimento
 
-**Progresso oficial — 10 de 12 fases concluídas (83,3%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
+**Progresso oficial — 11 de 12 fases concluídas (91,7%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
 
 **Fase 05 — Oficialmente concluída.**
 
@@ -24,8 +24,8 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Concluída com pendências registradas |
 | 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Concluída |
 | 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Concluída |
-| 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Aguardando autorização |
-| 12 | Lançamento oficial | Conferir a migração final, preservar a recuperação e publicar com autorização | Planejada |
+| 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Concluída com ressalvas |
+| 12 | Lançamento oficial | Conferir a migração final, preservar a recuperação e publicar com autorização | Aguardando autorização |
 
 Antes de depender da nova versão, confira uma restauração em ambiente separado e compare registros e saldos. A transferência manual de JSON exige cuidado com dados diferentes em dois aparelhos. Não pressupõe sincronização automática.
 
@@ -93,4 +93,12 @@ Após mudanças nos recursos públicos, execute `python3 ferramentas/cache_pwa.p
 
 Cloudflare Pages Free → conectar GitHub apenas a `BruboyZap/financeiro`. Produção automática em `pwa-local`, prévias de outras branches desativadas, framework None, comando de build vazio, saída `public` a partir da raiz. Sem dados privados no site. O IndexedDB é separado por origem e navegador. Antes de mudar de endereço, guardar uma cópia protegida.
 
-Redirecionamento de /index.html para / validado em simulação local. O painel confirma produção em https://lume-financeiro.pages.dev/ com `pwa-local` no commit `19c62a1` e publicações automáticas ativas. A captura do usuário confirma carregamento e service worker ativo nesse navegador. O usuário confirmou a reabertura e a navegação sem internet no computador e no celular. A captura do Cloudflare Pages confirma prévias desativadas (`Preview branch: None`). Progresso oficial de 83,3% (10/12).
+Redirecionamento de /index.html para / validado em simulação local. O painel confirma produção em https://lume-financeiro.pages.dev/ com `pwa-local` no commit `19c62a1` e publicações automáticas ativas. A captura do usuário confirma carregamento e service worker ativo nesse navegador. O usuário confirmou a reabertura e a navegação sem internet no computador e no celular. A captura do Cloudflare Pages confirma prévias desativadas (`Preview branch: None`). Progresso ao encerrar a Fase 10 de 83,3% (10/12).
+
+## Fase 11 — Testes completos encerrados com ressalvas
+
+O usuário aprovou os 24 testes manuais (24/24). Progresso oficial de 91,7% (11/12 fases concluídas).
+
+Permanecem as ressalvas sobre a geração de PDF no celular, a identificação dos arquivos de backup, as funcionalidades parciais registradas na [matriz](MATRIZ-FUNCIONALIDADES.md) e a definição da política de retenção de dados pessoais. Continua vedada a exclusão definitiva automática enquanto a política estiver pendente.
+
+A Fase 12 não foi iniciada e aguarda autorização.
