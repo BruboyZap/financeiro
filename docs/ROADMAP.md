@@ -1,6 +1,6 @@
 # Lume — plano de desenvolvimento
 
-**Progresso oficial — 11 de 12 fases concluídas (91,7%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
+**Progresso oficial — 12 de 12 fases concluídas (100%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
 
 **Fase 05 — Oficialmente concluída.**
 
@@ -25,7 +25,7 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Concluída |
 | 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Concluída |
 | 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Concluída com ressalvas |
-| 12 | Lançamento oficial | Conferir a migração final, preservar a recuperação e publicar com autorização | Aguardando autorização |
+| 12 | Lançamento oficial | Conferir a migração final, preservar a recuperação e publicar com autorização | Concluída — Lume 1.0 |
 
 Antes de depender da nova versão, confira uma restauração em ambiente separado e compare registros e saldos. A transferência manual de JSON exige cuidado com dados diferentes em dois aparelhos. Não pressupõe sincronização automática.
 
@@ -97,8 +97,14 @@ Redirecionamento de /index.html para / validado em simulação local. O painel c
 
 ## Fase 11 — Testes completos encerrados com ressalvas
 
-O usuário aprovou os 24 testes manuais (24/24). Progresso oficial de 91,7% (11/12 fases concluídas).
+O usuário aprovou os 24 testes manuais (24/24). Progresso ao encerrar a Fase 11 de 91,7% (11/12 fases concluídas).
 
 Permanecem as ressalvas sobre a geração de PDF no celular, a identificação dos arquivos de backup, as funcionalidades parciais registradas na [matriz](MATRIZ-FUNCIONALIDADES.md) e a definição da política de retenção de dados pessoais. Continua vedada a exclusão definitiva automática enquanto a política estiver pendente.
 
-A Fase 12 não foi iniciada e aguarda autorização.
+## Fase 12 — Lançamento oficial do Lume 1.0
+
+O usuário confirmou a conclusão dos 18 requisitos de lançamento (18/18) e autorizou o lançamento oficial do [Lume 1.0](https://lume-financeiro.pages.dev/). O ciclo de desenvolvimento da versão 1.0 está encerrado com 12 de 12 fases concluídas (100%).
+
+O iPhone é o dispositivo principal. A rotina diária consiste em exportar manualmente um backup criptografado, conferir o arquivo salvo e manter uma cópia fora do aparelho, com a senha guardada separadamente.
+
+Permanecem registradas todas as ressalvas, limitações e melhorias futuras das fases anteriores e da [matriz de funcionalidades](MATRIZ-FUNCIONALIDADES.md).
