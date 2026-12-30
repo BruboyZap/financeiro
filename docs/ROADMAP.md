@@ -1,6 +1,6 @@
 # Lume — plano de desenvolvimento
 
-**Progresso oficial — 9 de 12 fases concluídas (75%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
+**Progresso oficial — 10 de 12 fases concluídas (83,3%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
 
 **Fase 05 — Oficialmente concluída.**
 
@@ -23,8 +23,8 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Oficialmente concluída |
 | 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Concluída com pendências registradas |
 | 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Concluída |
-| 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Aguardando integração manual e validação |
-| 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Planejada |
+| 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Concluída |
+| 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Aguardando autorização |
 | 12 | Lançamento oficial | Conferir a migração final, preservar a recuperação e publicar com autorização | Planejada |
 
 Antes de depender da nova versão, confira uma restauração em ambiente separado e compare registros e saldos. A transferência manual de JSON exige cuidado com dados diferentes em dois aparelhos. Não pressupõe sincronização automática.
@@ -83,14 +83,14 @@ Pendências para uso real incluem validar a migração, definir a retenção de 
 
 ## Fase 09 — PWA concluída
 
-RF26, RF27 e aviso de atualização de RF36 implementados em `e518fe8`. Progresso oficial de 75% (9/12). Permanecem as demais pendências e a validação física no iPhone e Windows. Fase 10 em preparação.
+RF26, RF27 e aviso de atualização de RF36 implementados em `e518fe8`. Progresso ao encerrar a Fase 09 de 75% (9/12). Permanecem as demais pendências e a validação física no iPhone e Windows.
 
 Consulte Configurações → Instalação e uso offline. Abra com internet até aparecer “Pronto para uso offline”. Ao receber aviso de atualização, salve o trabalho, feche todas as janelas do Lume e reabra. Mantenha backup separado.
 
 Após mudanças nos recursos públicos, execute `python3 ferramentas/cache_pwa.py` para renovar o inventário de integridade. Ensaio isolado em Chromium com `python3 tests/pwa/verificar.py`.
 
-## Fase 10 — Hospedagem gratuita em preparação
+## Fase 10 — Hospedagem gratuita concluída
 
 Cloudflare Pages Free → conectar GitHub apenas a `BruboyZap/financeiro`. Produção automática em `pwa-local`, prévias de outras branches desativadas, framework None, comando de build vazio, saída `public` a partir da raiz. Sem dados privados no site. O IndexedDB é separado por origem e navegador. Antes de mudar de endereço, guardar uma cópia protegida.
 
-Redirecionamento de /index.html para / validado em simulação local. Pendentes a conexão da conta, a publicação e a validação do endereço HTTPS pages.dev e do service worker em produção. Progresso oficial mantido em 75%.
+Redirecionamento de /index.html para / validado em simulação local. O painel confirma produção em https://lume-financeiro.pages.dev/ com `pwa-local` no commit `19c62a1` e publicações automáticas ativas. A captura do usuário confirma carregamento e service worker ativo nesse navegador. O usuário confirmou a reabertura e a navegação sem internet no computador e no celular. A captura do Cloudflare Pages confirma prévias desativadas (`Preview branch: None`). Progresso oficial de 83,3% (10/12).
