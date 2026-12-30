@@ -10,7 +10,13 @@ Entrega 1 aprovada. 08.1 inclui o SVG com a marca Lume — Controle Financeiro e
 
 Entrega 2 aprovada e concluída. Em Clientes (08.3), a ficha reúne pagamentos, avisos e pacotes. Usar uma sessão não gera nova receita. Em Materiais (08.4), uma compra reúne várias linhas em uma única despesa ou nenhuma se gratuita. A previsão exige dois intervalos comparáveis. Para verificar com dados fictícios em Chromium, execute `python3 tests/interface/entrega2.py`.
 
-Entrega 3 (08.5–08.6) aguarda autorização, incluindo personalização do estabelecimento em 08.6.
+Entrega 3 (08.5–08.6) em avaliação local. Na tela Consultas, aplicar filtros antes de exportar. O caixa considera o movimento inteiro uma única vez, inclusive quando o filtro encontra um componente de um pacote ou compra. O relatório de produção considera o valor atribuído a cada atendimento. Para PDF, escolher Salvar como PDF na impressão. O XLSX usa Open XML local e o CSV usa UTF-8. Nenhum desses arquivos restaura o sistema.
+
+Em Configurações, o logotipo personalizado é um PNG opcional nas preferências, sem nova coleção. Cópias antigas sem esse campo continuam legíveis. Evitar abrir cópia com logo em versões antigas. Exportar o backup e selecionar o arquivo salvo em Conferir cópia. Para restaurar, revisar dados e códigos, salvar uma cópia preventiva protegida e selecioná-la novamente antes de confirmar.
+
+O PIN de 6 a 12 dígitos protege a interface, sem cifrar o IndexedDB. O perfil local guarda verificador PBKDF2-SHA-256 com sal aleatório, 600 mil iterações e espera progressiva persistente. A ativação exige uma cópia protegida atual. A recuperação requer exatamente o arquivo vinculado (identificado pelo SHA-256), sua senha e confirmação. Conferir nova cópia protegida com PIN ativo troca essa referência mediante confirmação. Guarde arquivo e senha separadamente. A restauração preserva o perfil do dispositivo. Depois de restaurar, confira nova cópia protegida.
+
+Teste isolado em Chromium com `python3 tests/interface/entrega3.py`. As seções abaixo descrevem o planejamento, inclusive itens parciais e futuros indicados na matriz.
 
 Catálogos vazios recebem as opções originais na primeira gravação financeira. Sem tarifas cadastradas, informar o preço. O primeiro cartão exige apelido, corte, vencimento e regra. As próximas contas são projetadas pelo motor até o fim do mês atual ou do período consultado, o que for posterior. Confirmar grava a ocorrência e a quitação juntas. Edição e duplicação diretas para lançamentos simples, preservando vínculos complexos.
 

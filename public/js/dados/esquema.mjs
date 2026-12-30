@@ -89,6 +89,11 @@ export function formatar(loja,dados){
       v=['auto','ativa','28-02','dispositivo'].includes(padrao)?padrao:JSON.parse(padrao)
     registro[nome]=validar(nome==='ciclo'&&dados.estado==='legado'?'CicloLegado?':tipo,v,nome)
   }
+  // Opcional para manter a leitura de cópias anteriores sem alterar sua forma.
+  if(loja==='preferencias'&&Object.hasOwn(dados,'logo')){
+    exigir(dados.logo===null||typeof dados.logo==='string'&&dados.logo.length<700000&&/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+=*$/.test(dados.logo),'LOGO')
+    registro.logo=dados.logo
+  }
   exigir(Object.keys(dados).every(k=>Object.hasOwn(registro,k)),'CAMPO')
   return registro
 }

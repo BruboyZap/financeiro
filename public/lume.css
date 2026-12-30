@@ -222,3 +222,29 @@ summary+.dupla{margin-bottom:10px}
  .selo{padding:6px 8px}
  .resultados i{font-size:15px}
 }
+
+/* Consultas, configurações e impressão local */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:14px;margin-top:14px}
+.consulta,.tabela,details.card,#seg .pilha{margin:16px 0}
+summary{cursor:pointer;padding:9px 0;font-weight:600}
+.tabela{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td{padding:9px;text-align:left;border-bottom:1px solid var(--borda)}
+tr:first-child{font-weight:600}
+#seg .pilha{gap:5px}
+#isolado .colunas{grid-template-columns:minmax(0,1fr)}
+.travado header,.travado nav,#impressao{display:none}
+.travado main{max-width:420px;margin:auto;padding:32px 18px}
+header img.personalizada{object-fit:contain;max-height:90px;filter:none}
+@media print{
+ body:has(#impressao)>:not(#impressao){display:none!important}
+ #impressao{display:block;color:black;background:white}
+ #impressao td{font-size:10pt;overflow-wrap:anywhere;padding:4px}
+ body:has(#impressao){display:block;padding:0;margin:0}
+}
+#marca-lume{font:28px Georgia,serif;color:var(--texto);text-align:center}
+header:has(#marca-lume){gap:8px}
+#marca-lume+img.personalizada{width:115px;height:65px}
+dialog input[type=file]{padding:9px;font-size:13px}
+dialog .check{grid-template-columns:auto 1fr}
+@media print{body:has(#impressao) dialog::backdrop{display:none}}

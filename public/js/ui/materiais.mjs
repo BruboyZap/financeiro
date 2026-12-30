@@ -121,7 +121,7 @@ function comprar(b,confirmar,r){
  form.oninput=atualizar
 }
 
-function dados(b,r){
+export function dados(b,r){
  const historico=m.historico(b.itens,r.id,r.unidadeId)
  const ultima=historico.at(-1)
  const ciclo=historico.filter(i=>i.tipo!=='antecipada').at(-1)

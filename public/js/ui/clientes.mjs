@@ -20,7 +20,7 @@ function cadastro(b,confirmar,c){
      return [alterar('clientes',{...c,nome,contato:opcional(f.contato.value),nascimento:f.nascimento.value||null,nota:opcional(f.nota.value)})]
    })
 }
-function avisos(b,c,contratos){
+export function avisos(b,c,contratos){
  const mensagens=[],cfg=b.preferencias[0],dia=hoje()
  if(c.estado!=='ativa')return mensagens
  if(c.nascimento){

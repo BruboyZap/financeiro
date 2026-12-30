@@ -1,3 +1,6 @@
+import {consultas} from './consultas.mjs'
+import {ajustes,central} from './ajustes.mjs'
+import {proteger,intervalo} from './seguranca.mjs'
 import {usar} from './pacotes.mjs'
 import {clientes} from './clientes.mjs'
 import {materiais} from './materiais.mjs'
@@ -17,7 +20,19 @@ const inicial=s=>s.charAt(0).toUpperCase()+s.slice(1)
 const curta=d=>d?dataBR(d).slice(0,5):'—'
 const escuro=()=>document.documentElement.dataset.tema==='escuro'
 function aplicarTema(){
- const t=b.preferencias[0].tema
+ const {tema:t,logo,salao}=b.preferencias[0]
+ intervalo(b.preferencias[0].inatividadeMin)
+ const marca=$('header img')
+ if(logo&&!$('#marca-lume')){
+   const lume=document.createElement('span')
+   lume.id='marca-lume'
+   lume.textContent='Lume'
+   marca.before(lume)
+ }
+ if(!logo)$('#marca-lume')?.remove()
+ marca.classList.toggle('personalizada',!!logo)
+ marca.src=logo||'./img/marcas.svg'
+ marca.alt=logo?salao||'Logotipo do salão':'Lume — Controle Financeiro | Studio Heloisa Gama'
  document.documentElement.dataset.tema=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'):t
  tema.innerHTML=icone(escuro()?'sol':'lua')
  tema.title=escuro()?'Usar tema claro':'Usar tema escuro'
@@ -63,7 +78,7 @@ function grupo(k){
 }
 function pendencias(){
  const grupos=[['cartao','Compras no crédito'],['tempo','A receber'],['lista','Contas a pagar']]
- return `<section class="card painel pendencias"><div class="topo"><h2>Pendências</h2>${icone('tempo')}</div>
+ return `<section class="card painel pendencias"><div class="topo"><h2>Pendências</h2>${botao('avisos','Avisos','tempo','link')}</div>
  ${grupos.map(([k,label])=>{
  const itens=grupo(k)
  const valor=Math.abs(m.total(itens))
@@ -97,12 +112,10 @@ function render(){
  if(area==='clientes')return clientes(principal,b,confirmar,render,moeda)
  if(area==='caixa')return materiais(principal,b,confirmar,render,moeda,detalhes)
  const inicio=area==='inicio'
- if(!inicio&&area!=='lista'){
-   principal.innerHTML=`<h1>${areas[area]}</h1><p class="card painel">Área prevista para as próximas entregas.</p>${botao('area-inicio','Voltar ao início','antes')}`
-   return
- }
+ if(area==='consulta')return consultas(principal,b,moeda)
+ if(area==='ajustes')return ajustes(principal,b,confirmar,render)
  painel=resumo(b,tipo,referencia)
- const titulo=inicio?'Olá, Heloisa.':'Lançamentos'
+ const titulo=inicio?esc(b.preferencias[0].salao||'Olá, Heloisa.'):'Lançamentos'
  const subtitulo=inicio?inicial(nomeData(hoje(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'Histórico financeiro'
  principal.innerHTML=`<div class="boas"><div><h1>${titulo}</h1><p>${subtitulo}</p></div>
  ${botao('novo','<span>Novo lançamento</span>','adicionar','principal novo')}</div>
@@ -121,7 +134,7 @@ async function confirmar(montar,op,lixeira){
    if(montar&&!alteracoes)return
    await salvar(b,alteracoes,op,lixeira)
    modal.close()
-   try{b=await carregar();render();avisar(lixeira?'Lançamento movido para a lixeira.':'Alterações salvas.')}
+   try{b=await carregar();render();avisar(lixeira?.recuperar?'Registros recuperados.':lixeira?'Lançamento movido para a lixeira.':'Alterações salvas.')}
    catch{principal.textContent='Dados salvos. Recarregue a página para atualizar o painel.'}
  }catch(e){erro(e)}
  finally{ocupado=false}
@@ -164,15 +177,16 @@ function detalhes(r){
  }
 }
 
-tema.onclick=()=>confirmar(()=>[alterar('preferencias',{...b.preferencias[0],tema:escuro()?'claro':'escuro'})])
+tema.onclick=()=>b&&confirmar(()=>[alterar('preferencias',{...b.preferencias[0],tema:escuro()?'claro':'escuro'})])
 document.addEventListener('click',e=>{
  const k=e.target.closest('[data-acao]')?.dataset.acao
- if(!k||!b||ocupado)return
  if(k==='fechar')return modal.close()
+ if(!k||!b||ocupado)return
  if(k.startsWith('usar-pacote:')){
    const f=modal.querySelector('form').elements
    return usar(b,confirmar,b.contratos.find(p=>p.id===k.split(':')[1]),f.servico.value,f.data.value)
  }
+ if(k==='avisos')return central(b,confirmar)
  if(k==='novo')return formulario(b,confirmar)
  if(k==='mais')return abrirModal('Mais',['lista','clientes','caixa','ajustes'].map(x=>botao('area-'+x,areas[x],x,'menu')).join(''))
  if(k.startsWith('serie-'))return editarSerie(b.series.find(s=>s.id===k.slice(6)))
@@ -198,8 +212,8 @@ document.addEventListener('click',e=>{
 })
 
 async function iniciar(){
- try{b=await carregar();render()}
+ try{const dados=await carregar();if(!await proteger(dados,iniciar))return;b=dados;render()}
  catch{principal.textContent='Não foi possível abrir os dados. Feche outras abas do Lume e recarregue a página.'}
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!modal.open&&!ocupado)iniciar()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&b&&!modal.open&&!ocupado&&area!=='consulta')iniciar()})
 iniciar()

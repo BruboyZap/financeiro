@@ -39,8 +39,8 @@ export function salvar(b,alteracoes,operacaoId=novoId(),lixeira){
  return gravar(db,{operacaoId,revisao:b.base[0].revisao,alteracoes,lixeira})
 }
 
-export function resumo(b,tipo,referencia){
- const dia=hoje(),filtro={...m.periodo(tipo,referencia),hoje:dia}
+export function resumo(b,tipo,referencia,ate){
+ const dia=hoje(),filtro={...m.periodo(tipo,referencia,ate),hoje:dia}
  const fim=[filtro.fim,m.periodo('mes',dia).fim].sort().at(-1)
  const previstos=b.series.flatMap(s=>s.inicio<=fim?m.gerar(s,s.inicio,fim,b.ocorrencias).map(o=>({...o,id:novoId()})):[])
  const contas=[...b.ocorrencias,...previstos].filter(o=>m.aberta(o,b.movimentos))
@@ -51,5 +51,6 @@ export function resumo(b,tipo,referencia){
    .sort((a,b)=>data(b).localeCompare(data(a))||(b.criadoEm??'').localeCompare(a.criadoEm??''))
  const pendencias=movimentos.filter(r=>r.estado==='previsto'||m.pendente(r,dia))
    .sort((a,b)=>(data(a)??'').localeCompare(data(b)??''))
- return {filtro,indicadores,lista,pendencias,contas,data}
+ return {movimentos,filtro,indicadores,lista,pendencias,contas,data}
 }
+export const banco=()=>db

@@ -4,6 +4,17 @@ Os 37 itens foram aprovados. A coluna Decisões remete aos cenários adicionais 
 
 A fase é a entrega principal. Dependências indicam números de RF necessários ao fluxo completo, inclusive em fases posteriores. A coluna Cópia indica o impacto nos backups. Offline pressupõe navegador compatível e preparação prévia.
 
+## Situação local após 08.5 e 08.6
+
+Avaliação da interface por fluxo disponível. O aceite e os testes físicos permanecem separados deste levantamento.
+
+| Estado | Requisitos | Observação |
+|---|---|---|
+| Implementados (28) | RF01–04, RF07–14, RF16, RF18–20, RF22–25, RF28–35 | Inclui impressão em PDF pelo navegador, XLSX e CSV nativos, consulta isolada, histórico e recuperação de lotes em até 30 dias |
+| Parciais (5) | RF05, RF06, RF15, RF17, RF21 | Edição de vínculos complexos, correção manual de ciclo, sugestões durante o lançamento, correção de usos e edição conjunta de compras ainda não têm todos os controles na interface |
+| Parciais (2) | RF36, RF37 | Central interna e vistos disponíveis. Aviso de atualização depende da etapa PWA. A anonimização cobre o cadastro arquivado, não textos livres em outros registros ou backups. Política definitiva de retenção pendente, sem descarte automático |
+| Pendentes (2) | RF26 e RF27 | Funcionamento offline após fechar o navegador e instalação pertencem à Fase 09 |
+
 ## Financeiro e configurações
 
 | ID | Nome | Descrição | Prioridade | Complexidade | Depende de | Dados | Financeiro | Interface | Cópia | Offline | Fase | Aceitação | Situação | Decisões |
