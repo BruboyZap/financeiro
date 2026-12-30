@@ -1,5 +1,5 @@
 // Gerado por ferramentas/cache_pwa.py
-const versao="eac177a13878b3b9dbde", arquivos={
+const versao="c4a0017539dc34f4ba54", arquivos={
   "index.html": "sha256-HdwFcIAJIqTYkik8d6zeLpSWRFkZIpiIJwO1KtYsUlA=",
   "lume.css": "sha256-yf+c4+VA5mNLnka8TT01oTtEUobUbmuU6YmBAMbPtbM=",
   "lume.webmanifest": "sha256-M+fcloy94kt4c0Biit5if/ep37QxcG6U8w8f0AX9amI=",

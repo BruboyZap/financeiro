@@ -3,7 +3,9 @@ importScripts('./arquivos.js')
 const raiz=self.registration.scope
 const prefixo='lume-offline:'+raiz+':'
 const nome=prefixo+versao
-const recursos=new Map(Object.entries(arquivos).map(([k,v])=>[new URL(k,raiz).href,v]))
+// Pages serve index.html na raiz e redireciona o caminho explícito.
+const entrada=self.location.pathname==='/sw.js'?raiz:raiz+'index.html'
+const recursos=new Map(Object.entries(arquivos).map(([k,v])=>[k==='index.html'?entrada:new URL(k,raiz).href,v]))
 
 self.addEventListener('install',evento=>{
  evento.waitUntil((async()=>{
@@ -27,7 +29,7 @@ self.addEventListener('fetch',evento=>{
  if(r.method!=='GET')return
  const url=new URL(r.url)
  if(r.mode==='navigate')url.search=''
- const chave=url.href===raiz?raiz+'index.html':url.href
+ const chave=url.href===raiz||url.href===raiz+'index.html'?entrada:url.href
  if(!recursos.has(chave))return
  evento.respondWith((async()=>{
    const cache=await caches.open(nome)

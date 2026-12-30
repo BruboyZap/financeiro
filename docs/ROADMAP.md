@@ -23,7 +23,7 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Oficialmente concluída |
 | 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Concluída com pendências registradas |
 | 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Concluída |
-| 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Aguardando autorização |
+| 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Aguardando integração manual e validação |
 | 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Planejada |
 | 12 | Lançamento oficial | Conferir a migração final, preservar a recuperação e publicar com autorização | Planejada |
 
@@ -83,8 +83,14 @@ Pendências para uso real incluem validar a migração, definir a retenção de 
 
 ## Fase 09 — PWA concluída
 
-RF26, RF27 e aviso de atualização de RF36 implementados em `e518fe8`. Progresso oficial de 75% (9/12). Permanecem as demais pendências e a validação física no iPhone e Windows. Fase 10 não iniciada.
+RF26, RF27 e aviso de atualização de RF36 implementados em `e518fe8`. Progresso oficial de 75% (9/12). Permanecem as demais pendências e a validação física no iPhone e Windows. Fase 10 em preparação.
 
 Consulte Configurações → Instalação e uso offline. Abra com internet até aparecer “Pronto para uso offline”. Ao receber aviso de atualização, salve o trabalho, feche todas as janelas do Lume e reabra. Mantenha backup separado.
 
 Após mudanças nos recursos públicos, execute `python3 ferramentas/cache_pwa.py` para renovar o inventário de integridade. Ensaio isolado em Chromium com `python3 tests/pwa/verificar.py`.
+
+## Fase 10 — Hospedagem gratuita em preparação
+
+Cloudflare Pages Free → conectar GitHub apenas a `BruboyZap/financeiro`. Produção automática em `pwa-local`, prévias de outras branches desativadas, framework None, comando de build vazio, saída `public` a partir da raiz. Sem dados privados no site. O IndexedDB é separado por origem e navegador. Antes de mudar de endereço, guardar uma cópia protegida.
+
+Redirecionamento de /index.html para / validado em simulação local. Pendentes a conexão da conta, a publicação e a validação do endereço HTTPS pages.dev e do service worker em produção. Progresso oficial mantido em 75%.
