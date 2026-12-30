@@ -1,6 +1,6 @@
 # Lume — plano de desenvolvimento
 
-**Progresso oficial — 7 de 12 fases concluídas (58,3%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
+**Progresso oficial — 8 de 12 fases concluídas (66,7%).** 37 funcionalidades aprovadas, 24 decisões oficiais e 19 coleções implementadas.
 
 **Fase 05 — Oficialmente concluída.**
 
@@ -8,7 +8,7 @@
 
 **Fase 07 — Oficialmente concluída.**
 
-**Fase 08 — Entregas 1 e 2 aprovadas e concluídas. Progresso interno de 2 de 3 entregas (66,7%). Entrega 3 em avaliação local.**
+**Fase 08 — Concluída com as três entregas aprovadas (100%). Pendências mantidas.**
 
 Objetivo de custo adicional zero, com código no GitHub e dados financeiros exclusivamente nos dispositivos na versão PWA. Cada etapa depende da validação da anterior. A referência funcional está em [Regras da versão original](REFERENCIA-PRE-PWA.md).
 
@@ -21,8 +21,8 @@ Objetivo de custo adicional zero, com código no GitHub e dados financeiros excl
 | 05 | Migração e ampliação das regras financeiras | Incorporar regras aprovadas e comparar cálculos em JavaScript nativo com a versão Python | Oficialmente concluída |
 | 06 | Implementação do IndexedDB | Gravar, consultar e atualizar dados locais com segurança | Oficialmente concluída |
 | 07 | Backup, restauração e transferência entre dispositivos | Converter o SQLite, validar JSON completo e testar recuperação sem perda ou duplicação | Oficialmente concluída |
-| 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Entregas 1 e 2 concluídas, Entrega 3 em avaliação local |
-| 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Planejada |
+| 08 | Migração e melhorias da interface | Preservar telas, formulários e filtros em HTML, CSS e JavaScript | Concluída com pendências registradas |
+| 09 | Transformação em PWA | Instalar, operar offline após o primeiro acesso e atualizar sem apagar dados | Aguardando autorização |
 | 10 | Hospedagem gratuita | Validar Cloudflare Pages com HTTPS e somente arquivos públicos do aplicativo | Planejada |
 | 11 | Testes completos | Conferir dispositivos, navegadores, períodos, preços, cartão, backups, falhas e atualizações | Planejada |
 | 12 | Lançamento oficial | Conferir a migração final, preservar a recuperação e publicar com autorização | Planejada |
@@ -63,6 +63,7 @@ Os cinco blocos internos são 05.1 valores, datas e validações, 05.2 caixa, in
 Implementação confirmada no GitHub em `c981acc`. Ver [acesso local e testes](ARQUITETURA-DADOS-V1.md#persistência-local-na-fase-06).
 
 ### Metodologia simplificada
+Aplicativo local de uso individual. Adotar implementação simples, testes essenciais, documentação mínima e relatórios curtos.
 
 Uma proprietária, um salão, 37 funcionalidades e 12 fases. Priorizar registros no iPhone 13 com Chrome e consultas e manutenção no notebook Windows com Opera GX. Avaliar Safari para instalação futura. Preservar confiabilidade financeira e proteção contra perda, com custo adicional zero. Preferir soluções simples, rápidas de manter, uso econômico de tokens, documentação curta e testes essenciais com dados fictícios. Sem meta percentual de cobertura, auditorias repetidas ou preparação para grandes volumes e múltiplos usuários. Executar a suíte existente uma vez no final e repetir os testes afetados por correções.
 
@@ -70,12 +71,12 @@ Uma proprietária, um salão, 37 funcionalidades e 12 fases. Priorizar registros
 
 [Backup, consulta e restauração](ESTRUTURA-BACKUP-V1.md) e [conversor](ESTRATEGIA-MIGRACAO-V1.md) ensaiados com dados fictícios. Implementação confirmada no GitHub em `e3dd5e9`.
 
-Pendências para uso real incluem validar a migração, definir a retenção de dados pessoais e testar o desempenho da criptografia e os limites iniciais de 16 MiB por backup e 25 mil registros no iPhone 13 com Chrome e no notebook Windows com Opera GX. A integração visual dos backups está em avaliação na Entrega 3.
+Pendências para uso real incluem validar a migração, definir a retenção de dados pessoais e testar o desempenho da criptografia e os limites iniciais de 16 MiB por backup e 25 mil registros no iPhone 13 com Chrome e no notebook Windows com Opera GX. A integração visual dos backups foi aprovada na Entrega 3.
 
 ## Fase 08 — Três entregas
 
 1. 08.1 identidade e navegação, 08.2 Início e Lançamentos. Blocos concluídos e Entrega 1 aprovada.
 2. 08.3 Clientes e pacotes e 08.4 Materiais concluídos. Entrega 2 aprovada e concluída.
-3. Entrega 3 (08.5 Consultas e relatórios, 08.6 Configurações e segurança) implementada localmente para avaliação, com ressalvas na [matriz](MATRIZ-FUNCIONALIDADES.md). Sem encerramento da fase ou início da Fase 09.
+3. Entrega 3 (08.5 Consultas e relatórios, 08.6 Configurações e segurança) aprovada e concluída com pendências registradas na [matriz](MATRIZ-FUNCIONALIDADES.md). Fase 09 aguardando autorização.
 
-[Identidade Lume e Studio Heloisa Gama, paleta e navegação](PLANEJAMENTO-INTERFACE.md) com menu inferior no celular e lateral no notebook. Progresso oficial mantido em 58,3%.
+[Identidade Lume e Studio Heloisa Gama, paleta e navegação](PLANEJAMENTO-INTERFACE.md) com menu inferior no celular e lateral no notebook. Progresso oficial de 66,7% (8 de 12 fases).
